@@ -56,3 +56,138 @@ if($('#copy')){
     clearTimeout(reset);reset=setTimeout(()=>label.textContent=initial,2400);
   };
 }
+
+if ($('#services')) {
+  const all = selector => [...document.querySelectorAll(selector)];
+  const cards = all('.card');
+  const filters = all('.filters button');
+  const detail = $('#detail');
+  const brief = $('#brief');
+  const choices = all('.choices input');
+  const feedback = new WeakMap();
+  let active;
+  let previousHash = '#services';
+  let filter = 'all';
+
+  function selectGroup(group) {
+    filter = group;
+    filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.group === group)));
+    cards.forEach(card => card.hidden = group !== 'all' && card.dataset.category !== group);
+    const count = cards.filter(card => !card.hidden).length;
+    $('#count').textContent = ru ? 'Показано услуг — ' + count : 'Services shown — ' + count;
+  }
+  filters.forEach(button => button.onclick = () => selectGroup(button.dataset.group));
+
+  function setHash(hash) {
+    history.replaceState(null, '', location.pathname + location.search + hash);
+    preserveSection();
+  }
+  function showCard(card) {
+    active = card;
+    if (card.hidden) selectGroup('all');
+    $('.detail-cover').className = 'detail-cover ' + card.classList[1];
+    $('.eyebrow').textContent = filters.find(f => f.dataset.group === card.dataset.category).textContent;
+    $('#selected-title').textContent = card.querySelector('h3').textContent;
+    $('#scope').replaceChildren(card.querySelector('template').content.cloneNode(true));
+    if (!detail.open) detail.showModal();
+    detail.scrollTop = 0;
+  }
+  function openFromHash() {
+    const target = cards.find(card => '#' + card.id === location.hash);
+    if (target) {
+      if (brief.open) brief.close();
+      previousHash = '#services';
+      showCard(target);
+    } else {
+      if (detail.open) detail.close();
+      if (location.hash === '#services' && filter !== 'all') selectGroup('all');
+    }
+  }
+  cards.forEach(card => {
+    card.querySelector('a').onclick = event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      previousHash = location.hash || '#services';
+      setHash('#' + card.id);
+      showCard(card);
+    };
+  });
+  function dismissDetail() {
+    if (active && location.hash === '#' + active.id) setHash(previousHash);
+    detail.close();
+  }
+  detail.oncancel = event => {event.preventDefault(); dismissDetail();};
+  detail.querySelector('.close').onclick = dismissDetail;
+  brief.querySelector('.close').onclick = () => brief.close();
+  [detail, brief].forEach(box => box.onclick = event => {
+    if (event.target !== box) return;
+    const rect = box.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) {
+      if (box === detail) dismissDetail();
+      else brief.close();
+    }
+  });
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+
+  async function copyText(button, value, fallback) {
+    const span = button.querySelector('span');
+    if (!span.dataset.initial) span.dataset.initial = span.textContent;
+    clearTimeout(feedback.get(span));
+    try {
+      await navigator.clipboard.writeText(value);
+      span.textContent = ru ? 'Скопировано' : 'Copied';
+    } catch {
+      fallback();
+      span.textContent = ru ? 'Скопируйте вручную' : 'Copy manually';
+    }
+    feedback.set(span, setTimeout(() => span.textContent = span.dataset.initial, 2300));
+  }
+  $('#share').onclick = () => {
+    const link = location.href;
+    copyText($('#share'), link, () => window.prompt(ru ? 'Скопируйте ссылку' : 'Copy link',link));
+  };
+
+  function showPreview(on) {
+    $('#edit').hidden = on;
+    $('#preview').hidden = !on;
+    if (!brief.open) brief.showModal();
+    brief.scrollTop = 0;
+    (on ? $('#message') : brief.querySelector('.close')).focus({preventScroll:true});
+  }
+  $('#make-brief').onclick = () => {
+    choices.find(box => box.value === active.id).checked = true;
+    dismissDetail();
+    showPreview(false);
+  };
+  all('.discuss').forEach(button => button.onclick = () => showPreview(false));
+  choices.forEach(box => box.onchange = () => choices[0].setCustomValidity(''));
+  $('#revise').onclick = () => showPreview(false);
+  $('#request').onsubmit = event => {
+    event.preventDefault();
+    const selected = choices.filter(box => box.checked).map(box => box.nextElementSibling.textContent);
+    if (!selected.length) {
+      choices[0].setCustomValidity(ru ? 'Выберите хотя бы одну услугу' : 'Select at least one service');
+      choices[0].reportValidity();
+      choices[0].setCustomValidity('');
+      return;
+    }
+    const goal = $('#goal').value.trim();
+    const date = $('#deadline').value.trim();
+    $('#message').value = [
+      ru ? 'Привет, Rivetmint! Хочу обсудить проект.' : 'Hi Rivetmint! I’d like to discuss a project.',
+      (ru ? 'Услуги — ' : 'Services — ') + selected.join(', '),
+      goal,
+      date && (ru ? 'Желаемый срок — ' : 'Target date — ') + date,
+      ru ? 'Подскажите, сколько это будет стоить и когда сможете начать?' : 'Could you share an estimate and your availability?'
+    ].filter(Boolean).join('\n\n');
+    $('#copy-brief').disabled = false;
+    showPreview(true);
+  };
+  $('#message').oninput = () => $('#copy-brief').disabled = !$('#message').value.trim();
+  $('#copy-brief').onclick = () => copyText($('#copy-brief'), $('#message').value, () => {
+    $('#message').focus();
+    $('#message').select();
+  });
+}
