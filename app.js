@@ -149,7 +149,16 @@ if ($('#services')) {
     copyText($('#share'), link, () => window.prompt(ru ? 'Скопируйте ссылку' : 'Copy link',link));
   };
 
+  const defaultHint = $('#goal').placeholder;
+  function updateBriefHint() {
+    const picked = choices.filter(box => box.checked);
+    const card = picked.length === 1 && document.getElementById(picked[0].value);
+    $('#goal').placeholder = card
+      ? card.querySelector('template').content.querySelector('.prompt span').textContent
+      : defaultHint;
+  }
   function showPreview(on) {
+    if (!on) updateBriefHint();
     $('#edit').hidden = on;
     $('#preview').hidden = !on;
     if (!brief.open) brief.showModal();
@@ -162,7 +171,7 @@ if ($('#services')) {
     showPreview(false);
   };
   all('.discuss').forEach(button => button.onclick = () => showPreview(false));
-  choices.forEach(box => box.onchange = () => choices[0].setCustomValidity(''));
+  choices.forEach(box => box.onchange = updateBriefHint);
   $('#revise').onclick = () => showPreview(false);
   $('#request').onsubmit = event => {
     event.preventDefault();

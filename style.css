@@ -359,3 +359,42 @@ textarea::placeholder,.field input::placeholder{color:#637995}
 @media(min-width:361px) and (max-width:415px){
   .choices label{padding:6px;min-height:37px}
 }
+
+/* Each rate refers to the scope in its service sheet. */
+.services .filter-row{margin-bottom:13px}
+.pricing-note{margin:0 0 23px;font-size:.94rem;line-height:1.55}
+.rate-row,.scope-rate{display:flex;align-items:center}
+.rate-row{gap:10px;margin-top:auto}
+.price{font:800 1.12rem/1.25 Manrope,Inter,sans-serif;letter-spacing:-.03em;color:#103467;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rate-row .go{margin:0;width:31px;height:31px}
+.rate-row .go svg{width:16px;height:16px}
+.card p{max-width:57%;text-wrap:pretty}
+#detail{width:min(94vw,635px)}
+#detail .detail-cover{padding:27px 32px;min-height:131px}
+#detail .detail-cover .sprite{width:122px}
+#detail .pane{padding-top:21px}
+#scope .scope-rate{gap:17px;margin-bottom:19px;font-size:1.01rem;line-height:1.4;letter-spacing:-.012em}
+.scope-rate .price{background:#edf4ff;padding:9px 13px;border-radius:11px;color:#114ec5;font-size:1.17rem}
+#scope .extras{font-size:.92rem;margin:0 0 18px}
+.extras strong{color:var(--ink);display:block;margin-bottom:3px}
+#scope .prompt{padding:13px 15px}
+#scope p,#scope li,#scope .prompt{text-wrap:pretty}
+@media(max-width:650px){
+  .pricing-note{font-size:.87rem;margin-bottom:16px}
+  .price{font-size:1rem}
+  #detail .detail-cover{padding:26px 19px;min-height:122px}
+  #detail .detail-cover .sprite{width:min(29%,108px)}
+  #scope .scope-rate{gap:12px;font-size:.93rem;margin-bottom:15px}
+  .scope-rate .price{font-size:1.04rem;padding:8px 10px}
+  #scope p,#scope li{font-size:.92rem}
+  #detail .pane{padding-top:17px}
+}
+.price{display:block;line-height:1.24}
+.price .alt-rate{display:block;width:100%;margin-top:3px;font:550 .82rem/1.26 Inter,sans-serif;letter-spacing:-.01em;color:#364f70}
+.scope-rate .price{flex-shrink:0}
+.rate-row{gap:15px}
+.card .price .alt-rate{font-size:.85rem}
+@media(max-width:650px){
+  .price .alt-rate,.card .price .alt-rate{font-size:.79rem}
+  .rate-row{gap:10px}
+}

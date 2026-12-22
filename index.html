@@ -6,7 +6,7 @@
 <meta property="og:image" content="https://wwfot.github.io/rivetmint-studio/assets/castle.webp">
 <link rel="alternate" hreflang="en" href="en.html">
 <link rel="icon" href="assets/icon.svg"><link rel="preload" href="assets/Inter.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="style.css?v=studio2"><script defer src="app.js?v=studio2"></script></head>
+<link rel="stylesheet" href="style.css?v=studio3"><script defer src="app.js?v=studio3"></script></head>
 <body><a class="skip" href="#main">К содержанию</a>
 <header><div class="wrap bar"><a class="brand" href="index.html" aria-label="Rivetmint Studio"><img width="40" height="40" alt="" src="assets/icon.svg"><span>Rivetmint<span> Studio</span></span></a>
 <nav id="nav"><a href="#services">Услуги</a><a href="#plugins">Плагины</a><a href="docs.html" >Документация</a><a href="#studio">О студии</a></nav>
@@ -17,184 +17,209 @@
 <div class="fx" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <div class="wrap"><div class="intro">
 <h1>Создаём миры<br><em>в Minecraft</em></h1>
-<p>Снимаем трейлеры, создаём фирменный стиль и пишем плагины. Соберём и запустим ваш сервер под ключ.</p>
+<p>Пишем плагины для Paper, собираем сети на Velocity и снимаем трейлеры к открытию сезона.</p>
 <div class="actions"><a class="btn" href="#services">Каталог услуг <svg class="i down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a><button type="button" class="btn light discuss"><svg class="i chat" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13 8l-5 1 1-5a9 9 0 1 1 17-4Z"/><path d="M8 12h.01M12 12h.01M16 12h.01" stroke-width="2.7"/></svg>Обсудить проект</button></div>
 </div></div></section>
 <section class="wrap services" id="services">
 <div class="filter-row"><h2>Наши услуги</h2><div class="filters" role="group" aria-label="Фильтр услуг"><button data-group="all" aria-pressed="true" aria-controls="cards">Все услуги</button><button data-group="creative" aria-pressed="false" aria-controls="cards">Видео и дизайн</button><button data-group="dev" aria-pressed="false" aria-controls="cards">Разработка</button><button data-group="server" aria-pressed="false" aria-controls="cards">Серверы</button><button data-group="quality" aria-pressed="false" aria-controls="cards">Аудит и QA</button></div></div>
+<p class="pricing-note">Для рублей и евро действуют отдельные цены. Итоговую стоимость согласуем по брифу.</p>
 <span id="count" class="sr" role="status"></span>
 <div id="cards">
 <article class="card tile0" data-category="creative" id="video">
   <a href="#video" aria-haspopup="dialog">
     <span class="sprite" aria-hidden="true"></span>
     <h3>Видео и анимация</h3>
-    <p>Трейлеры серверов, сюжетные ролики и тизеры для соцсетей.</p>
-    <span class="go"><svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+    <p>Трейлеры сезонов, постановочная съёмка и 3D-анимация.</p>
+    <span class="rate-row"><span class="price">от <data value="4900" data-currency="RUB">4 900 ₽</data><span class="alt-rate">или от <data value="75" data-currency="EUR">75 €</data></span></span><span class="go"><svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
   </a>
   <template>
-    <p>Покажем, ради чего стоит зайти на сервер. Например, начнём с пролёта над спавном, покажем битву за крепость и закончим датой открытия сезона.</p>
-    <h3>Форматы на выбор</h3>
-    <ul><li>Сюжетная 3D-анимация в стиле Minecraft по сценарию и раскадровке</li><li>Промотрейлер из игровых кадров с монтажом, титрами и звуком</li><li>Вертикальный тизер 9∶16 для Shorts, Reels или TikTok</li></ul>
-    <div class="prompt"><strong>Для оценки проекта</strong> Какой нужен формат и хронометраж? Есть ли карта, скины или запись игры?</div>
+    <div class="scope-rate"><span class="price">от <data value="4900" data-currency="RUB">4 900 ₽</data><span class="alt-rate">или от <data value="75" data-currency="EUR">75 €</data></span></span><strong>Монтаж тизера до 15 секунд из ваших игровых записей</strong></div>
+    <p>Для анонса вайпа смонтируем короткий тизер. В трейлере режима покажем саму механику в действии, от входа на арену до решающего раунда.</p>
+    <h3>Что входит в стоимость</h3>
+    <ul><li>Отберём кадры и синхронизируем монтаж с музыкой</li><li>Добавим название режима, дату открытия и адрес сервера</li><li>Подготовим MP4 в Full HD для YouTube или вертикальную версию 9∶16</li></ul>
+    <p class="extras"><strong>Отдельная оценка</strong> Съёмка на вашей карте, раскадровка и 3D-анимация персонажей со скинами проекта.</p>
+    <div class="prompt"><strong>Что указать в брифе</strong> <span>Где выйдет ролик? Укажите длительность и какие материалы уже есть.</span></div>
   </template>
 </article>
 <article class="card tile1" data-category="creative" id="design">
   <a href="#design" aria-haspopup="dialog">
     <span class="sprite" aria-hidden="true"></span>
     <h3>Дизайн проекта</h3>
-    <p>Логотипы, баннеры, оформление Discord и игровых меню.</p>
-    <span class="go"><svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+    <p>Иконки серверов, графика для Discord и интерфейсы меню.</p>
+    <span class="rate-row"><span class="price">от <data value="2200" data-currency="RUB">2 200 ₽</data><span class="alt-rate">или от <data value="35" data-currency="EUR">35 €</data></span></span><span class="go"><svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
   </a>
   <template>
-    <p>Сделаем ваш сервер узнаваемым и в маленькой иконке в списке серверов, и на большом баннере анонса.</p>
-    <h3>Что можно включить</h3>
-    <ul><li>Логотип, аватар и палитра с примерами применения</li><li>Обложки и шаблоны для анонсов в Discord и соцсетях</li><li>Макеты игровых меню и набор иконок в одном стиле</li></ul>
-    <div class="prompt"><strong>Для оценки проекта</strong> Как называется проект? Где будет использоваться дизайн и какие стили вам нравятся?</div>
+    <div class="scope-rate"><span class="price">от <data value="2200" data-currency="RUB">2 200 ₽</data><span class="alt-rate">или от <data value="35" data-currency="EUR">35 €</data></span></span><strong>Иконка одного сервера по вашему названию или эмблеме</strong></div>
+    <p>Для списка серверов рисуем знак, который читается при 64×64 пикселях. В игровых меню учитываем сетку слотов, масштаб интерфейса и состояния кнопок.</p>
+    <h3>Что входит в стоимость</h3>
+    <ul><li>Подберём силуэт и контрастную палитру</li><li>Проверим читаемость в списке серверов Java Edition</li><li>Передадим server-icon.png размером 64×64 и увеличенную версию для Discord</li></ul>
+    <p class="extras"><strong>Отдельная оценка</strong> Полный фирменный стиль, баннеры, графика для GUI и её интеграция в ресурспак.</p>
+    <div class="prompt"><strong>Что указать в брифе</strong> <span>Как называется сервер? Приложите примеры стиля и укажите нужные форматы.</span></div>
   </template>
 </article>
 <article class="card tile2" data-category="dev" id="plugins-custom">
   <a href="#plugins-custom" aria-haspopup="dialog">
     <span class="sprite" aria-hidden="true"></span>
-    <h3>Плагины</h3>
-    <p>Новые механики, квесты и события для Paper.</p>
-    <span class="go"><svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+    <h3>Плагины для Paper</h3>
+    <p>Квесты, экономика, интеграции с Vault и PlaceholderAPI.</p>
+    <span class="rate-row"><span class="price">от <data value="3900" data-currency="RUB">3 900 ₽</data><span class="alt-rate">или от <data value="60" data-currency="EUR">60 €</data></span></span><span class="go"><svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
   </a>
   <template>
-    <p>Превратим идею в механику для вашего сервера. Например, напишем событие, где игроки вместе строят порт и получают награды за вклад.</p>
-    <h3>Что можно включить</h3>
-    <ul><li>Игровая логика, команды и права для игроков и команды</li><li>Настраиваемые награды, сообщения и условия запуска</li><li>Файл плагина, пример конфигурации и инструкция по установке</li></ul>
-    <div class="prompt"><strong>Для оценки проекта</strong> Какая у вас версия Paper? Опишите механику и плагины, с которыми она должна работать.</div>
+    <div class="scope-rate"><span class="price">от <data value="3900" data-currency="RUB">3 900 ₽</data><span class="alt-rate">или от <data value="60" data-currency="EUR">60 €</data></span></span><strong>Одна команда с проверкой прав и интервалом между вызовами</strong></div>
+    <p>Пишем на Java под вашу версию Paper. Пример базовой задачи — команда /kit для одного набора. Если в инвентаре нет места, игрок увидит подсказку и сохранит право на получение набора.</p>
+    <h3>Что входит в стоимость</h3>
+    <ul><li>Зададим узел разрешения для LuckPerms, вынесем сообщения и интервал в config.yml</li><li>Проверим выдачу с правами и без них, повторный вызов и заполненный инвентарь</li><li>Передадим JAR, пример конфига и инструкцию по установке</li></ul>
+    <p class="extras"><strong>Отдельная оценка</strong> Хранение данных в SQLite или MySQL, интеграции с Vault и PlaceholderAPI, синхронизация между серверами.</p>
+    <div class="prompt"><strong>Что указать в брифе</strong> <span>Укажите версию Paper и Java, ожидаемое поведение и список зависимостей.</span></div>
   </template>
 </article>
 <article class="card tile3" data-category="dev" id="web">
   <a href="#web" aria-haspopup="dialog">
     <span class="sprite" aria-hidden="true"></span>
     <h3>Сайты</h3>
-    <p>Лендинги, порталы и личные кабинеты игроков.</p>
-    <span class="go"><svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+    <p>Страницы запуска, мониторинг онлайна и кабинеты игроков.</p>
+    <span class="rate-row"><span class="price">от <data value="11900" data-currency="RUB">11 900 ₽</data><span class="alt-rate">или от <data value="180" data-currency="EUR">180 €</data></span></span><span class="go"><svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
   </a>
   <template>
-    <p>Проведём новичка от первого знакомства с проектом до входа на сервер. Подберём структуру под короткий анонс сезона или большой портал.</p>
-    <h3>Что можно включить</h3>
-    <ul><li>Адаптивные страницы с правилами, новостями и инструкцией для старта</li><li>Статус сервера и онлайн при наличии источника данных</li><li>Личный кабинет с профилем и статистикой по согласованному API</li></ul>
-    <div class="prompt"><strong>Для оценки проекта</strong> Какие страницы нужны? Есть ли домен, хостинг и API для данных игроков?</div>
+    <div class="scope-rate"><span class="price">от <data value="11900" data-currency="RUB">11 900 ₽</data><span class="alt-rate">или от <data value="180" data-currency="EUR">180 €</data></span></span><strong>Адаптивный лендинг одного сервера на основе ваших материалов</strong></div>
+    <p>На странице режима сразу показываем версию игры, адрес и способ подключения. Для модифицированной сборки добавляем требования к клиенту и ссылку на лаунчер.</p>
+    <h3>Что входит в стоимость</h3>
+    <ul><li>Сверстаем до пяти секций, включая описание режима и инструкцию по входу</li><li>Добавим копирование адреса и переход в Discord</li><li>Проверим на телефоне и ПК, передадим исходники и инструкцию по публикации</li></ul>
+    <p class="extras"><strong>Отдельная оценка</strong> Живой онлайн по API, авторизация, личный кабинет, привязка игрового профиля и панель управления.</p>
+    <div class="prompt"><strong>Что указать в брифе</strong> <span>Какие разделы нужны? Есть ли макет, домен и API для получения данных?</span></div>
   </template>
 </article>
 <article class="card tile4" data-category="server" id="mods">
   <a href="#mods" aria-haspopup="dialog">
     <span class="sprite" aria-hidden="true"></span>
     <h3>Серверные моды</h3>
-    <p>Правила мира, генерация и особые события.</p>
-    <span class="go"><svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+    <p>Правила мира, поведение мобов и события на Fabric или NeoForge.</p>
+    <span class="rate-row"><span class="price">от <data value="6500" data-currency="RUB">6 500 ₽</data><span class="alt-rate">или от <data value="100" data-currency="EUR">100 €</data></span></span><span class="go"><svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
   </a>
   <template>
-    <p>Расширим возможности сервера на Fabric или NeoForge. Сначала проверим, можно ли реализовать идею без установки дополнительных модов игроками.</p>
-    <h3>Что можно включить</h3>
-    <ul><li>Изменения генерации мира, поведения существ или игровых правил</li><li>Настройки механик для администратора</li><li>Сборка мода, список зависимостей и требования к клиенту</li></ul>
-    <div class="prompt"><strong>Для оценки проекта</strong> Укажите версию игры, загрузчик и желаемые изменения. Нужен ли вход с обычного клиента?</div>
+    <div class="scope-rate"><span class="price">от <data value="6500" data-currency="RUB">6 500 ₽</data><span class="alt-rate">или от <data value="100" data-currency="EUR">100 €</data></span></span><strong>Одно серверное правило для одной версии игры и одного загрузчика</strong></div>
+    <p>Заранее проверим совместимость с ванильным клиентом. Правила спавна можно менять на стороне сервера. Для новых блоков со своими моделями обычно понадобится мод и на клиенте.</p>
+    <h3>Что входит в стоимость</h3>
+    <ul><li>Реализуем согласованное условие, например ограничение спавна мобов в заданном измерении</li><li>Проверим запуск на выделенном сервере и подключение согласованного клиента</li><li>Передадим JAR, список зависимостей и параметры настройки</li></ul>
+    <p class="extras"><strong>Отдельная оценка</strong> Клиентская часть, новые блоки и интерфейсы, генерация мира и перенос на другие версии.</p>
+    <div class="prompt"><strong>Что указать в брифе</strong> <span>Укажите версию Minecraft, загрузчик и допустимость установки модов на клиент.</span></div>
   </template>
 </article>
 <article class="card tile5" data-category="server" id="packs">
   <a href="#packs" aria-haspopup="dialog">
     <span class="sprite" aria-hidden="true"></span>
-    <h3>Готовые сборки</h3>
-    <p>Сервер под ключ с настроенными режимами и правами.</p>
-    <span class="go"><svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+    <h3>Сборки серверов</h3>
+    <p>Survival на Paper, сети на Velocity и модовые сборки.</p>
+    <span class="rate-row"><span class="price">от <data value="9900" data-currency="RUB">9 900 ₽</data><span class="alt-rate">или от <data value="150" data-currency="EUR">150 €</data></span></span><span class="go"><svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
   </a>
   <template>
-    <p>Подготовим сервер к первому входу игроков. Согласуем режим, соберём совместимые компоненты и пройдём путь от спавна до первой награды.</p>
-    <h3>Что можно включить</h3>
-    <ul><li>Подбор плагинов или модов с учётом их лицензий и зависимостей</li><li>Настройка ролей, экономики, меню и точек появления</li><li>Конфигурации, инструкция по запуску и план резервного копирования</li></ul>
-    <div class="prompt"><strong>Для оценки проекта</strong> Какой режим, версия, ожидаемый онлайн и характеристики хостинга?</div>
+    <div class="scope-rate"><span class="price">от <data value="9900" data-currency="RUB">9 900 ₽</data><span class="alt-rate">или от <data value="150" data-currency="EUR">150 €</data></span></span><strong>Один Survival-сервер на Paper с готовыми плагинами</strong></div>
+    <p>До открытия проверяем весь путь новичка. Игрок должен попасть на спавн, выйти в мир, поставить приват и сохранить доступ к участку после рестарта.</p>
+    <h3>Что входит в стоимость</h3>
+    <ul><li>Подберём совместимые версии плагинов для спавна, приватов и базовых команд</li><li>Настроим группы LuckPerms и проверим доступ от лица игрока и модератора</li><li>Передадим конфигурации, список версий и инструкции по запуску и резервному копированию</li></ul>
+    <p class="extras"><strong>Отдельная оценка</strong> Сеть с Velocity, перенос миров, модовые сборки, кастомные механики и платные лицензии.</p>
+    <div class="prompt"><strong>Что указать в брифе</strong> <span>Укажите режим, версию, ожидаемый онлайн и ресурсы хостинга. Нужен ли перенос мира?</span></div>
   </template>
 </article>
 <article class="card tile6" data-category="dev" id="launchers">
   <a href="#launchers" aria-haspopup="dialog">
     <span class="sprite" aria-hidden="true"></span>
     <h3>Лаунчеры</h3>
-    <p>Запуск игры, обновление сборок и новости проекта.</p>
-    <span class="go"><svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+    <p>Профили сборок, проверка файлов и обновление клиента.</p>
+    <span class="rate-row"><span class="price">от <data value="15900" data-currency="RUB">15 900 ₽</data><span class="alt-rate">или от <data value="250" data-currency="EUR">250 €</data></span></span><span class="go"><svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
   </a>
   <template>
-    <p>Соберём фирменный лаунчер, в котором игрок выбирает нужный сервер и получает подходящую версию сборки.</p>
-    <h3>Что можно включить</h3>
-    <ul><li>Стартовый экран с новостями и выбором профиля</li><li>Проверка файлов сборки и загрузка обновлений</li><li>Настройки памяти и инструкция для выпуска обновлений</li></ul>
-    <div class="prompt"><strong>Для оценки проекта</strong> Какие ОС и профили нужны? Где вы планируете размещать файлы сборки?</div>
+    <div class="scope-rate"><span class="price">от <data value="15900" data-currency="RUB">15 900 ₽</data><span class="alt-rate">или от <data value="250" data-currency="EUR">250 €</data></span></span><strong>Настройка и оформление готового лаунчера под один профиль Windows</strong></div>
+    <p>Проектируем обновления так, чтобы новая версия сборки не затирала настройки игрока. Разделяем обязательные файлы модпака и пользовательские данные, проверяем чистую установку и обновление предыдущей версии.</p>
+    <h3>Что входит в стоимость</h3>
+    <ul><li>Подключим вашу сборку и укажем совместимую версию Java</li><li>Настроим загрузку и сверку файлов по манифесту сборки</li><li>Проверим запуск и передадим инструкцию по выпуску обновлений</li></ul>
+    <p class="extras"><strong>Отдельная оценка</strong> Разработка лаунчера с нуля, другие ОС, несколько профилей, интеграция с кабинетом и размещение файлов.</p>
+    <div class="prompt"><strong>Что указать в брифе</strong> <span>Укажите ОС, загрузчик, размер сборки и наличие хостинга для обновлений.</span></div>
   </template>
 </article>
 <article class="card tile7" data-category="dev" id="forums">
   <a href="#forums" aria-haspopup="dialog">
     <span class="sprite" aria-hidden="true"></span>
     <h3>Форумы</h3>
-    <p>Пространство для обсуждений, заявок и жалоб.</p>
-    <span class="go"><svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+    <p>Заявки в команду, апелляции и закрытые разделы.</p>
+    <span class="rate-row"><span class="price">от <data value="7900" data-currency="RUB">7 900 ₽</data><span class="alt-rate">или от <data value="120" data-currency="EUR">120 €</data></span></span><span class="go"><svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
   </a>
   <template>
-    <p>Организуем обсуждения так, чтобы игроки быстро находили правила, а модераторы видели, какие обращения ждут ответа.</p>
-    <h3>Что можно включить</h3>
-    <ul><li>Структура разделов, группы участников и права доступа</li><li>Адаптивная тема в стиле вашего проекта</li><li>Шаблоны заявок, очереди модерации и уведомления</li></ul>
-    <div class="prompt"><strong>Для оценки проекта</strong> Есть ли выбранный движок, старые темы для переноса или список разделов?</div>
+    <div class="scope-rate"><span class="price">от <data value="7900" data-currency="RUB">7 900 ₽</data><span class="alt-rate">или от <data value="120" data-currency="EUR">120 €</data></span></span><strong>Настройка одного форума на готовом движке, например Flarum</strong></div>
+    <p>Проектируем права на уровне разделов и тем. Например, апелляцию должны видеть её автор и модератор, а решение по ней должно остаться в истории обращения.</p>
+    <h3>Что входит в стоимость</h3>
+    <ul><li>Создадим структуру разделов и группы участников</li><li>Настроим доступ гостей, игроков и модераторов</li><li>Проверим видимость тем под разными ролями и передадим таблицу прав</li></ul>
+    <p class="extras"><strong>Отдельная оценка</strong> Собственная тема, миграция старого форума, формы обращений, единый вход с сайтом и лицензии.</p>
+    <div class="prompt"><strong>Что указать в брифе</strong> <span>Какой движок выбран? Нужны ли перенос данных и связь с игровым профилем?</span></div>
   </template>
 </article>
 <article class="card tile8" data-category="quality" id="audit">
   <a href="#audit" aria-haspopup="dialog">
     <span class="sprite" aria-hidden="true"></span>
     <h3>Аудит защиты</h3>
-    <p>Проверка прав, настроек доступа и резервных копий.</p>
-    <span class="go"><svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+    <p>Права LuckPerms, доступ к командам и настройки прокси.</p>
+    <span class="rate-row"><span class="price">от <data value="5200" data-currency="RUB">5 200 ₽</data><span class="alt-rate">или от <data value="80" data-currency="EUR">80 €</data></span></span><span class="go"><svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
   </a>
   <template>
-    <p>По согласованию с владельцем изучим настройки проекта и подготовим план снижения рисков. Для первичной оценки достаточно описания инфраструктуры.</p>
-    <h3>Что можно включить</h3>
-    <ul><li>Проверка ролей, служебных команд и границ доступа</li><li>Обзор обновлений, журналов и готовности к восстановлению</li><li>Отчёт с приоритетами и рекомендациями для администратора</li></ul>
-    <div class="prompt"><strong>Для оценки проекта</strong> Какие части проекта нужно проверить? Укажите границы проверки без паролей и токенов.</div>
+    <div class="scope-rate"><span class="price">от <data value="5200" data-currency="RUB">5 200 ₽</data><span class="alt-rate">или от <data value="80" data-currency="EUR">80 €</data></span></span><strong>Проверка прав трёх групп на одном сервере</strong></div>
+    <p>По согласованию с владельцем сверяем регламент с реальными правами групп в LuckPerms. Учитываем наследование и контексты, чтобы понять, на каких серверах и в каких мирах доступна каждая команда.</p>
+    <h3>Что входит в стоимость</h3>
+    <ul><li>Составим таблицу доступа для игрока, модератора и администратора</li><li>Отметим лишние разрешения и объясним их влияние на сервер</li><li>Передадим приоритетный список изменений и чек-лист повторной проверки</li></ul>
+    <p class="extras"><strong>Отдельная оценка</strong> Обзор настроек Velocity и серверов за прокси, журналирования и восстановления из резервных копий.</p>
+    <div class="prompt"><strong>Что указать в брифе</strong> <span>Укажите состав сети и границы аудита. Для первого обращения доступы не нужны.</span></div>
   </template>
 </article>
 <article class="card tile9" data-category="quality" id="qa">
   <a href="#qa" aria-haspopup="dialog">
     <span class="sprite" aria-hidden="true"></span>
     <h3>Баги и дюпы</h3>
-    <p>Тесты инвентаря, обмена и сохранения прогресса.</p>
-    <span class="go"><svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+    <p>Проверка обмена, наград и сохранности предметов.</p>
+    <span class="rate-row"><span class="price">от <data value="3200" data-currency="RUB">3 200 ₽</data><span class="alt-rate">или от <data value="50" data-currency="EUR">50 €</data></span></span><span class="go"><svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
   </a>
   <template>
-    <p>На согласованной тестовой копии проверим, что игровые действия не приводят к потере или непреднамеренному дублированию предметов.</p>
-    <h3>Что можно включить</h3>
-    <ul><li>Проверка инвентаря, торговли и выдачи наград по игровым сценариям</li><li>Отчёт с ожидаемым результатом, фактическим поведением и влиянием на экономику</li><li>Повторная проверка исправлений в тестовой сборке</li></ul>
-    <div class="prompt"><strong>Для оценки проекта</strong> Что изменилось в сборке и какие игровые сценарии вызывают вопросы? Есть ли тестовая копия?</div>
+    <div class="scope-rate"><span class="price">от <data value="3200" data-currency="RUB">3 200 ₽</data><span class="alt-rate">или от <data value="50" data-currency="EUR">50 €</data></span></span><strong>Один игровой сценарий на одной версии сборки</strong></div>
+    <p>На тестовой копии проверяем, не теряются ли предметы и не дублируются ли награды. При обмене сверяем инвентари и баланс обоих игроков, при сдаче квеста — статус задания и число начислений.</p>
+    <h3>Что входит в стоимость</h3>
+    <ul><li>Согласуем ожидаемый результат и контрольные значения</li><li>Проверим обычное прохождение сценария и сохранение результата после перезахода</li><li>Передадим отчёт с версией сборки, расхождениями, подтверждениями и оценкой влияния на экономику</li></ul>
+    <p class="extras"><strong>Отдельная оценка</strong> Проверка других механик, интеграций между серверами и повторный прогон после исправлений.</p>
+    <div class="prompt"><strong>Что указать в брифе</strong> <span>Укажите механику, версию сборки и ожидаемый результат. Есть ли тестовая копия?</span></div>
   </template>
 </article>
 <article class="card tile10" data-category="quality" id="performance">
   <a href="#performance" aria-haspopup="dialog">
     <span class="sprite" aria-hidden="true"></span>
     <h3>Оптимизация</h3>
-    <p>Анализ лагов, времени тика и нагрузки на сервер.</p>
-    <span class="go"><svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+    <p>Разбор профилей spark, замеры MSPT и поиск причин падения TPS.</p>
+    <span class="rate-row"><span class="price">от <data value="4500" data-currency="RUB">4 500 ₽</data><span class="alt-rate">или от <data value="70" data-currency="EUR">70 €</data></span></span><span class="go"><svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
   </a>
   <template>
-    <p>Разберём, почему сервер начинает тормозить в часы пик. Сравним показатели при одинаковых игровых условиях до и после настройки.</p>
-    <h3>Что можно включить</h3>
-    <ul><li>Оценка TPS, времени тика и расхода памяти</li><li>Поиск источников задержек в работе мира и плагинов</li><li>Рекомендации и сравнительная таблица замеров</li></ul>
-    <div class="prompt"><strong>Для оценки проекта</strong> Когда заметны лаги? Укажите онлайн, параметры машины и версию ядра.</div>
+    <div class="scope-rate"><span class="price">от <data value="4500" data-currency="RUB">4 500 ₽</data><span class="alt-rate">или от <data value="70" data-currency="EUR">70 €</data></span></span><strong>Разбор одного профиля spark, записанного во время просадки</strong></div>
+    <p>При 20 TPS у сервера есть 50 мс на тик. Чтобы заметить короткие зависания, изучаем время отдельных тиков и 95-й перцентиль MSPT. Сопоставляем пики с нагрузкой от чанков, сущностей и задач плагинов.</p>
+    <h3>Что входит в стоимость</h3>
+    <ul><li>Оценим время тика, онлайн и характер нагрузки в момент записи</li><li>Выделим самые затратные операции основного потока и укажем их долю в профиле</li><li>Подготовим план изменений и методику повторного замера при сопоставимой нагрузке</li></ul>
+    <p class="extras"><strong>Отдельная оценка</strong> Настройка сервера, доработка кода и контрольные замеры до и после изменений.</p>
+    <div class="prompt"><strong>Что указать в брифе</strong> <span>Когда возникают лаги? Укажите ядро, процессор, онлайн и условия записи профиля.</span></div>
   </template>
 </article>
 <article class="card tile11" data-category="server" id="bots">
   <a href="#bots" aria-haspopup="dialog">
     <span class="sprite" aria-hidden="true"></span>
     <h3>Discord-боты</h3>
-    <p>Тикеты, выдача ролей и связь с сервером.</p>
-    <span class="go"><svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+    <p>Заявки в вайтлист, тикеты и синхронизация ролей.</p>
+    <span class="rate-row"><span class="price">от <data value="5500" data-currency="RUB">5 500 ₽</data><span class="alt-rate">или от <data value="85" data-currency="EUR">85 €</data></span></span><span class="go"><svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
   </a>
   <template>
-    <p>Свяжем игровые события с Discord. Например, заявка на вступление попадёт к модератору, а игрок получит уведомление о решении.</p>
-    <h3>Что можно включить</h3>
-    <ul><li>Команды для игроков и модераторов</li><li>Тикеты, уведомления и автоматическая выдача ролей</li><li>Инструкция по настройке и список необходимых разрешений</li></ul>
-    <div class="prompt"><strong>Для оценки проекта</strong> Какие действия хотите автоматизировать? Нужна ли связь с Minecraft?</div>
+    <div class="scope-rate"><span class="price">от <data value="5500" data-currency="RUB">5 500 ₽</data><span class="alt-rate">или от <data value="85" data-currency="EUR">85 €</data></span></span><strong>Одна форма заявки в Discord с ручным решением модератора</strong></div>
+    <p>Игрок заполняет форму в Discord. Модератор видит заявку в закрытом канале и принимает решение одной кнопкой. Бот сообщает результат игроку и записывает решение в журнал.</p>
+    <h3>Что входит в стоимость</h3>
+    <ul><li>Настроим команду, поля формы и закрытый канал для заявок</li><li>Ограничим кнопки принятия и отклонения нужной ролью</li><li>Добавим уведомление о решении и передадим инструкцию по запуску бота</li></ul>
+    <p class="extras"><strong>Отдельная оценка</strong> Привязка UUID, синхронизация с LuckPerms, автоматическая выдача доступа и хостинг.</p>
+    <div class="prompt"><strong>Что указать в брифе</strong> <span>Опишите путь заявки, роли команды и нужные связи с Minecraft.</span></div>
   </template>
 </article>
 </div>
 <div class="quote"><div><h3>Нужно несколько услуг?</h3>
-<p>Соберите их в одном брифе. Стоимость и сроки обсудим в Discord.</p></div>
+<p>Опишите проект в одном брифе. Согласуем общую смету и сроки до начала работ.</p></div>
 <button class="btn discuss">Составить бриф <svg class="i arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
 </section>
 <section class="wrap catalog" id="plugins">
@@ -206,7 +231,7 @@
 <div class="actions"><button class="btn" id="demo"><svg class="i play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l13-8Z" fill="currentColor"/></svg>Демо маршрута</button><a href="docs.html" class="inline">Подробнее <svg class="i arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div></article>
 </section>
 <section class="studio" id="studio"><div class="wrap studio-in"><div><div class="over"><svg class="i cube" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="#94d5ff" d="m12 0 12 6-12 6L0 6Z"/><path fill="#478cea" d="m0 6 12 6v12L0 18Z"/><path fill="#1652c4" d="m12 12 12-6v12l-12 6Z"/></svg>О студии</div><h2>Rivetmint Studio</h2>
-<p>Мы объединяем дизайн, анимацию и разработку для сообществ Minecraft. Можно прийти за одной механикой или доверить нам целый сезон, от оформления первого анонса до проверки сборки перед запуском.</p></div>
+<p>Разрабатываем серверы для Minecraft Java Edition. Перед стартом фиксируем версии ядра и зависимостей, согласуем игровые сценарии и критерии приёмки. Новые механики показываем на тестовой сборке, а при передаче проекта документируем команды, права и порядок обновления.</p></div>
 <div class="community"><h3>Есть идея для сервера?</h3><p>Пришлите бриф или опишите идею своими словами. Общаемся на русском и английском.</p><a class="btn discord" href="https://discord.gg/U5yGSvmCv" target="_blank" rel="noopener noreferrer"><svg class="i discord" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M20.32 4.37A19.8 19.8 0 0 0 15.4 2.85l-.61 1.25a18.2 18.2 0 0 0-5.56 0l-.64-1.25a20.3 20.3 0 0 0-4.9 1.52C.57 9.02-.27 13.55.15 18.02a20.44 20.44 0 0 0 6 3.04l1.24-2.02a12.58 12.58 0 0 1-1.88-.91l.46-.36a14.39 14.39 0 0 0 12.05 0l.46.36a11.8 11.8 0 0 1-1.87.91l1.22 2.02a20.5 20.5 0 0 0 6.01-3.04c.51-5.18-.86-9.68-3.52-13.65ZM8.02 15.32c-1.2 0-2.16-1.11-2.16-2.47s.94-2.48 2.16-2.48 2.19 1.12 2.17 2.48c0 1.36-.96 2.47-2.17 2.47Zm7.97 0c-1.2 0-2.16-1.11-2.16-2.47s.94-2.48 2.16-2.48 2.18 1.12 2.16 2.48c0 1.36-.95 2.47-2.16 2.47Z"/></svg>Перейти в Discord</a></div></div></section>
 </main>
 <dialog id="walk" aria-labelledby="stage"><div class="walk-art"><button class="close" aria-label="Закрыть"><svg class="i x" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
@@ -229,10 +254,10 @@
     <fieldset><legend>Услуги</legend><div class="choices">
 <label><input type="checkbox" value="video"><span>Видео и анимация</span></label>
 <label><input type="checkbox" value="design"><span>Дизайн проекта</span></label>
-<label><input type="checkbox" value="plugins-custom"><span>Плагины</span></label>
+<label><input type="checkbox" value="plugins-custom"><span>Плагины для Paper</span></label>
 <label><input type="checkbox" value="web"><span>Сайты</span></label>
 <label><input type="checkbox" value="mods"><span>Серверные моды</span></label>
-<label><input type="checkbox" value="packs"><span>Готовые сборки</span></label>
+<label><input type="checkbox" value="packs"><span>Сборки серверов</span></label>
 <label><input type="checkbox" value="launchers"><span>Лаунчеры</span></label>
 <label><input type="checkbox" value="forums"><span>Форумы</span></label>
 <label><input type="checkbox" value="audit"><span>Аудит защиты</span></label>
