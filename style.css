@@ -57,7 +57,7 @@ p{color:var(--mid);font-size:1.08rem;line-height:1.65}
 .fx i:nth-child(2){left:93%;top:23%;animation-delay:-2.1s}
 .fx i:nth-child(3){left:41%;top:60%;width:11px;height:11px;animation-delay:-3.2s}
 .fx i:nth-child(4){left:49%;top:75%;animation-delay:-1s}
-.fx i:nth-child(5){left:38%;top:31%;animation-delay:-2s}
+.fx i:nth-child(5){left:40%;top:24%;animation-delay:-2s}
 @keyframes sparkle{0%,100%{opacity:.25;transform:translateY(5px) scale(.5)}50%{opacity:.96;transform:translateY(-7px)}}
 @keyframes arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 h2{font-size:clamp(2rem,3vw,2.85rem)}
@@ -131,8 +131,8 @@ nav a{padding:9px 0}
 #menu{display:block;width:34px;height:40px}
 #menu svg{width:26px;height:26px}
 #menu[aria-expanded=false] .x,#menu[aria-expanded=true] .menu{display:none}
-.hero .wrap{min-height:500px}.scene{width:123%;left:-11%}
-h1{font-size:6.25vw}.intro p{width:42vw}.intro .btn{font-size:.92rem;padding:0 15px;min-height:49px}.actions{gap:10px}
+.hero .wrap{min-height:500px}.scene{width:123%;left:-8%}
+h1{font-size:6.25vw}.intro p{width:38vw}.intro .btn{font-size:.92rem;padding:0 15px;min-height:49px}.actions{gap:10px}
 .feature{grid-template-columns:40% auto}.desc{padding:28px}.art img{object-position:76% 50%}
 .studio-in{gap:30px}.community{padding:25px}
 }
