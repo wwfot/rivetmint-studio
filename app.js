@@ -90,6 +90,7 @@ if ($('#services')) {
     $('#selected-title').textContent = card.querySelector('h3').textContent;
     $('#scope').replaceChildren(card.querySelector('template').content.cloneNode(true));
     if (!detail.open) detail.showModal();
+    $('#scope').scrollTop = 0;
     detail.scrollTop = 0;
   }
   function openFromHash() {
@@ -142,7 +143,8 @@ if ($('#services')) {
       fallback();
       span.textContent = ru ? 'Скопируйте вручную' : 'Copy manually';
     }
-    feedback.set(span, setTimeout(() => span.textContent = span.dataset.initial, 2300));
+    span.classList.add('feedback');
+    feedback.set(span, setTimeout(() => {span.textContent = span.dataset.initial; span.classList.remove('feedback');}, 2300));
   }
   $('#share').onclick = () => {
     const link = location.href;
@@ -165,13 +167,48 @@ if ($('#services')) {
     brief.scrollTop = 0;
     (on ? $('#message') : brief.querySelector('.close')).focus({preventScroll:true});
   }
-  $('#make-brief').onclick = () => {
+  const requests = new Map();
+  function showRequests() {
+    const list = $('#requests');
+    list.replaceChildren();
+    for (const [key,title] of requests) {
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.textContent = title + ' ×';
+      row.setAttribute('aria-label',(ru ? 'Убрать из брифа ' : 'Remove from brief ') + title);
+      row.onclick = () => {requests.delete(key); showRequests();};
+      list.append(row);
+    }
+    list.hidden = !requests.size;
+  }
+  function startBrief(example) {
     choices.find(box => box.value === active.id).checked = true;
+    if (example) requests.set(active.id + '/' + example, example);
+    showRequests();
     dismissDetail();
     showPreview(false);
+  }
+  $('#make-brief').onclick = () => startBrief();
+  $('#scope').onclick = event => {
+    if (event.target.closest('.jump-rate')) {
+      const delivery = $('#scope .delivery');
+      delivery.focus({preventScroll:true});
+      delivery.scrollIntoView({block:'start'});
+      return;
+    }
+    const button = event.target.closest('.choose-case');
+    if (button) startBrief(button.closest('details').querySelector('summary').textContent.trim());
   };
   all('.discuss').forEach(button => button.onclick = () => showPreview(false));
-  choices.forEach(box => box.onchange = updateBriefHint);
+  choices.forEach(box => box.onchange = () => {
+    if (!box.checked) {
+      for (const key of requests.keys()) {
+        if (key.startsWith(box.value + '/')) requests.delete(key);
+      }
+      showRequests();
+    }
+    updateBriefHint();
+  });
   $('#revise').onclick = () => showPreview(false);
   $('#request').onsubmit = event => {
     event.preventDefault();
@@ -184,13 +221,21 @@ if ($('#services')) {
     }
     const goal = $('#goal').value.trim();
     const date = $('#deadline').value.trim();
-    $('#message').value = [
+    const message = [
       ru ? 'Привет, Rivetmint! Хочу обсудить проект.' : 'Hi Rivetmint! I’d like to discuss a project.',
       (ru ? 'Услуги — ' : 'Services — ') + selected.join(', '),
+      requests.size && (ru ? 'Интересуют варианты — ' : 'Interested in — ') + [...requests.values()].join(', '),
       goal,
       date && (ru ? 'Желаемый срок — ' : 'Target date — ') + date,
       ru ? 'Подскажите, сколько это будет стоить и когда сможете начать?' : 'Could you share an estimate and your availability?'
     ].filter(Boolean).join('\n\n');
+    if (message.length > 1900) {
+      $('#goal').setCustomValidity(ru ? 'Сократите текст или уберите часть примеров, чтобы бриф поместился в одно сообщение.' : 'Shorten the description or remove a few examples to fit one message.');
+      $('#goal').reportValidity();
+      $('#goal').setCustomValidity('');
+      return;
+    }
+    $('#message').value = message;
     $('#copy-brief').disabled = false;
     showPreview(true);
   };
