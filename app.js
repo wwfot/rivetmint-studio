@@ -1,5 +1,39 @@
 const $ = selector => document.querySelector(selector);
 const ru = document.documentElement.lang === 'ru';
+const themeButton = $('#theme');
+const worlds = ['Aetheria','Frostveil','Bloomcraft','Blackstone','NEXUS'];
+let currentWorld = 0;
+const hero = $('.hero');
+function setWorld(index) {
+  currentWorld = (index + worlds.length) % worlds.length;
+  const name = worlds[currentWorld];
+  const id = name.toLowerCase();
+  const link = $('.showreel a');
+  link.href = (ru ? 'portfolio.html#' : 'portfolio-en.html#') + id;
+  link.querySelector('b').firstChild.textContent = name + ' ';
+  link.querySelector('small').textContent = '0'+(currentWorld+1)+' / 05';
+  if (hero.dataset.world === id) return;
+  hero.dataset.world = id;
+  const img = $('.landscape img');
+  img.src = 'assets/'+id+'.webp';
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    img.animate([{opacity:.55},{opacity:1}], {duration:420});
+}
+function applyTheme(dark) {
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  $('meta[name="theme-color"]').content = dark ? '#081529' : '#ffffff';
+  themeButton.setAttribute('aria-pressed',String(dark));
+  if(hero && currentWorld < 2) setWorld(dark ? 1 : 0);
+}
+themeButton.onclick = () => {
+  applyTheme(document.documentElement.dataset.theme !== 'dark');
+  try { localStorage.setItem('rivetmint.theme',document.documentElement.dataset.theme); } catch {}
+};
+applyTheme(document.documentElement.dataset.theme === 'dark');
+if(hero) {
+  $('.showreel button:first-child').onclick = () => setWorld(currentWorld-1);
+  $('.showreel button:last-child').onclick = () => setWorld(currentWorld+1);
+}
 const menu = $('#menu');
 function toggleMenu(open) {
   $('#nav').classList.toggle('open', open);
@@ -12,6 +46,14 @@ document.addEventListener('keydown', e => {
 });
 function preserveSection() {
   const alt = $('.switch');
+  if ($('#builder')) {
+    const params = new URLSearchParams(location.search);
+    const allowed = new URLSearchParams();
+    for(const [key,value] of params) {
+      if(['concept','service'].includes(key) && /^[a-zA-Z,-]{1,150}$/.test(value)) allowed.append(key,value);
+    }
+    alt.search = allowed;
+  }
   if (location.hash && document.getElementById(location.hash.slice(1))) alt.hash = location.hash;
   else alt.hash = '';
 }
@@ -69,7 +111,20 @@ if ($('#services')) {
   let previousHash = '#services';
   let filter = 'all';
 
+  const standalone = $('#services').dataset.service;
+  if (standalone) active = {id:standalone};
   const requests = new Map();
+  // Only service selections persist within this tab. Free text stays in the form.
+  const keyName = 'rivetmint.items.' + document.documentElement.lang;
+  try {
+    for(const [key,item] of JSON.parse(sessionStorage.getItem(keyName) || '[]')) {
+      const field = choices.find(box => box.value === key.split('/')[0]);
+      if (field && typeof item === 'string') {
+        field.checked = true;
+        requests.set(key,item);
+      }
+    }
+  } catch {}
   const search = $('#find-service');
   const normal = text => text.toLowerCase().replaceAll('ё', 'е').replace(/[^а-яa-z0-9]/g, '');
   const stem = word => word
@@ -120,20 +175,22 @@ if ($('#services')) {
     search.value = '';
     selectGroup(button.dataset.group);
   });
-  search.oninput = () => selectGroup('all');
-  $('.reset').onclick = () => {search.value = ''; selectGroup('all'); search.focus();};
-  search.onkeydown = event => {
-    if (event.key === 'Enter') {
-      event.preventDefault();
-      $('.card:not([hidden]) a')?.click();
-    }
-  };
+  if(search) {
+    search.oninput = () => selectGroup('all');
+    $('.reset').onclick = () => {search.value = ''; selectGroup('all'); search.focus();};
+    search.onkeydown = event => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        $('.card:not([hidden]) a')?.click();
+      }
+    };
+  }
 
   function updateSelections() {
     const count = requests.size;
     const button = $('.shortlist');
-    button.hidden = count === 0;
-    button.querySelector('span').textContent = (ru ? 'Мой бриф' : 'My brief') + ' · ' + count;
+    if(button) button.hidden = count === 0;
+    if(button) button.querySelector('span').textContent = (ru ? 'Мой бриф' : 'My brief') + ' · ' + count;
     $('#make-brief span').textContent = count
       ? (ru ? 'К брифу' : 'View brief') + ' · ' + count
       : (ru ? 'Составить бриф' : 'Create brief');
@@ -154,6 +211,7 @@ if ($('#services')) {
   }
   function showCard(card) {
     active = card;
+    $('#full-service').href = card.querySelector('a').href;
     if (card.hidden) {search.value = ''; selectGroup('all');}
     $('.detail-cover').className = 'detail-cover ' + card.classList[1];
     $('.eyebrow').textContent = filters.find(f => f.dataset.group === card.dataset.category).textContent;
@@ -198,11 +256,12 @@ if ($('#services')) {
     };
   });
   function dismissDetail() {
+    if(standalone) return;
     if (active && location.hash === '#' + active.id) setHash(previousHash);
     detail.close();
   }
   detail.oncancel = event => {event.preventDefault(); dismissDetail();};
-  detail.querySelector('.close').onclick = dismissDetail;
+  if(!standalone) detail.querySelector('.close').onclick = dismissDetail;
   brief.querySelector('.close').onclick = () => brief.close();
   [detail, brief].forEach(box => box.onclick = event => {
     if (event.target !== box) return;
@@ -213,8 +272,10 @@ if ($('#services')) {
       else brief.close();
     }
   });
-  window.addEventListener('hashchange', openFromHash);
-  openFromHash();
+  if(!standalone) {
+    window.addEventListener('hashchange', openFromHash);
+    openFromHash();
+  }
 
   async function copyText(button, value, fallback) {
     const span = button.querySelector('span');
@@ -241,7 +302,7 @@ if ($('#services')) {
     const card = picked.length === 1 && document.getElementById(picked[0].value);
     $('#goal').placeholder = card
       ? card.querySelector('template').content.querySelector('.prompt span').textContent
-      : defaultHint;
+      : (picked.length === 1 && picked[0].value === standalone ? $('#scope .prompt span').textContent : defaultHint);
   }
   function showPreview(on) {
     if (!on) updateBriefHint();
@@ -252,6 +313,7 @@ if ($('#services')) {
     (on ? $('#message') : brief.querySelector('.close')).focus({preventScroll:true});
   }
   function showRequests() {
+    try {sessionStorage.setItem(keyName,JSON.stringify([...requests]));} catch {}
     updateSelections();
     const list = $('#requests');
     list.replaceChildren();
@@ -260,11 +322,18 @@ if ($('#services')) {
       row.type = 'button';
       row.textContent = title + ' ×';
       row.setAttribute('aria-label',(ru ? 'Убрать из брифа ' : 'Remove from brief ') + title);
-      row.onclick = () => {requests.delete(key); showRequests();};
+      row.onclick = () => {
+        requests.delete(key);
+        const id = key.split('/')[0];
+        if (![...requests.keys()].some(k=>k.startsWith(id+'/'))) choices.find(box=>box.value===id).checked = false;
+        showRequests();
+        updateBriefHint();
+      };
       list.append(row);
     }
     list.hidden = !requests.size;
   }
+  showRequests();
   function startBrief(example) {
     choices.find(box => box.value === active.id).checked = true;
     if (example) requests.set(active.id + '/' + example, example);
@@ -272,6 +341,16 @@ if ($('#services')) {
     dismissDetail();
     showPreview(false);
   }
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    try {
+      const items = JSON.parse(sessionStorage.getItem(keyName) || '[]');
+      requests.clear();
+      for (const [k,v] of items) requests.set(k,v);
+      choices.forEach(box=>box.checked=[...requests.keys()].some(k=>k.startsWith(box.value+'/')));
+      showRequests();
+    } catch {}
+  });
   $('#make-brief').onclick = () => {
     if (!requests.size || [...requests.keys()].some(key => key.startsWith(active.id + '/'))) startBrief();
     else {dismissDetail(); showPreview(false);}
