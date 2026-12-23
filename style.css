@@ -480,3 +480,86 @@ textarea::placeholder,.field input::placeholder{color:#637995}
   #scope .jump-rate{display:flex;align-items:center;gap:6px;align-self:start;color:var(--blue);font-size:.865rem;font-weight:650;margin-bottom:-9px}
   .jump-rate svg{width:15px;height:15px}
 }
+
+/* Search across the specialties in each category. */
+.find-row,.find,.range-head,.offer-top,.offer,.offer summary,.sample-work>summary{display:flex;align-items:center}
+.find-row{gap:16px;margin:21px 0 23px}
+.find{flex:1;min-width:0;background:#f7faff;border:1px solid #dfe9f7;border-radius:14px;min-height:48px;color:#516889;padding:0 16px;gap:12px}
+.find input{width:100%;min-width:0;padding:12px 0;outline:none;border:none;background:none;font:inherit;color:var(--ink);font-size:.945rem}
+.find input::placeholder{color:#5c7090}
+.find:focus-within{box-shadow:0 0 0 3px #dceaff;border-color:#6295ee;background:white}
+.find .i{height:19px;width:19px}
+.shortlist{background:#e8f1ff;justify-content:center;min-height:47px;border-radius:12px;padding:0 18px;font-size:.95rem;white-space:nowrap}
+.empty{padding:10px 0 20px}
+.empty .reset{margin-top:8px}
+.match{font-weight:600}
+#scope{display:flex;flex-direction:column;gap:17px}
+#scope>*{flex:none}
+.offer-top,.range-head{justify-content:space-between;gap:20px}
+#scope .pitch{max-width:740px;font-size:.98rem}
+#scope .jump-rate{display:inline-flex;align-items:center;gap:4px;color:#1558df;font-weight:650;font-size:.89rem;white-space:nowrap;padding:9px 0;margin:0}
+#scope .jump-rate svg{width:16px}
+#scope .range-head h3{margin:0}
+.range-head>span{font-size:.855rem;color:#516889}
+.offer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:-3px}
+.offer-grid>div{display:grid;align-content:start;gap:7px}
+.offer{border:1px solid var(--line);border-radius:12px;align-items:flex-start;gap:5px;padding:0 7px 0 14px;transition:border-color .15s,background .15s}
+.offer:hover,.offer:has([open]){border-color:#a6c4f6}
+.offer.hit{box-shadow:inset 4px 0 #518de8}
+.offer.picked{background:#f1f7ff;border-color:#9bbffb}
+.offer details{flex:1;min-width:0}
+.offer summary,.sample-work>summary,.delivery>summary{cursor:pointer;list-style:none}
+#scope summary::-webkit-details-marker{display:none}
+.offer summary{justify-content:space-between;gap:8px;line-height:1.28;min-height:48px;padding:9px 5px 9px 0;font-size:.948rem;letter-spacing:-.02em;font-weight:610}
+.offer [open] summary,.offer summary:hover,.sample-work>summary:hover,.delivery>summary:hover{color:var(--blue)}
+#scope .offer p{margin:0 0 14px;line-height:1.55;font-size:.9rem}
+#scope .pick{width:34px;height:34px;margin-top:7px;border-radius:9px;background:#edf4ff;display:grid;place-items:center;flex:none;color:#124fbf}
+#scope .pick:hover{background:#dcecff}
+#scope .picked .pick{background:var(--blue);color:white}
+.offer .pick .i{width:17px;height:17px;stroke-width:2.5}
+.offer:not(.picked) .check,.offer.picked .plus{display:none}
+#scope .chevron{width:17px;height:17px;color:#567195;transition:transform .16s}
+#scope details[open]>summary .chevron{transform:rotate(180deg)}
+#scope .delivery{padding:0 18px;width:100%;border-radius:14px}
+#scope .scope-rate{padding:12px 0;margin:0;border-bottom:0;gap:20px;align-items:center;flex-wrap:nowrap}
+#scope .scope-rate .price{background:transparent;padding:0;border:0}
+#scope .scope-rate strong{font-weight:650;font-size:.96rem}
+#scope .scope-rate .chevron{margin-left:auto}
+.scope-content{padding:4px 0 18px}
+#scope .scope-content h3{font-size:1.05rem}
+.sample-work>summary{justify-content:space-between;gap:10px;padding:4px 2px;font-weight:650}
+.sample-work .scenarios{margin:10px 0 3px}
+#scope .prompt{font-size:.91rem}
+#requests:not([hidden]){padding-top:10px;border-top:1px solid var(--line)}
+#requests:not([hidden])::before{content:'Выбранные работы';width:100%;font-size:.94rem;font-weight:650}
+[lang=en] #requests:not([hidden])::before{content:'Selected work'}
+@media(max-width:900px){
+  .offer-grid{gap:12px}
+  .offer summary{font-size:.9rem}
+}
+@media(max-width:760px){
+  .offer-grid{grid-template-columns:1fr;gap:7px}
+  .range-head{align-items:flex-start;flex-direction:column;gap:3px}
+  .range-head>span{font-size:.8rem}
+  #scope .pitch{font-size:.92rem}
+  #scope{padding:17px;gap:14px}
+  .offer-top{display:block}
+  #scope .jump-rate{padding:8px 0 0}
+  .find-row{margin:16px 0;gap:8px;flex-wrap:wrap}
+  .find{padding:0 10px;gap:7px;min-height:43px;min-width:100%}
+  .find input{font-size:1rem;padding:10px 0}
+  .find input::placeholder{font-size:.82rem}
+  .shortlist{width:100%;min-height:42px}
+  #scope .scope-rate{gap:12px}
+  #scope .scope-rate strong{font-size:.875rem;min-width:0}
+  #scope .delivery{padding:0 12px}
+  .offer{padding-left:12px}
+  #scope .pick{width:37px;height:37px;margin-top:6px}
+  .offer summary{min-height:49px}
+}
+@media(max-width:390px){
+  #scope{padding:16px 12px}
+  #scope .scope-rate{gap:8px}
+  #scope .scope-rate .price{font-size:.98rem}
+  #scope .scope-rate strong{font-size:.82rem}
+}

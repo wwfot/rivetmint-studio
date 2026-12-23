@@ -69,14 +69,84 @@ if ($('#services')) {
   let previousHash = '#services';
   let filter = 'all';
 
+  const requests = new Map();
+  const search = $('#find-service');
+  const normal = text => text.toLowerCase().replaceAll('ё', 'е').replace(/[^а-яa-z0-9]/g, '');
+  const stem = word => word
+    .replace(/^(обложк|анимаци|текстур|сборк|проверки|иконк|картинк|настройк|разработк|заставк|систем|механик|превью|видеосъемк)(а|и|у|е|ой|ов|ок|ю|я|ы|ий|ями|ах)$/, '$1')
+    .replace(/^(сайт|сервер|лаунчер|логотип|плагин|текстурпак|ресурспак|форум|бот|мод|интерфейс|баннер|трейлер|предмет|ранг|квест|эффект)(а|ы|у|ов|е|ам|ом|ами|ах)$/, '$1');
+  const index = new Map(cards.map(card => {
+    const title = card.querySelector('h3').textContent;
+    const subjects = [...card.querySelector('template').content.querySelectorAll('.offer')];
+    return [card, {
+      title: normal(title),
+      description: normal(card.querySelector('.summary').textContent),
+      subjects: subjects.map(row => {
+        const name = row.querySelector('summary span').textContent;
+        return {name, keywords:normal(name + ' ' + row.dataset.other), description:normal(row.querySelector('p').textContent)};
+      })
+    }];
+  }));
+  function matchOptions(card) {
+    const query = search.value.toLowerCase().trim().split(/\s+/).map(normal).map(stem).filter(term => term && !['для','с','и','на','of','a','and','for'].includes(term));
+    const group = index.get(card);
+    const joined = query.join('');
+    if (joined.length > 3 && !query.includes(joined)) {
+      const exact = group.subjects.filter(s => s.keywords.includes(joined));
+      if (exact.length) return exact;
+    }
+    if (!query.length || query.every(term => group.title.includes(term))) return null;
+    const hits = group.subjects.filter(s => query.every(term => group.title.includes(term) || s.keywords.includes(term)));
+    if (hits.length) return hits;
+    if (query.every(term => group.description.includes(term))) return null;
+    return group.subjects.filter(s => query.every(term => group.title.includes(term) || s.description.includes(term)));
+  }
   function selectGroup(group) {
     filter = group;
     filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.group === group)));
-    cards.forEach(card => card.hidden = group !== 'all' && card.dataset.category !== group);
+    cards.forEach(card => {
+      const hits = matchOptions(card);
+      card.hidden = (group !== 'all' && card.dataset.category !== group) || hits?.length === 0;
+      const match = card.querySelector('.match');
+      match.hidden = !hits?.length;
+      match.textContent = hits?.slice(0,2).map(s => s.name).join(' · ') || '';
+      card.querySelector('.summary').hidden = !match.hidden;
+    });
     const count = cards.filter(card => !card.hidden).length;
-    $('#count').textContent = ru ? 'Показано услуг — ' + count : 'Services shown — ' + count;
+    $('.empty').hidden = !!count;
+    $('#count').textContent = ru ? 'Показано направлений — ' + count : 'Categories shown — ' + count;
   }
-  filters.forEach(button => button.onclick = () => selectGroup(button.dataset.group));
+  filters.forEach(button => button.onclick = () => {
+    search.value = '';
+    selectGroup(button.dataset.group);
+  });
+  search.oninput = () => selectGroup('all');
+  $('.reset').onclick = () => {search.value = ''; selectGroup('all'); search.focus();};
+  search.onkeydown = event => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      $('.card:not([hidden]) a')?.click();
+    }
+  };
+
+  function updateSelections() {
+    const count = requests.size;
+    const button = $('.shortlist');
+    button.hidden = count === 0;
+    button.querySelector('span').textContent = (ru ? 'Мой бриф' : 'My brief') + ' · ' + count;
+    $('#make-brief span').textContent = count
+      ? (ru ? 'К брифу' : 'View brief') + ' · ' + count
+      : (ru ? 'Составить бриф' : 'Create brief');
+    for (const row of all('#scope .offer')) {
+      const name = row.querySelector('summary span').textContent;
+      const picked = requests.has(active.id + '/' + name);
+      row.classList.toggle('picked', picked);
+      const toggle = row.querySelector('.pick');
+      toggle.setAttribute('aria-pressed', String(picked));
+      toggle.title = picked ? (ru ? 'Убрать из брифа' : 'Remove from brief') : (ru ? 'Добавить в бриф' : 'Add to brief');
+      toggle.setAttribute('aria-label', toggle.title + ' — ' + name);
+    }
+  }
 
   function setHash(hash) {
     history.replaceState(null, '', location.pathname + location.search + hash);
@@ -84,11 +154,25 @@ if ($('#services')) {
   }
   function showCard(card) {
     active = card;
-    if (card.hidden) selectGroup('all');
+    if (card.hidden) {search.value = ''; selectGroup('all');}
     $('.detail-cover').className = 'detail-cover ' + card.classList[1];
     $('.eyebrow').textContent = filters.find(f => f.dataset.group === card.dataset.category).textContent;
     $('#selected-title').textContent = card.querySelector('h3').textContent;
     $('#scope').replaceChildren(card.querySelector('template').content.cloneNode(true));
+    const hits = matchOptions(card);
+    if (hits?.length) {
+      const rows = all('#scope .offer');
+      const match = row => hits.some(hit => hit.name === row.querySelector('summary span').textContent);
+      const matches = rows.filter(match);
+      const ordered = [...matches, ...rows.filter(row => !match(row))];
+      const groups = all('#scope .offer-grid > div');
+      ordered.forEach((row,i) => {
+        row.classList.toggle('hit', i < matches.length);
+        groups[Number(i >= Math.ceil(rows.length/2))].append(row);
+      });
+      if (matches.length === 1) matches[0].querySelector('details').open = true;
+    }
+    updateSelections();
     if (!detail.open) detail.showModal();
     $('#scope').scrollTop = 0;
     detail.scrollTop = 0;
@@ -167,8 +251,8 @@ if ($('#services')) {
     brief.scrollTop = 0;
     (on ? $('#message') : brief.querySelector('.close')).focus({preventScroll:true});
   }
-  const requests = new Map();
   function showRequests() {
+    updateSelections();
     const list = $('#requests');
     list.replaceChildren();
     for (const [key,title] of requests) {
@@ -188,12 +272,26 @@ if ($('#services')) {
     dismissDetail();
     showPreview(false);
   }
-  $('#make-brief').onclick = () => startBrief();
+  $('#make-brief').onclick = () => {
+    if (!requests.size || [...requests.keys()].some(key => key.startsWith(active.id + '/'))) startBrief();
+    else {dismissDetail(); showPreview(false);}
+  };
   $('#scope').onclick = event => {
     if (event.target.closest('.jump-rate')) {
       const delivery = $('#scope .delivery');
-      delivery.focus({preventScroll:true});
+      delivery.open = true;
+      delivery.querySelector('summary').focus({preventScroll:true});
       delivery.scrollIntoView({block:'start'});
+      return;
+    }
+    const pick = event.target.closest('.pick');
+    if (pick) {
+      const name = pick.closest('.offer').querySelector('summary span').textContent;
+      const key = active.id + '/' + name;
+      if (requests.has(key)) requests.delete(key);
+      else requests.set(key, name);
+      choices.find(box => box.value === active.id).checked = [...requests.keys()].some(key => key.startsWith(active.id + '/'));
+      showRequests();
       return;
     }
     const button = event.target.closest('.choose-case');
@@ -224,7 +322,7 @@ if ($('#services')) {
     const message = [
       ru ? 'Привет, Rivetmint! Хочу обсудить проект.' : 'Hi Rivetmint! I’d like to discuss a project.',
       (ru ? 'Услуги — ' : 'Services — ') + selected.join(', '),
-      requests.size && (ru ? 'Интересуют варианты — ' : 'Interested in — ') + [...requests.values()].join(', '),
+      requests.size && (ru ? 'Что нужно — ' : 'Requested work — ') + [...requests.values()].join(', '),
       goal,
       date && (ru ? 'Желаемый срок — ' : 'Target date — ') + date,
       ru ? 'Подскажите, сколько это будет стоить и когда сможете начать?' : 'Could you share an estimate and your availability?'
