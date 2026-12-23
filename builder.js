@@ -17,18 +17,18 @@
   const picture = n => '<span aria-hidden="true" class="rb-art" style="background-position:'+ (n%3*50)+'% '+(Math.floor(n/3)*100/3)+'%"></span>';
   // Same independent RUB and EUR rates as the service sheets. Days are indicative only.
   const services = [
-    ['packs',t('Сборка сервера','Server setup'),9900,150,5,5],
-    ['plugins-custom',t('Плагины Rivetmint','Rivetmint plugins'),3900,60,2,2],
-    ['mods',t('Моды','Mods'),6500,100,3,4],
-    ['launchers',t('Лаунчер','Launcher'),15900,250,6,6],
-    ['design',t('Дизайн','Design'),2200,35,1,1],
-    ['video',t('Видео и анимация','Video & animation'),4900,75,2,0],
-    ['web',t('Сайт','Website'),11900,180,5,3],
-    ['forums',t('Форум','Forum'),7900,120,4,7],
-    ['bots',t('Discord-бот','Discord bot'),5500,85,3,11],
-    ['performance',t('Оптимизация','Performance'),4500,70,2,10],
-    ['audit',t('Аудит защиты','Security review'),5200,80,2,8],
-    ['qa',t('Тестирование','Testing & QA'),3200,50,2,9]
+    ['packs',t('Сборка сервера','Server setup'),5490,85,5,5],
+    ['plugins-custom',t('Плагины Rivetmint','Rivetmint plugins'),1990,30,2,2],
+    ['mods',t('Моды','Mods'),3490,55,3,4],
+    ['launchers',t('Лаунчер','Launcher'),7900,120,6,6],
+    ['design',t('Дизайн','Design'),990,15,1,1],
+    ['video',t('Видео и анимация','Video & animation'),2490,39,2,0],
+    ['web',t('Сайт','Website'),5900,90,5,3],
+    ['forums',t('Форум','Forum'),3900,60,4,7],
+    ['bots',t('Discord-бот','Discord bot'),2990,45,3,11],
+    ['performance',t('Оптимизация','Performance'),2490,39,2,10],
+    ['audit',t('Аудит защиты','Security review'),2490,39,2,8],
+    ['qa',t('Тестирование','Testing & QA'),1490,25,2,9]
   ].map(([id,name,rub,eur,days,art])=>({id,name,rub,eur,days,art}));
   const query = new URLSearchParams(location.search);
   const concepts = ['Frostveil','Aetheria','Blackstone','Bloomcraft','NEXUS'];

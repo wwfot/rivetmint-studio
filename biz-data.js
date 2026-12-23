@@ -1,6 +1,6 @@
 window.businessServices = [
   {
-    id: 'brand', group: 'design', rub: 12900, eur: 190,
+    id: 'brand', group: 'design', rub: 6900, eur: 105,
     ru: {
       name: 'Фирменный стиль',
       intro: 'Создадим визуальный образ компании и покажем, как использовать его на экране, в печати и на упаковке.',
@@ -17,7 +17,7 @@ window.businessServices = [
     }
   },
   {
-    id: 'ux', group: 'design', rub: 9900, eur: 150,
+    id: 'ux', group: 'design', rub: 4900, eur: 75,
     ru: {
       name: 'Дизайн интерфейсов',
       intro: 'Спроектируем путь клиента от первого экрана до заказа. В прототипе можно проверить переходы до начала разработки.',
@@ -34,7 +34,7 @@ window.businessServices = [
     }
   },
   {
-    id: 'creative', group: 'design', rub: 3900, eur: 60,
+    id: 'creative', group: 'design', rub: 1490, eur: 25,
     ru: {
       name: 'Реклама и соцсети',
       intro: 'Оформим рекламное предложение под площадку. Сохраним акцент на продукте и читаемость текста в разных форматах.',
@@ -51,7 +51,7 @@ window.businessServices = [
     }
   },
   {
-    id: 'slides', group: 'design', rub: 6900, eur: 105,
+    id: 'slides', group: 'design', rub: 3490, eur: 55,
     ru: {
       name: 'Презентации и КП',
       intro: 'Соберём аргументы, цифры и условия в понятную презентацию для переговоров, выступления или отправки клиенту.',
@@ -68,7 +68,7 @@ window.businessServices = [
     }
   },
   {
-    id: 'landing', group: 'web', rub: 14900, eur: 230,
+    id: 'landing', group: 'web', rub: 7900, eur: 120,
     ru: {
       name: 'Лендинги',
       intro: 'Запустим страницу под одно предложение. Посетитель увидит условия, получит ответы на вопросы и сможет оставить заявку.',
@@ -85,7 +85,7 @@ window.businessServices = [
     }
   },
   {
-    id: 'web', group: 'web', rub: 34900, eur: 540,
+    id: 'web', group: 'web', rub: 18900, eur: 290,
     ru: {
       name: 'Корпоративные сайты',
       intro: 'Разложим услуги и проекты по разделам. Сотрудники смогут обновлять цены, новости и контакты через панель управления.',
@@ -102,7 +102,7 @@ window.businessServices = [
     }
   },
   {
-    id: 'shop', group: 'web', rub: 49900, eur: 760,
+    id: 'shop', group: 'web', rub: 27900, eur: 425,
     ru: {
       name: 'Интернет-магазины',
       intro: 'Соберём путь от каталога до подтверждения заказа. Менеджер увидит состав корзины, сумму и контакты покупателя.',
@@ -119,7 +119,7 @@ window.businessServices = [
     }
   },
   {
-    id: 'apps', group: 'web', rub: 45900, eur: 700,
+    id: 'apps', group: 'web', rub: 26900, eur: 410,
     ru: {
       name: 'Веб-приложения',
       intro: 'Перенесём рабочий процесс из таблиц в браузер. Сотрудники смогут создавать записи, проверять данные и менять статусы.',
@@ -136,7 +136,7 @@ window.businessServices = [
     }
   },
   {
-    id: 'portal', group: 'web', rub: 28900, eur: 445,
+    id: 'portal', group: 'web', rub: 15900, eur: 245,
     ru: {
       name: 'Личные кабинеты',
       intro: 'Дадим клиентам доступ к своим заказам, документам и истории обращений без звонков менеджеру.',
@@ -153,7 +153,7 @@ window.businessServices = [
     }
   },
   {
-    id: 'crm', group: 'tools', rub: 16900, eur: 260,
+    id: 'crm', group: 'tools', rub: 8900, eur: 135,
     ru: {
       name: 'Внедрение CRM',
       intro: 'Настроим этапы сделки, ответственных и напоминания. Руководитель увидит, какие заявки остались без ответа.',
@@ -170,7 +170,7 @@ window.businessServices = [
     }
   },
   {
-    id: 'dashboard', group: 'tools', rub: 19900, eur: 310,
+    id: 'dashboard', group: 'tools', rub: 10900, eur: 165,
     ru: {
       name: 'Аналитика и отчёты',
       intro: 'Согласуем формулы и соберём показатели в одной панели. Можно будет сравнить периоды и проверить цифры по источнику.',
@@ -187,7 +187,7 @@ window.businessServices = [
     }
   },
   {
-    id: 'booking', group: 'tools', rub: 11900, eur: 185,
+    id: 'booking', group: 'tools', rub: 5900, eur: 90,
     ru: {
       name: 'Онлайн-запись',
       intro: 'Клиент выберет услугу, специалиста и свободное время. Запись появится в расписании, а клиент получит подтверждение.',
@@ -204,7 +204,7 @@ window.businessServices = [
     }
   },
   {
-    id: 'bot', group: 'tools', rub: 10900, eur: 170,
+    id: 'bot', group: 'tools', rub: 5900, eur: 90,
     ru: {
       name: 'Чат-боты',
       intro: 'Спроектируем диалог в мессенджере. Бот уточнит запрос, соберёт нужные сведения и передаст их сотруднику.',
@@ -221,7 +221,7 @@ window.businessServices = [
     }
   },
   {
-    id: 'automation', group: 'tools', rub: 13900, eur: 215,
+    id: 'automation', group: 'tools', rub: 7900, eur: 120,
     ru: {
       name: 'Автоматизация процессов',
       intro: 'Опишем правила повторяющейся задачи, настроим её выполнение и покажем, какие случаи требуют решения сотрудника.',
@@ -238,7 +238,7 @@ window.businessServices = [
     }
   },
   {
-    id: 'integrations', group: 'tools', rub: 18900, eur: 290,
+    id: 'integrations', group: 'tools', rub: 10900, eur: 165,
     ru: {
       name: 'Интеграции и API',
       intro: 'Свяжем сервисы, сопоставим поля и зададим правила для повторных запросов, чтобы заказы не приходилось переносить вручную.',
@@ -255,7 +255,7 @@ window.businessServices = [
     }
   },
   {
-    id: 'audit', group: 'audit', rub: 7900, eur: 120,
+    id: 'audit', group: 'audit', rub: 3900, eur: 60,
     ru: {
       name: 'Аудит UX и конверсии',
       intro: 'Пройдём путь покупателя от входа до заявки. Покажем, где мешают навигация, неясные условия и лишние поля.',
@@ -272,7 +272,7 @@ window.businessServices = [
     }
   },
   {
-    id: 'technical', group: 'audit', rub: 9500, eur: 145,
+    id: 'technical', group: 'audit', rub: 4900, eur: 75,
     ru: {
       name: 'Технический аудит',
       intro: 'Разберём загрузку страниц и работу интерфейса. Свяжем задержки с конкретными изображениями, скриптами и запросами.',
@@ -289,7 +289,7 @@ window.businessServices = [
     }
   },
   {
-    id: 'security', group: 'audit', rub: 14900, eur: 230,
+    id: 'security', group: 'audit', rub: 8900, eur: 135,
     ru: {
       name: 'Аудит доступа и защиты',
       intro: 'Проверим настройки принадлежащей вам системы по согласованному перечню. Работаем в режиме чтения без имитации атак.',
@@ -306,7 +306,7 @@ window.businessServices = [
     }
   },
   {
-    id: 'qa', group: 'audit', rub: 6500, eur: 100,
+    id: 'qa', group: 'audit', rub: 3490, eur: 55,
     ru: {
       name: 'Тестирование и QA',
       intro: 'Проверим ключевые действия перед релизом. К каждой найденной ошибке приложим шаги, условия и ожидаемый результат.',
@@ -323,7 +323,7 @@ window.businessServices = [
     }
   },
   {
-    id: 'seo', group: 'growth', rub: 11900, eur: 180,
+    id: 'seo', group: 'growth', rub: 6500, eur: 100,
     ru: {
       name: 'Поисковая оптимизация',
       intro: 'Сопоставим запросы покупателей со страницами сайта и подготовим их к индексации в поисковых системах.',
@@ -340,7 +340,7 @@ window.businessServices = [
     }
   },
   {
-    id: 'support', group: 'growth', rub: 4900, eur: 75,
+    id: 'support', group: 'growth', rub: 2490, eur: 39,
     ru: {
       name: 'Поддержка и доработки',
       intro: 'Возьмём в работу конкретную задачу на действующем сайте. Согласуем изменения и проверим результат после публикации.',
