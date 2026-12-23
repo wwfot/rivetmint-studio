@@ -58,24 +58,158 @@
   const root = document.querySelector('#bundles');
   if(!root) return;
   const grid=root.querySelector('.bundle-list');
-  function render(group) {
-    const mc=group==='mc';
-    const items=mc ? window.minecraftRates : window.businessServices;
-    const dest=(mc?'builder':'business')+(ru?'':'-en')+'.html';
-    grid.innerHTML=packs[group].map(([key,ids,title,desc,...parts])=>{
-      const rates=ids.map(id=>items.find(s=>s.id===id));
-      const total=currency=>rates.reduce((sum,s)=>sum+s[currency],0);
-      const rub=total('rub').toLocaleString('ru-RU')+' ₽', euro=total('eur');
-      return `<article>
-        <h3>${title}</h3><p>${desc}</p>
-        <ul>${parts.map(part=>'<li>'+part+'</li>').join('')}</ul>
-        <div class="bundle-end">
-          <strong>${t('от '+rub+' <span>или от '+euro+' €</span>','from €'+euro+' <span>or from '+rub+'</span>')}</strong>
-          <a data-bundle="${key}" href="${dest}?pack=${key}${mc?'':'#estimate'}" aria-label="${t('Выбрать пакет','Choose package')} — ${title}">${t('Выбрать','Choose')} <span aria-hidden="true">↗</span></a>
-        </div></article>`;
-    }).join('');
-    root.querySelectorAll('button[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(group===b.dataset.tab)));
+  // Only service ids enter the share link. Descriptions, contact details
+  // and form fields remain in the visitor's tab.
+  const search=new URLSearchParams(location.search);
+  const tabs=[...root.querySelectorAll('button[data-tab]')];
+  const available=tabs.length?['mc','biz']:[root.dataset.group];
+  let group=available.find(g=>get(g,search.get('kit')))||root.dataset.group;
+  const presets={mc:'survival',biz:'brand'};
+  const selections=new Map();
+  const linked=get(group,search.get('kit'));
+  if(linked){
+    presets[group]=linked[0];
+    const valid=linked[1].filter(id=>search.get('items')?.split(',').includes(id));
+    if(valid.length)selections.set(linked[0],new Set(valid));
   }
-  root.querySelectorAll('button[data-tab]').forEach(b=>b.onclick=()=>render(b.dataset.tab));
-  render(root.dataset.group);
+  const compact=matchMedia('(prefers-reduced-motion: reduce)');
+  const fmt=(value,currency)=>currency==='rub'?value.toLocaleString('ru-RU')+' ₽':(ru?value+' €':'€'+value);
+  const main=ru?'rub':'eur', alt=ru?'eur':'rub';
+  const from=t('от ','from ');
+  const getRates=ids=>ids.map(id=>(group==='mc'?window.minecraftRates:window.businessServices).find(s=>s.id===id));
+  const sum=(rates,c)=>rates.reduce((n,r)=>n+r[c],0);
+  const copy=t('Ссылка на расчёт','Copy estimate link');
+  const svg='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">';
+  const linkIcon=svg+'<path d="m9 15 6-6m-7 2-3 3a4.25 4.25 0 0 0 6 6l3-3m-4-10 3-3a4.25 4.25 0 0 1 6 6l-3 3"/></svg>';
+  const listTitle=t('Выберите пакет','Choose a package');
+  const subtitle=t('Отметьте нужные услуги. Круг показывает долю каждой в общей цене. Расчётом можно поделиться по ссылке.','Choose the services you need. The ring shows how much each one costs as a share of the total. Copy the link to share your estimate.');
+  root.querySelector('.bundle-top p').textContent=subtitle;
+  grid.className='mixer';
+  grid.innerHTML=`<div class="presets" role="group" aria-label="${listTitle}"></div>
+    <div class="mix-body">
+      <div class="mix-header">
+        <div class="dial"><svg viewBox="-110 -110 220 220" aria-hidden="true"></svg>
+          <div aria-live="polite" aria-atomic="true"></div></div>
+        <div class="mix-copy"><h3></h3><p></p></div>
+      </div>
+      <div class="mix-options"></div>
+      <div class="mix-cta">
+        <button class="share-estimate">${linkIcon}<span>${copy}</span></button>
+        <a>${t('К брифу','Open brief')} <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="mix-notice" role="status"></div>
+    </div>`;
+  const el=sel=>grid.querySelector(sel);
+  const dial=el('.dial svg'),options=el('.mix-options'),next=el('.mix-cta a'),share=el('.share-estimate');
+  const colors=['var(--signal)','var(--second)','var(--third)'];
+  const ticks=Array.from({length:120},(_,i)=>{
+    const line=document.createElementNS('http://www.w3.org/2000/svg','path');
+    line.setAttribute('transform','rotate('+(i*3)+')');
+    line.setAttribute('d','M0 -79V-102');
+    line.setAttribute('stroke-width',3.24);
+    dial.append(line);return line;
+  });
+  let active,rates,picked,flash,token=0;
+  // A changed package is a custom selection. Only fully intact packages
+  // are passed to the estimators as named presets.
+  function syncLanguage(){
+    const language=document.querySelector('a.switch');
+    if(language)language.search=location.hash==='#bundles'&&picked.size?shareURL().search:'';
+  }
+  window.addEventListener('hashchange',syncLanguage);
+  function showPreset(key){
+    presets[group]=key;
+    active=get(group,key);
+    const [,ids,,, ...parts]=active;
+    rates=getRates(ids);
+    if(!selections.has(key))selections.set(key,new Set(ids));
+    picked=selections.get(key);
+    for(const button of grid.querySelectorAll('[data-kit]'))button.setAttribute('aria-pressed',String(button.dataset.kit===key));
+    const bullets=ids.length===parts.length ? parts : key==='brand'
+      ? [parts[0],parts.slice(1).join('. ')] : [parts.slice(0,2).join('. '),parts[2]];
+    options.innerHTML=rates.map((service,i)=>`<label class="mix-option" style="--swatch:${colors[i]}">
+        <input type="checkbox" value="${service.id}" ${picked.has(service.id)?'checked':''}>
+        <span class="mix-tick" aria-hidden="true">${svg}<path d="m5 12 4 4L19 6"/></svg></span>
+        <span><b>${service.name||service[ru?'ru':'en'].name}</b><small>${bullets[i]}</small></span>
+        <strong>${fmt(service[main],main)}</strong></label>`).join('');
+    for(const [index,row] of [...options.children].entries()){
+      const highlight=()=>{ for(const tick of ticks)tick.classList.toggle('lit',tick.index===index); };
+      const clear=()=>{ for(const tick of ticks)tick.classList.remove('lit'); };
+      row.onpointerenter=highlight;row.onpointerleave=clear;
+      row.addEventListener('focusin',highlight);row.addEventListener('focusout',clear);
+    }
+    if(!compact.matches)el('.mix-copy').animate([{opacity:.25,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:245,easing:'ease-out'});
+    update();
+  }
+  function update(){
+    token++;
+    const included=rates.filter(s=>picked.has(s.id));
+    const total=sum(included,main);
+    const changed=included.length!==rates.length;
+    el('.mix-copy h3').textContent=changed?t('Ваш набор услуг','Your selection'):active[2];
+    el('.mix-copy p').textContent=changed?t('Считаем только отмеченные услуги. Если нужно что-то ещё, добавьте это в брифе.','The price covers the checked services. You can add other requests in the brief.'):active[3];
+    const display=el('.dial div');
+    display.innerHTML=total?`<strong>${from}${fmt(total,main)}</strong><small>${t('или от ','or from ')}${fmt(sum(included,alt),alt)}</small>`:t('Выберите услуги','Select services');
+    let index=0,threshold=0;
+    for(const [i,tick] of ticks.entries()){
+      while(index<rates.length&&threshold<=(i+.5)*total/ticks.length){
+        const rate=rates[index++];
+        if(picked.has(rate.id))threshold+=rate[main];
+      }
+      const color=total?colors[index-1]:'var(--line)';
+      if(tick.getAttribute('stroke')!==color&&!compact.matches){
+        tick.animate([{opacity:.22},{opacity:1}],{duration:230,delay:i*1.35,fill:'backwards'});
+      }
+      tick.index=total?index-1:-1;tick.setAttribute('stroke',color);tick.classList.remove('lit');
+    }
+    next.dataset.bundle=active[0];
+    const mc=group==='mc';
+    const dest=(mc?'builder':'business')+(ru?'':'-en')+'.html';
+    const params=picked.size===rates.length?'pack='+active[0]:'service='+included.map(i=>i.id).join(',');
+    next.dataset.services=included.map(i=>i.id).join(',');
+    if(total)next.href=dest+'?'+params+(mc?'':'#estimate');
+    else next.removeAttribute('href');
+    next.setAttribute('aria-disabled',String(!total));
+    share.disabled=!total;
+    clearTimeout(flash);share.querySelector('span').textContent=copy;
+    el('.mix-notice').textContent=!total?t('Выберите хотя бы одну услугу.','Choose at least one service.'):
+      (root.dataset.group==='biz'?t('Выбранные услуги заменят текущую смету.','This will replace your current estimate.'):'');
+    syncLanguage();
+  }
+  function shareURL(){
+    const url=new URL(location.href);
+    url.search='';
+    url.searchParams.set('kit',active[0]);
+    url.searchParams.set('items',rates.filter(item=>picked.has(item.id)).map(item=>item.id).join(','));
+    url.hash='bundles';return url;
+  }
+  options.onchange=e=>{
+    if(e.target.checked)picked.add(e.target.value);else picked.delete(e.target.value);
+    update();
+  };
+  share.onclick=async()=>{
+    const link=shareURL().href,version=token;
+    try{
+      await navigator.clipboard.writeText(link);
+      if(version!==token)return;
+      const label=share.querySelector('span');label.textContent=t('Скопировано','Copied');
+      clearTimeout(flash);flash=setTimeout(()=>label.textContent=copy,2200);
+    }catch{
+      if(version!==token)return;
+      const input=document.createElement('input');input.value=link;input.readOnly=true;
+      input.setAttribute('aria-label',copy);el('.mix-notice').replaceChildren(input);input.select();
+    }
+  };
+  function render(newGroup){
+    group=newGroup;grid.dataset.kind=group;
+    el('.presets').innerHTML=packs[group].map(([key,ids,title],i)=>{
+      const all=getRates(ids);
+      return `<button data-kit="${key}"><span class="order">0${i+1}</span><span>${title}<small>${from}${fmt(sum(all,main),main)} · ${from}${fmt(sum(all,alt),alt)}</small></span>${svg}<path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>`;
+    }).join('');
+    grid.querySelectorAll('[data-kit]').forEach(btn=>btn.onclick=()=>showPreset(btn.dataset.kit));
+    tabs.forEach(b=>b.setAttribute('aria-pressed',String(group===b.dataset.tab)));
+    showPreset(presets[group]);
+  }
+  tabs.forEach(b=>b.onclick=()=>render(b.dataset.tab));
+  render(group);
 })();

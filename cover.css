@@ -10,31 +10,12 @@
 .mast h1{width:68.5%;margin:0}
 .mast h1 svg{display:block;width:100%;overflow:visible}
 .mast p{font-size:clamp(17px,1.66vw,32px);font-weight:520;letter-spacing:-.045em;line-height:1.25;color:var(--ink);width:26%}
-.divide{--split:50%;--h:clamp(340px,min(31vw,49svh),610px);position:relative;display:grid;grid-template-columns:var(--split) 1fr;transition:grid-template-columns .65s cubic-bezier(.22,.7,.22,1)}
+.divide{display:grid;position:relative}
 .divide a{min-width:0;display:block}
-.poster{height:var(--h);overflow:hidden;background:var(--paper)}
-.gate-mc .poster{border-radius:10px 0 0 10px}
-.gate-biz .poster{border-radius:0 10px 10px 0}
-.poster img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .85s cubic-bezier(.22,.7,.22,1)}
-.gate-mc img{object-position:49% 38%}
-.gate-biz img{object-position:38% 50%}
 .gate-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px 0 32px}
-.gate-mc .gate-caption{padding-right:clamp(22px,3vw,56px)}
-.gate-biz .gate-caption{padding-left:clamp(22px,3vw,56px)}
 .gate-caption h2{font-size:clamp(36px,3.55vw,69px);line-height:1.08}
 .gate-caption p{font-size:clamp(.94rem,1.22vw,1.35rem);letter-spacing:-.023em;line-height:1.38;margin-top:8px}
 .gate-caption .i{height:clamp(35px,3.6vw,64px);width:clamp(35px,3.6vw,64px);stroke-width:1.55;transition:transform .3s ease}
-.divide a:is(:hover,:focus-visible) .i{transform:translate(3px,-3px)}
-.hinge{position:absolute;top:calc(var(--h)/2);left:var(--split);transition:left .65s cubic-bezier(.22,.7,.22,1);transform:translate(-50%,-50%);pointer-events:none;width:clamp(64px,6.1vw,110px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(from 25deg,#b3bfc9,#f7fcff 12%,#7f8a9b 21%,#e0e9fa 28%,#fcfcff 32%,#8d99aa 44%,#fff 60%,#a7afbf 71%,#e0e8f4 81%,#fff 84%,#b3bfc9);box-shadow:0 7px 18px #0110296b,0 1px 3px #01081796,inset 0 2px 2px white,inset 0 -3px 2px #4c5571}
-.hinge>div{border:1px solid #8794ab;box-shadow:0 1px 1px #fff,inset 0 1px 2px #53627a99;background:linear-gradient(125deg,#c7d0de 8%,#fdfdff 38%,#e5e9f1 60%,#aeb6c4 100%);border-radius:50%;width:82%;aspect-ratio:1;display:grid;place-items:center}
-.hinge svg{width:57%;margin-left:4%;color:#0a2da8;filter:drop-shadow(0 1px 0 white);transform:rotate(-12deg);transition:transform .65s cubic-bezier(.22,.7,.22,1)}
-@media(hover:hover) and (min-width:1000px){
- .divide:has(.gate-mc:hover){--split:54%}
- .divide:has(.gate-biz:hover){--split:46%}
- .divide:has(.gate-mc:hover) .hinge svg{transform:rotate(12deg)}
- .divide:has(.gate-biz:hover) .hinge svg{transform:rotate(-33deg)}
- .divide a:hover img{transform:scale(1.025)}
-}
 .end,.end a{display:flex;align-items:center;font-weight:570;letter-spacing:-.025em}
 .end{flex-wrap:wrap;gap:14px 28px;padding-block:34px}
 .end a{gap:8px}
@@ -68,8 +49,6 @@
  .cover .talk{font-size:.8rem;padding:11px 12px;gap:8px}
  .cover header .tools{gap:10px}
  .divide{--h:clamp(172px,50vw,280px);display:block}
- .hinge{display:none}
- .divide a .poster{border-radius:7px}
  .divide .gate-caption{padding:14px 0 25px}
  .gate-caption h2{font-size:clamp(28px,7vw,36px)}
  .gate-caption p{margin-top:6px;font-size:clamp(.82rem,3.2vw,1rem);max-width:unset}

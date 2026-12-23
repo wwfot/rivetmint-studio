@@ -3,34 +3,21 @@
 .cover .gate-caption{align-items:flex-start}
 .cover .gate-caption p{color:var(--mid);max-width:37em;text-wrap:pretty;line-height:1.5}
 .cover .gate-caption svg{flex-shrink:0}
-.cover .gate-biz img{object-position:center}
-.b-image img{display:block;width:100%;height:auto;border-radius:8px}
 .catalog-note,#services .catalog-note{color:var(--mid);line-height:1.55;max-width:69ch;margin:1.2rem 0 1.8rem;letter-spacing:-.012em}
 #main .catalog-note + .find-row{margin-top:0}
 #estimate h2+p a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 #bundles{border-top:1px solid var(--line);padding-block:clamp(50px,6.6vw,112px)}
 #bundles h2,.how h2{color:var(--ink);font:650 clamp(2.4rem,4.35vw,5rem)/1.07 Inter,sans-serif;letter-spacing:-.055em;margin:0;text-wrap:balance}
 .bundle-top{display:flex;align-items:end;justify-content:space-between;gap:26px;margin-bottom:clamp(30px,3vw,56px)}
-.bundle-top p,.bundle-list p,.how p{font-size:clamp(1rem,1.14vw,1.18rem);line-height:1.55;color:var(--mid);letter-spacing:-.013em;text-wrap:pretty}
+.bundle-top p,.how p{font-size:clamp(1rem,1.14vw,1.18rem);line-height:1.55;color:var(--mid);letter-spacing:-.013em;text-wrap:pretty}
 .bundle-top p{max-width:62ch;margin:18px 0 0}
 .bundle-tabs{display:flex;gap:6px;border-bottom:1px solid var(--line)}
 .bundle-tabs button{font-weight:600;letter-spacing:-.02em;color:var(--mid);white-space:nowrap;min-height:48px;padding:0 18px;border-bottom:3px solid transparent;margin-bottom:-1px}
 .bundle-tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
 .bundle-tabs button:hover{color:var(--blue)}
-.bundle-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,28px)}
-.bundle-list article{background:color-mix(in srgb,var(--ink) 3.8%,var(--surface));border-radius:10px;display:flex;flex-direction:column;align-items:stretch;position:relative;padding:clamp(25px,2.7vw,50px)}
-.bundle-list h3,.process h3{margin:0;color:var(--ink);font:625 clamp(1.56rem,2.18vw,2.75rem)/1.12 Inter,sans-serif;letter-spacing:-.047em;text-wrap:balance}
-.bundle-list p{margin:14px 0 0;max-width:56ch}
-.bundle-list ul{list-style:none;padding:0;margin:24px 0 30px}
-.bundle-list li{font-size:clamp(.94rem,1.07vw,1.12rem);line-height:1.45;letter-spacing:-.015em;position:relative;padding-left:1.28em}
-.bundle-list li+li{margin-top:9px}
-.bundle-list li:before{content:"";position:absolute;left:2px;top:.45em;width:.35em;height:.56em;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
-.bundle-end{border-top:1px solid var(--line);padding-top:22px;margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.bundle-end strong{font-size:clamp(1.25rem,1.7vw,2.2rem);line-height:1.14;font-weight:650;letter-spacing:-.035em}
-.bundle-end strong span{display:block;color:var(--mid);font-size:.92rem;font-weight:480;letter-spacing:-.01em;margin-top:5px}
-.bundle-end a,.how button.talk{display:inline-flex;align-items:center;gap:18px;border-radius:7px;min-height:47px;font:580 1rem/1.15 Inter,sans-serif;letter-spacing:-.025em;background:var(--ink);color:var(--surface);padding:12px 19px}
-.bundle-end a:hover,.how button.talk:hover{background:#284e98;color:#fff}
-.bundle-end a span{font-size:1.22em}
+.process h3{margin:0;color:var(--ink);font:625 clamp(1.56rem,2.18vw,2.75rem)/1.12 Inter,sans-serif;letter-spacing:-.047em;text-wrap:balance}
+.how button.talk{display:inline-flex;align-items:center;gap:18px;border-radius:7px;min-height:47px;font:580 1rem/1.15 Inter,sans-serif;letter-spacing:-.025em;background:var(--ink);color:var(--surface);padding:12px 19px}
+.how button.talk:hover{background:#284e98;color:#fff}
 #b-package,#rb-package{font-weight:620;font-size:1.12rem;letter-spacing:-.02em;color:var(--ink);margin:14px 0}
 .how{background:#edf0f3;color:var(--ink);padding-block:clamp(58px,7vw,116px)}
 [data-theme=dark] .how{background:#161f2a}
@@ -47,22 +34,14 @@
  .bundle-top{display:block}.bundle-tabs{margin-top:18px;width:max-content}
  .process{grid-template-columns:1fr;gap:42px}
  .process p{max-width:62ch}
- .bundle-list article{padding:22px}
- .bundle-end a{font-size:.95rem;gap:9px;padding:11px 14px}
 }
 @media(max-width:760px){
  #bundles h2,.how h2{font-size:clamp(2rem,8vw,3rem)}
- .bundle-list{grid-template-columns:1fr}
- .bundle-list h3{font-size:1.55rem}
- .bundle-end{padding-top:18px}
- .bundle-list p,.how p,.bundle-top p{font-size:.975rem}
- .bundle-list ul{margin:20px 0 24px}
+ .how p,.bundle-top p{font-size:.975rem}
  .bundle-tabs{width:100%;gap:0}
  .bundle-tabs button{flex:1;padding:0 8px}
- .b-image img{max-height:62vw;object-fit:cover}
  .cover .gate-caption p{font-size:.94rem}
 }
-@media(max-width:385px){.bundle-list article{padding:18px}.bundle-end a{padding:10px 12px}.bundle-end strong{font-size:1.1rem}}
 #builder #rb-package{color:white;line-height:1.28;margin:10px 0;text-shadow:0 1px 5px #0e357766}
 #builder .rb-base{display:block;color:var(--mid);font-size:.865rem;letter-spacing:-.012em;line-height:1.37;margin:6px 0 8px;text-wrap:pretty}
 #builder .rb-choice.rb-service small{color:var(--ink);font-weight:600}

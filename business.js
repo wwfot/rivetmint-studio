@@ -37,7 +37,18 @@
     picked.clear();
     pack[1].forEach(id=>picked.add(id));
   }
+  function setServices(ids){
+    const valid=items.filter(s=>ids.includes(s.id));
+    if(!valid.length)return;
+    picked.clear();
+    valid.forEach(s=>picked.add(s.id));
+  }
   const url = new URL(location.href);
+  if(url.searchParams.has('service')){
+    setServices(url.searchParams.get('service').split(','));
+    url.searchParams.delete('service');
+    if(/^https?:$/.test(location.protocol))history.replaceState(null,'',url);
+  }
   if(url.searchParams.has('pack')){
     selectPack(url.searchParams.get('pack'));
     url.searchParams.delete('pack');
@@ -104,7 +115,8 @@
     if(bundle){
       if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
       e.preventDefault();
-      selectPack(bundle);
+      if(!btn.hasAttribute('href'))return;
+      setServices(btn.dataset.services.split(','));
       location.hash='estimate';
       one('#estimate').scrollIntoView();
     }
