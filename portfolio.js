@@ -104,10 +104,17 @@
     select('.pf-frame').innerHTML = '<div '+skin(active)+'><div class="pf-view pf-view-'+index+'" role="img" aria-label="'+t('Макет','Mockup')+' · '+labels[index]+' · '+active.name+'">'+previews[index](active)+'</div></div>';
     select('.pf-scroll').scrollTop=0;
   }
+  const full = document.createElement('a');
+  full.className = 'inline';
+  full.style.cssText = 'display:inline-flex;margin-left:10px;font-size:inherit';
+  const demos = {frostveil:'frostveil-site',bloomcraft:'bloomcraft-site',blackstone:'blackstone-forum',nexus:'nexus-launcher',aetheria:'aetheria-design'};
   function showProject(project) {
     active=project;
     select('#pf-name').textContent=active.name;
     select('.pf-desc').textContent=active.text;
+    full.href=demos[slug(project)]+(ru?'.html':'-en.html');
+    full.textContent=t('Смотреть в Labs ↗','Explore in Labs ↗');
+    select('.pf-desc').append(full);
     select('.pf-next span').textContent=next().name;
     select('.pf-next').setAttribute('aria-label',t('Следующий концепт','Next concept')+' — '+next().name);
     select('.pf-controls a').href=(ru?'builder.html':'builder-en.html')+'?concept='+encodeURIComponent(active.name);

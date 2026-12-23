@@ -1,0 +1,73 @@
+body{background:#050e1a;color:#ecf7ff;--gold:#ffda91;--frost:#91c8e7}
+html{scroll-behavior:smooth}
+.fv-wrap{width:min(86%,1240px);margin:auto}
+.fv-hero{position:relative;background:linear-gradient(0deg,#050e1a,transparent 29%,transparent 86%,#0310219e),linear-gradient(90deg,#010d20de 0%,#041633aa 30%,transparent 65%),url(assets/glacier.webp) 60% 42% /cover;min-height:clamp(680px,54vw,1000px);display:flex;flex-direction:column}
+.fv-nav,.fv-brand,.fv-nav>div,.fv-links,.fv-foot,.fv-row{display:flex;align-items:center}
+.fv-nav{justify-content:space-between;border-bottom:1px solid #d5f1ff42;padding:22px 0;margin-top:0;margin-bottom:0}
+.fv-brand{gap:11px;font:700 22px Georgia,serif;letter-spacing:.085em;text-transform:uppercase}
+.fv-brand svg{color:var(--gold);width:32px}
+.fv-nav>div,.fv-links{gap:36px;font-size:15px;font-weight:600}
+.fv-nav a:hover,.fv-links a:hover{color:var(--gold)}
+.fv-nav button,.fv-btn{font-weight:650;font-size:15px;background:#08203988;color:var(--gold);border:1px solid #ffda9199;padding:13px 22px}
+.fv-nav button:hover{background:#051325}
+.fv-head{padding:75px 0 100px}
+.fv-tag,small,.fv-foot{color:var(--gold);letter-spacing:.15em;font-size:12px;font-weight:650;text-transform:uppercase}
+.fv-tag{display:flex;align-items:center;gap:14px}
+.fv-tag:before{content:'';width:35px;height:2px;background:var(--gold);box-shadow:0 0 12px #f7c883}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400}
+h1{font-size:clamp(95px,10.4vw,176px);letter-spacing:-.06em;line-height:1.04;margin:17px 0 21px;color:#edfbff;background:linear-gradient(#fff 25%,#ecfaff 51%,#72bfec 92%);background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 14px #143c64)}
+.fv-head p{font-size:clamp(17px,1.4vw,22px);max-width:26em;color:#e3effb;text-shadow:0 2px 6px #000}
+.fv-links{margin-top:34px}
+.fv-btn{background:linear-gradient(110deg,#fbd796,#ffe7b4);color:#32220c;display:inline-flex;align-items:center;justify-content:center;gap:22px;padding:17px 26px;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.fv-btn span{font-size:22px;line-height:14px}
+#demo .fv-btn:hover{color:black;background:#fff2cc}
+.fv-foot{margin-bottom:0;gap:24px;color:#bad7ef;font-size:11px;padding:0 0 31px}
+.fv-foot i{height:6px;width:6px;background:var(--gold);transform:rotate(45deg)}
+.fv-block{padding:68px 0;border-top:1px solid #98c5e33b}
+h2{font-size:clamp(36px,4vw,65px);margin:14px 0 32px;letter-spacing:-.035em}
+.fv-roles,.fv-lands,.fv-details{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fv-roles button,.fv-lands article,.fv-details{background:#0b1c2f;border:1px solid #2a435d;color:inherit;text-align:left}
+.fv-roles button{display:flex;align-items:center;gap:23px;padding:24px;font:27px Georgia,serif}
+.fv-roles button small{display:block;color:var(--frost);margin-top:6px;font:550 12px Inter;letter-spacing:.06em}
+.fv-roles button:hover,.fv-roles [aria-pressed=true]{border-color:var(--gold);background:linear-gradient(90deg,#2c3240,#0a1e35)}
+.relic{width:55px;filter:drop-shadow(2px 3px 0 #020914)}
+.fv-details{margin-top:18px;padding:32px;align-items:center;grid-template-columns:2fr 1fr auto;gap:6%}
+.fv-details label{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:#c0d8f6;padding:8px 0}
+meter{width:110px}
+meter::-webkit-meter-bar{background:#273956;border:0}
+meter::-webkit-meter-optimum-value{background:var(--frost)}
+.fv-lands img{width:100%;aspect-ratio:1.8;object-fit:cover}
+.fv-lands article div{padding:24px}
+h3{font-size:28px;margin:9px 0 13px}
+p{font-size:16px;line-height:1.6;color:#adc4d9;text-wrap:pretty;max-width:700px}
+dialog{background:radial-gradient(ellipse at top,#163656,#071525);color:inherit;width:min(92%,460px);padding:36px;border:1px solid #9a814c}
+dialog::backdrop{background:#010a18bd;backdrop-filter:blur(7px)}
+dialog h2{margin-bottom:10px;font-size:40px}
+dialog p{margin:18px 0;font-size:14px}
+.fv-x{position:absolute;top:15px;right:15px;font-size:28px;color:#fff;background:none;border:0}
+.fv-row{border:1px solid #284566;padding:13px;gap:18px;margin:6px 0}
+.fv-row svg{width:33px}
+#guide .fv-btn{margin-top:26px}
+@media(max-width:980px){
+ .fv-wrap{width:92%}.fv-nav>div{gap:14px}.fv-head p{max-width:50%}
+ .fv-details{grid-template-columns:1fr 1fr;gap:20px}.fv-roles button{font-size:23px;gap:12px;padding:18px 12px}
+ .fv-lands article div{padding:16px}.fv-lands small{letter-spacing:.04em}
+}
+@media(max-width:760px){
+ .fv-hero{min-height:0;background:linear-gradient(0deg,#050e1a 4%,#050e1a 32%,#050e1ad4 43%,transparent 66%,#04102444 82%,#041024a6),url(assets/glacier.webp) 82% 0 /auto max(90vw,410px) no-repeat}
+ .fv-nav>div,.fv-foot i,.fv-foot span:last-child{display:none}
+ .fv-brand{font-size:17px;gap:6px}.fv-brand svg{width:24px;height:34px}
+ .fv-nav{padding:14px 0}.fv-nav button{padding:9px 12px;font-size:12px}
+ .fv-head{padding:clamp(170px,46vw,315px) 0 34px}
+ .fv-tag,.fv-foot{font-size:10px;letter-spacing:.1em}
+ h1{font-size:20vw;margin:10px 0 14px}
+ .fv-head p{max-width:100%;font-size:16px}
+ .fv-links{gap:20px;margin-top:24px;flex-wrap:wrap;font-size:13px}
+ .fv-btn{font-size:14px;padding:14px 17px;gap:10px}
+ .fv-block{padding:36px 0}
+ .fv-roles,.fv-lands,.fv-details{grid-template-columns:1fr;gap:12px}.fv-details{padding:18px}
+ .fv-roles button{padding:12px 18px;font-size:20px}.fv-roles svg{width:40px}
+ .fv-details label meter{width:52%}.fv-lands article div{padding:19px}
+}
+.fv-nav,.fv-tag{text-shadow:0 1px 6px #000}
+.fv-nav button{background:#041327ba}
