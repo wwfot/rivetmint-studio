@@ -81,7 +81,7 @@
     const button=e.target.closest('button');
     if(!button)return;
     const [key,value]=Object.entries(button.dataset)[0],n=Number(value);
-    if(key==='ex')return show(n);
+    if(key==='ex'){remember(n);show(n);return}
     const actions={
       bag:()=>bag=!bag,size:()=>size=n,grind:()=>grind=n,
       add:()=>{cart[grind*2+size]++;bag=true},more:()=>cart[n]++,less:()=>cart[n]--,
@@ -90,5 +90,22 @@
     actions[key]();draw();
     (q('[data-'+key+'="'+value+'"]')||q('[data-bag]'))?.focus({preventScroll:true});
   });
-  show(0);
+  const demos = ['sola','forma','lume'];
+  document.querySelectorAll('[data-print]').forEach(link => link.addEventListener('click', () => {
+    const tab = q('[data-ex="' + link.dataset.print + '"]');
+    if(tab) {
+      tab.click();
+      tab.focus({preventScroll:true});
+    }
+  }));
+  function remember(i) {
+    const here = new URL(location.href);
+    const alt = document.querySelector('.switch');
+    here.searchParams.set('demo',demos[i]);
+    if(location.protocol!=='file:') history.replaceState(null,'',here);
+    if(alt) alt.search='?demo='+demos[i];
+  }
+  const initial=demos.indexOf(new URLSearchParams(location.search).get('demo'));
+  show(Math.max(0,initial));
+  if(initial>=0)remember(initial);
 })();

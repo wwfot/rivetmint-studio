@@ -3,30 +3,70 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rivetmint Studio — Разработка для Minecraft и бизнеса</title><meta name="description" content="Два направления студии Rivetmint. Серверы Minecraft на наших плагинах, дизайн, сайты, автоматизация и аудит для бизнеса."><meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="Rivetmint Studio — Разработка для Minecraft и бизнеса"><meta property="og:description" content="Два направления студии Rivetmint. Серверы Minecraft на наших плагинах, дизайн, сайты, автоматизация и аудит для бизнеса.">
-<meta property="og:image" content="https://wwfot.github.io/rivetmint-studio/assets/office.webp">
+<meta property="og:image" content="https://wwfot.github.io/rivetmint-studio/assets/boldsky.webp">
 <link rel="alternate" hreflang="en" href="en.html">
 <link rel="icon" href="assets/icon.svg"><link rel="preload" href="assets/Inter.woff" as="font" type="font/woff" crossorigin>
 <script>try{if(localStorage.getItem('rivetmint.theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
-<link rel="stylesheet" href="style.css?v=studio5"><link rel="stylesheet" href="studio.css?v=20"><script defer src="app.js?v=20"></script><link rel="stylesheet" href="dual.css?v=41"><script>
+<link rel="stylesheet" href="style.css?v=studio5"><link rel="stylesheet" href="studio.css?v=20"><script defer src="app.js?v=20"></script><link rel="stylesheet" href="edition.css?v=50"><script>
 function followMinecraftLink() {
   if (/^#(services|find-service|count|cards|video|design|plugins-custom|web|mods|packs|launchers|forums|audit|qa|performance|bots|plugins|demo|studio|walk|steps|stage|story|detail|selected-title|full-service|scope|make-brief|share|brief|brief-title|edit|request|requests|goal|deadline|preview|message|revise|copy-brief)$/.test(location.hash)) location.replace('minecraft.html' + location.search + location.hash);
 }
 followMinecraftLink();
 window.addEventListener('hashchange',followMinecraftLink);
-</script></head>
-<body><a class="skip" href="#main">К содержанию</a>
+</script><link rel="stylesheet" href="cover.css?v=50"><script defer src="cover.js?v=50"></script></head>
+<body class="cover"><a class="skip" href="#main">К содержанию</a>
 <header><div class="wrap bar"><a class="brand" href="index.html" aria-label="Rivetmint Studio"><img width="40" height="40" alt="" src="assets/icon.svg"><span>Rivetmint<span> Studio</span></span></a>
-<nav id="nav"><a href="minecraft.html">Minecraft</a><a href="business.html">Для бизнеса</a></nav>
+<nav id="nav"><a href="#directions">Направления</a><a href="#work">Работы</a><a href="#about">Студия</a></nav>
 <div class="tools"><button id="theme" type="button" aria-label="Тёмная тема" aria-pressed="false"><svg viewBox="0 0 24 24" class="i" aria-hidden="true" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="moon" d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></g></svg></button><div class="languages"><svg class="i globe" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg><a href="index.html" class="chosen" aria-current="true">RU</a><span>/</span><a class="switch" hreflang="en" href="en.html">EN</a></div>
-<a class="btn discord" href="https://discord.gg/U5yGSvmCv" target="_blank" rel="noopener noreferrer"><svg class="i discord" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M20.32 4.37A19.8 19.8 0 0 0 15.4 2.85l-.61 1.25a18.2 18.2 0 0 0-5.56 0l-.64-1.25a20.3 20.3 0 0 0-4.9 1.52C.57 9.02-.27 13.55.15 18.02a20.44 20.44 0 0 0 6 3.04l1.24-2.02a12.58 12.58 0 0 1-1.88-.91l.46-.36a14.39 14.39 0 0 0 12.05 0l.46.36a11.8 11.8 0 0 1-1.87.91l1.22 2.02a20.5 20.5 0 0 0 6.01-3.04c.51-5.18-.86-9.68-3.52-13.65ZM8.02 15.32c-1.2 0-2.16-1.11-2.16-2.47s.94-2.48 2.16-2.48 2.19 1.12 2.17 2.48c0 1.36-.96 2.47-2.17 2.47Zm7.97 0c-1.2 0-2.16-1.11-2.16-2.47s.94-2.48 2.16-2.48 2.18 1.12 2.16 2.48c0 1.36-.95 2.47-2.16 2.47Z"/></svg>Discord</a><button id="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav"><svg class="i menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="i x" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div></div></header>
-<main id="main"><section class="wrap gateway">
- <div class="gate-heading"><h1>Дизайн и разработка</h1>
- <p>Выберите направление, чтобы посмотреть услуги, примеры работ и цены.</p></div>
- <div class="gate-panels">
- <a href="minecraft.html" class="gate-mc"><img src="assets/glacier.webp" fetchpriority="high" alt="">
- <div><h2>Minecraft</h2><p>Серверы, наши плагины и моды, лаунчеры, игровая графика и трейлеры.</p><span>Игровая студия <svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></div></a>
- <a href="business.html" class="gate-biz"><img src="assets/office.webp" fetchpriority="high" alt="">
- <div><h2>Для бизнеса</h2><p>Фирменный стиль, сайты и магазины, автоматизация, аналитика и аудит.</p><span>Бизнес-услуги <svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></div></a>
- </div></section></main>
-<footer><div class="wrap"><div class="foot"><a class="brand" href="index.html" aria-label="Rivetmint Studio"><img width="40" height="40" alt="" src="assets/icon.svg"><span>Rivetmint<span> Studio</span></span></a><a href="minecraft.html">Minecraft</a><a href="business.html">Для бизнеса</a><a href="https://discord.gg/U5yGSvmCv" target="_blank" rel="noopener noreferrer">Discord <svg class="i out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
-<div class="fine"><span>© Rivetmint Studio</span><span>Дизайн и разработка</span></div></div></footer></body></html>
+<button class="talk" data-contact>Обсудить проект <svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M4 20 20 4M5 4H20V19"/></svg></button><button id="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav"><svg class="i menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="i x" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div></div></header>
+<main id="main">
+ <section id="directions" class="opening">
+ <div class="mast"><h1><span class="sr">Rivetmint Studio</span><svg viewBox="0 0 1092 177" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <g transform="translate(0 26)">
+  <path fill-rule="evenodd" d="M1 1h55q46 0 46 39c0 18-9 30-24 36l30 44H72L47 81H32v39H1ZM32 26v31h21q17 0 17-16t-17-15Z"/>
+  <path transform="translate(3)" id="dot-i" d="M111 32h29v88h-29ZM110 13a15.5 13.5 0 1 1 31 0 15.5 13.5 0 1 1-31 0Z"/>
+  <path transform="translate(6)" d="M143 32h31l16 59 16-59h30l-31 88h-31Z"/>
+  <path transform="translate(9)" fill-rule="evenodd" d="M321 82h-62q2 19 20 19 10 0 15-8h26q-8 29-42 29-47 0-47-46 0-46 46-46t44 52ZM260 65h33q-1-15-16-15-14 0-17 15Z"/>
+  <path transform="translate(12)" id="stem-t" d="M335 9h29v23h18v22h-18v33q0 11 11 11h7v22q-5 1-17 1-30 0-30-30V54h-13V32h13Z"/>
+  <path transform="translate(15)" d="M388 32h28v12c11-18 41-19 51 1 7-10 15-15 29-15 19 0 30 12 30 33v57h-29V69q0-15-12-15-13 0-13 16v50h-29V69q0-15-12-15-14 0-14 16v50h-29Z"/>
+  <use href="#dot-i" x="437"/>
+  <path transform="translate(21)" d="M570 32h28v12q9-14 27-14 31 0 31 35v55h-29V71q0-17-13-17-15 0-15 18v48h-29Z"/>
+  <use href="#stem-t" x="350"/>
+ </g>
+ <g transform="translate(726 47)rotate(-8 165 60)" fill="none" stroke="var(--signature)" stroke-linecap="round" stroke-linejoin="round">
+  <path class="ink-line" stroke-width="9" d="M113 20C134-17 75-16 34 8 4 25 4 41 36 45L83 52C153 64-12 139-8 96Q-7 82 32 70"/>
+  <path class="ink-line" stroke-width="8.5" d="M157-10Q88 103 121 92Q132 88 157 62 M161 47Q131 111 164 83Q176 73 188 52Q151 128 215 68 M243 57C230 31 187 97 213 89C244 77 300-30 277-11C262 1 205 128 267 74L282 58Q253 111 300 78 M313 57C286 70 284 106 307 87C327 71 333 39 314 53Q300 75 342 62"/>
+  <path stroke-width="8" d="M108 32Q159 21 211 22M294 35l4-6"/>
+  <path stroke-width="6" d="M107 112Q209 94 331 103Q272 104 233 116"/>
+ </g>
+</svg>
+</h1>
+ <p>Студия дизайна и разработки <br>для Minecraft и бизнеса.</p></div>
+ <div class="divide">
+ <a href="minecraft.html" class="gate-mc"><div class="poster"><img src="assets/boldsky.webp" alt="" width="1536" height="1024" fetchpriority="high"></div>
+ <div class="gate-caption"><div><h2>Minecraft</h2><p>Серверы, наши плагины, лаунчеры и трейлеры</p></div><svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M4 20 20 4M5 4H20V19"/></svg></div></a>
+ <a href="business.html" class="gate-biz"><div class="poster"><img src="assets/boldsola.webp" alt="" width="1536" height="1024" fetchpriority="high"></div>
+ <div class="gate-caption"><div><h2>Для бизнеса</h2><p>Брендинг, сайты, автоматизация и аудит</p></div><svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M4 20 20 4M5 4H20V19"/></svg></div></a>
+ <div class="hinge" aria-hidden="true"><div><svg viewBox="0 0 256 256" fill="currentColor"><path d="M0 0H175L226 51V116L177 165H145L240 256H153L60 165V256H0V156L50 106H166V59H0Z"/><circle cx="69" cy="135" r="20" fill="#1444ff"/></svg></div></div>
+ </div></section>
+ <section class="work" id="work">
+ <div class="work-intro"><h2>Избранные работы</h2><p>Интерактивные концепты студии. Каждый можно открыть и попробовать.</p></div>
+ <div class="works-layout">
+ <a class="still" href="frostveil-site.html"><div><img loading="lazy" src="assets/preview-frostveil-site.webp" width="1280" height="800" alt="Frostveil"></div><span>Выбрать героя и изучить маршрут первой экспедиции</span><svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M2 12H21M13 4l8 8-8 8"/></svg></a>
+ <div class="works-list"><a href="frostveil-site.html" data-still="preview-frostveil-site" data-task="Выбрать героя и изучить маршрут первой экспедиции"><img class="work-thumb" width="72" height="48" alt="" loading="lazy" src="assets/preview-frostveil-site.webp"><span>Frostveil</span><small>Сайт RPG-сервера</small><svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M4 20 20 4M5 4H20V19"/></svg></a><a href="business.html#cases" data-still="boldsola" data-task="Подобрать помол и собрать заказ"><img class="work-thumb" width="72" height="48" alt="" loading="lazy" src="assets/boldsola.webp"><span>SOLA Coffee</span><small>Интернет-магазин</small><svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M4 20 20 4M5 4H20V19"/></svg></a><a href="nexus-launcher.html" data-still="preview-nexus-launcher" data-task="Настроить сборку и пройти демозапуск"><img class="work-thumb" width="72" height="48" alt="" loading="lazy" src="assets/preview-nexus-launcher.webp"><span>NEXUS</span><small>Лаунчер</small><svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M4 20 20 4M5 4H20V19"/></svg></a><a href="business.html?demo=forma#cases" data-still="preview-forma" data-task="Сравнить выручку двух точек"><img class="work-thumb" width="72" height="48" alt="" loading="lazy" src="assets/preview-forma.webp"><span>Forma</span><small>Аналитика продаж</small><svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M4 20 20 4M5 4H20V19"/></svg></a><a href="business.html?demo=lume#cases" data-still="preview-lume" data-task="Выбрать услугу и время визита"><img class="work-thumb" width="72" height="48" alt="" loading="lazy" src="assets/preview-lume.webp"><span>Lume Studio</span><small>Онлайн-запись</small><svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M4 20 20 4M5 4H20V19"/></svg></a><a href="aetheria-design.html" data-still="aetherbrand" data-task="Рассмотреть герб, баннер и игровые предметы"><img class="work-thumb" width="72" height="48" alt="" loading="lazy" src="assets/aetherbrand.webp"><span>Aetheria</span><small>Айдентика и графика</small><svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M4 20 20 4M5 4H20V19"/></svg></a></div></div>
+ </section>
+ <section id="about"><div class="about-in"><div><h2>Как мы работаем</h2>
+ <p>В Minecraft пишем свои плагины и собираем на них серверы. Для компаний проектируем сервисы и связываем их с тем, чем команда уже пользуется.</p>
+ <button class="talk" data-contact>Обсудить проект <svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M4 20 20 4M5 4H20V19"/></svg></button></div>
+ <div class="method"><details><summary>Сначала задача</summary><p>Расскажите о проекте или покажите, что уже работает. Если нужен только логотип, один плагин или аудит — можно начать с этого.</p></details><details><summary>Оценка до старта</summary><p>В каталоге видно, что входит в стартовую цену. До начала работы согласуем состав заказа, сроки и итоговую стоимость.</p></details><details><summary>Проверка и передача</summary><p>Покажем результат на вашем сценарии. Например, пройдём путь от корзины до заказа в CRM или проверим, как игрок получает награду после перезахода.</p></details></div></div></section></main>
+ <dialog id="contact" aria-labelledby="contact-title">
+ <button class="close" aria-label="Закрыть"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+ <h2 id="contact-title">Обсудить проект</h2>
+ <p>Соберите бриф с предварительной ценой или напишите нам в Discord.</p>
+ <a href="builder.html">Minecraft <svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M2 12H21M13 4l8 8-8 8"/></svg></a>
+ <a href="business.html#estimate">Для бизнеса <svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M2 12H21M13 4l8 8-8 8"/></svg></a>
+ <a class="btn discord" href="https://discord.gg/U5yGSvmCv" target="_blank" rel="noopener noreferrer"><svg class="i discord" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M20.32 4.37A19.8 19.8 0 0 0 15.4 2.85l-.61 1.25a18.2 18.2 0 0 0-5.56 0l-.64-1.25a20.3 20.3 0 0 0-4.9 1.52C.57 9.02-.27 13.55.15 18.02a20.44 20.44 0 0 0 6 3.04l1.24-2.02a12.58 12.58 0 0 1-1.88-.91l.46-.36a14.39 14.39 0 0 0 12.05 0l.46.36a11.8 11.8 0 0 1-1.87.91l1.22 2.02a20.5 20.5 0 0 0 6.01-3.04c.51-5.18-.86-9.68-3.52-13.65ZM8.02 15.32c-1.2 0-2.16-1.11-2.16-2.47s.94-2.48 2.16-2.48 2.19 1.12 2.17 2.48c0 1.36-.96 2.47-2.17 2.47Zm7.97 0c-1.2 0-2.16-1.11-2.16-2.47s.94-2.48 2.16-2.48 2.18 1.12 2.16 2.48c0 1.36-.95 2.47-2.16 2.47Z"/></svg>Discord</a></dialog>
+ <footer><div class="end"><a href="#main"><img src="assets/icon.svg" width="32" height="32" alt="">Rivetmint Studio</a>
+ <a href="minecraft.html">Minecraft</a><a href="business.html">Для бизнеса</a><a href="https://discord.gg/U5yGSvmCv" target="_blank" rel="noopener noreferrer">Discord <svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M4 20 20 4M5 4H20V19"/></svg></a>
+ <a href="#main">Наверх <svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M12 2V21M4 13l8 8 8-8"/></svg></a></div></footer>
+ </body></html>
