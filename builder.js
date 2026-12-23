@@ -15,29 +15,14 @@
   };
   const icon = key => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[key]+'"/></svg>';
   const picture = n => '<span aria-hidden="true" class="rb-art" style="background-position:'+ (n%3*50)+'% '+(Math.floor(n/3)*100/3)+'%"></span>';
-  // Same independent RUB and EUR rates as the service sheets. Days are indicative only.
-  const services = [
-    ['packs',t('Сборка сервера','Server setup'),5490,85,5,5],
-    ['plugins-custom',t('Плагины Rivetmint','Rivetmint plugins'),1990,30,2,2],
-    ['mods',t('Моды','Mods'),3490,55,3,4],
-    ['launchers',t('Лаунчер','Launcher'),7900,120,6,6],
-    ['design',t('Дизайн','Design'),990,15,1,1],
-    ['video',t('Видео и анимация','Video & animation'),2490,39,2,0],
-    ['web',t('Сайт','Website'),5900,90,5,3],
-    ['forums',t('Форум','Forum'),3900,60,4,7],
-    ['bots',t('Discord-бот','Discord bot'),2990,45,3,11],
-    ['performance',t('Оптимизация','Performance'),2490,39,2,10],
-    ['audit',t('Аудит защиты','Security review'),2490,39,2,8],
-    ['qa',t('Тестирование','Testing & QA'),1490,25,2,9]
-  ].map(([id,name,rub,eur,days,art])=>({id,name,rub,eur,days,art}));
+  const services = window.minecraftRates;
   const query = new URLSearchParams(location.search);
-  const concepts = ['Frostveil','Aetheria','Blackstone','Bloomcraft','NEXUS'];
-  const preset = concepts.find(c=>c.toLowerCase()===(query.get('concept')||'').toLowerCase());
-  const ids = query.getAll('service').flatMap(s=>s.split(','));
+  const pack = window.rivetPacks.get('mc',query.get('pack'));
+  const ids = pack ? pack[1] : query.getAll('service').flatMap(s=>s.split(','));
+  const packageName = () => window.rivetPacks.match('mc',choices('rb-service'));
   const preselected = services.filter(s=>ids.includes(s.id)).map(s=>s.id);
   if (!preselected.length) preselected.push('packs');
   const modeNames = ['Survival / SMP','SkyBlock','RPG','PvP / '+t('Анархия','Anarchy'),t('Мини-игры','Minigames'),t('Сервер с модами','Modded'),t('Сеть серверов','Server network'),t('Другой формат','Other')];
-  const modes = {Frostveil:2,Aetheria:1,Blackstone:3,Bloomcraft:0,NEXUS:5};
   const unspecified = t('Пока не знаю','Undecided');
   const mechanics = [
     t('Квесты','Quests'),t('Экономика','Economy'),t('Аукцион','Auction'),t('Кланы','Clans'),t('Территории','Land claims'),t('Классы и навыки','Classes & skills'),
@@ -64,13 +49,13 @@
         <h2 tabindex="-1">${t('Что будем создавать?','What are we building?')}</h2>
         <p>${t('Выберите формат проекта. На следующем шаге можно уточнить набор услуг.','Choose a starting point. You can adjust the services on the next step.')}</p>
         <fieldset class="rb-group rb-kinds"><legend class="rb-sr">${t('Формат проекта','Project type')}</legend>
-          ${mode('server',t('Сервер под ключ','Complete server'),t('Начать с готовой сборки','Start with a server setup'),5)}
+          ${mode('server',t('Сборка сервера','Server setup'),t('Подготовить сервер к запуску','Start with a server setup'),5)}
           ${mode('custom',t('Отдельные услуги','Individual services'),t('Выбрать нужные работы','Pick just what you need'),1)}
         </fieldset>
         <div class="rb-grid">
           <label>${t('Название проекта','Project name')}<input id="rb-name" maxlength="48" autocomplete="off" placeholder="${t('Необязательно','Optional')}"></label>
-          <label>${t('Игровой режим','Game mode')}<select id="rb-mode">${options([unspecified,...modeNames],preset?modeNames[modes[preset]]:unspecified)}</select></label>
-          <label>${t('Версия Minecraft','Minecraft version')}<input id="rb-version" list="rb-versions" maxlength="32" placeholder="${t('Например, 1.21.11','e.g. 1.21.11')}" autocomplete="off"></label>
+          <label>${t('Игровой режим','Game mode')}<select id="rb-mode">${options([unspecified,...modeNames],unspecified)}</select></label>
+          <label>${t('Версия Minecraft','Minecraft version')}<input id="rb-version" list="rb-versions" maxlength="32" placeholder="${t('Если уже выбрали','If known')}" autocomplete="off"></label>
           <label>${t('Пиковый онлайн','Peak players')}<select id="rb-online">${options([unspecified,t('До 30','Up to 30'),'31–100','101–300','301–1 000','1 000+'])}</select></label>
         </div>
         <datalist id="rb-versions">${options(['1.21.11','1.21.4','1.21.1','1.20.1','1.16.5'])}</datalist>
@@ -78,10 +63,10 @@
       </section>
       <section class="rb-page" hidden>
         <h2 tabindex="-1">${t('Какие услуги нужны?','Which services do you need?')}</h2>
-        <p>${t('Можно выбрать несколько направлений. Все плагины для сборок пишем сами.','Pick as many categories as you need. We write all plugins in-house.')}</p>
+        <p>${t('Под названием каждой услуги указан объём за стартовую цену. Если нужно больше, добавьте пожелания на следующем шаге. Все плагины пишем сами.','Each service lists what its starting price covers. Tell us about any extras in the next step. We write all our own plugins.')}</p>
         <p class="rb-alert" id="rb-error" role="alert" hidden>${t('Выберите хотя бы одну услугу, чтобы продолжить.','Select at least one service to continue.')}</p>
         <fieldset class="rb-group rb-list" id="rb-list"><legend class="rb-sr">${t('Услуги','Services')}</legend>
-          ${services.map(s=>`<label class="rb-choice rb-service"><input type="checkbox" name="rb-service" value="${s.id}" ${selected(s.id)?'checked':''}>${picture(s.art)}<span><b>${s.name}</b><small>${currency(s.rub,s.eur).join(' · ')}</small></span>${mark}</label>`).join('')}
+          ${services.map(s=>`<label class="rb-choice rb-service"><input type="checkbox" name="rb-service" value="${s.id}" ${selected(s.id)?'checked':''}>${picture(s.art)}<span><b>${s.name}</b><span class="rb-base">${s.scope}</span><small>${currency(s.rub,s.eur).join(' · ')}</small></span>${mark}</label>`).join('')}
         </fieldset>
         ${go(1)}
       </section>
@@ -93,10 +78,10 @@
           <div class="rb-tags">${mechanics.map(m=>`<label class="rb-choice"><input type="checkbox" name="rb-mechanic" value="${m}">${mark}${m}</label>`).join('')}</div>
         </fieldset>
         <div class="rb-grid">
-          <label>${t('Стиль из портфолио','Portfolio style')}<select id="rb-style">${options([t('Свой вариант','My own style'),...concepts],preset)}</select></label>
+          <label>${t('Этап проекта','Project stage')}<select id="rb-style">${options([unspecified,t('Готовимся к запуску','Preparing to launch'),t('Сервер уже работает','Server is live'),t('Обновляем сборку','Updating a build')],unspecified)}</select></label>
           <label>${t('Желаемый срок','Target date')}<input id="rb-date" maxlength="45" placeholder="${t('Гибкий','Flexible')}"></label>
           <label class="rb-full">${t('Задачи, материалы и пожелания','Goals, assets and references')}
-            <textarea id="rb-notes" maxlength="520" rows="4" placeholder="${t('Что уже есть? Какой результат нужен? Добавьте ссылки на примеры.','What do you have already? Describe the result you need and include reference links.') }"></textarea>
+            <textarea id="rb-notes" maxlength="520" rows="4" placeholder="${t('Что уже есть? Какой результат нужен?','What do you have already? Describe the result you need.') }"></textarea>
           </label>
         </div>
         <label class="rb-choice rb-care"><input type="checkbox" id="rb-care">${mark}${t('Интересует ежемесячное сопровождение','Interested in ongoing monthly support')}</label>
@@ -126,12 +111,12 @@
     </div>
     <div class="rb-bill">
       <div class="rb-tile">
-        <h2>${t('Ориентир по проекту','Project estimate')}</h2>
-        <div id="rb-total" role="status" aria-atomic="true"></div>
+        <h2>${t('Предварительный расчёт','Project estimate')}</h2>
+        <p id="rb-package" class="selected-pack" hidden></p><div id="rb-total" role="status" aria-atomic="true"></div>
       </div>
       <div class="rb-lines" id="rb-lines"></div>
       <details class="rb-method">
-        <summary>${t('Как рассчитана оценка','How estimates work')}</summary>
+        <summary>${t('Как мы считаем цену и сроки','How estimates work')}</summary>
         <p>${t('Складываем стартовые цены выбранных услуг по отдельным тарифам в ₽ и €. Срок — ориентир для базовых работ при последовательном выполнении. Сложность механик, онлайн, дополнительные версии и сопровождение обсудим отдельно. Итоговую смету и график согласуем до старта.','We add the starting rates of your selected services using separate EUR and RUB prices. Timing assumes basic tasks completed in sequence. We quote game features, scale, extra versions and support separately. We agree on the final price and schedule before work begins.')}</p>
       </details>
     </div>`;
@@ -154,6 +139,8 @@
   }
   function update() {
     const {list,prices,timing} = estimate();
+    find('package').hidden = !packageName();
+    find('package').textContent = packageName();
     find('total').innerHTML = list.length
       ? '<strong>'+prices[0]+'</strong><span>'+t('или ','or ')+prices[1]+'</span><small>'+icon('clock')+timing+'</small>'
       : '<span>'+t('Выберите услуги для расчёта','Choose services to estimate')+'</span>';
@@ -168,6 +155,7 @@
     const {list,prices,timing} = estimate();
     const lines = [t('ТЗ для Rivetmint Studio','Rivetmint Studio project brief')];
     const add = (title, text) => {if (text) lines.push(title+' — '+text);};
+    add(t('Пакет','Package'),packageName());
     add(t('Проект','Project'), value('name'));
     add(t('Режим','Mode'), value('mode'));
     add('Minecraft',value('version') || unspecified);
@@ -175,7 +163,7 @@
     lines.push('');
     add(t('Услуги','Services'),list.map(s=>s.name).join(', '));
     if (gamePlan()) add(t('Механики','Mechanics'),choices('rb-mechanic').join(', '));
-    if (find('style').selectedIndex) add(t('Стиль','Style'),value('style'));
+    if (find('style').selectedIndex) add(t('Этап проекта','Project stage'),value('style'));
     if (find('care').checked) lines.push(t('Нужна оценка ежемесячной поддержки.','Please quote monthly support.'));
     add(t('Желаемый срок','Target date'),value('date'));
     if (value('notes')) lines.push('',value('notes'));
@@ -245,7 +233,7 @@
       else el.value='';
     });
     const clean=new URL(location.href);
-    ['service','concept'].forEach(param=>clean.searchParams.delete(param));
+    ['service','pack'].forEach(param=>clean.searchParams.delete(param));
     if (/^https?:$/.test(location.protocol)) history.replaceState(null,'',clean);
     reached=0;
     navigate(0);

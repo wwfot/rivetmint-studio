@@ -22,13 +22,27 @@
   };
   const search = one('#biz-search');
   const normal = s => s.toLowerCase().replaceAll('ё','е').replace(/[^a-zа-я0-9]/g,'');
-  const terms = new Map(items.map(item=>[item.id,normal([item.id,item.ru.name,item.en.name,...item.ru.jobs,...item.en.jobs,item[language].intro,item[language].base].join(' '))]));
+  const aliases = {landing:'лендинг лендинги', web:'корпоративный сайт', integrations:'интеграции', slides:'КП', security:'безопасность', ux:'UX UI', seo:'SEO', qa:'QA', shop:'магазин интернет-магазин'};
+  const terms = new Map(items.map(item=>[item.id,normal([item.id,aliases[item.id],item.group==="design"?"дизайн design":"",item.group==="audit"?"аудит audit":"",item.ru.name,item.en.name,...item.ru.jobs,...item.en.jobs,item[language].intro,item[language].base].join(' '))]));
   const picked = new Set();
   const key = 'rivetmint.business.selection';
   try {
     const saved=JSON.parse(sessionStorage.getItem(key)||'[]');
     for (const id of saved) if(items.some(item=>item.id===id))picked.add(id);
   } catch {}
+  const packageName=()=>window.rivetPacks.match('biz',[...picked]);
+  function selectPack(slug){
+    const pack=window.rivetPacks.get('biz',slug);
+    if(!pack)return;
+    picked.clear();
+    pack[1].forEach(id=>picked.add(id));
+  }
+  const url = new URL(location.href);
+  if(url.searchParams.has('pack')){
+    selectPack(url.searchParams.get('pack'));
+    url.searchParams.delete('pack');
+    if(/^https?:$/.test(location.protocol))history.replaceState(null,'',url);
+  }
   const chosen=()=>items.filter(item=>picked.has(item.id));
   const priceSum=()=>chosen().reduce((s,i)=>({rub:s.rub+i.rub,eur:s.eur+i.eur}),{rub:0,eur:0});
   one('#b-groups').innerHTML=groups.map(([id,name,icon])=>`<button data-cat="${id}">${svg(icon)}${name}</button>`).join('');
@@ -38,8 +52,8 @@
     const d=item[language];
     return `<article id="service-${item.id}"><details>
       <summary><span class="b-chevron">${svg('M6 9l6 6 6-6')}</span><span class="b-name"><b>${d.name}</b><span>${d.intro}</span></span><span class="b-price">${displayPrice(item)}</span></summary>
-      <div class="b-desc"><div><h4>${t('Примеры работ','What we can do')}</h4><ul>${d.jobs.map(job=>'<li>'+job+'</li>').join('')}</ul></div>
-      <div><h4>${t('В стартовой цене','Included in the base rate')}</h4><p>${d.base}</p><h4>${t('Отдельная оценка','Quoted separately')}</h4><p>${d.extra}</p></div></div></details>
+      <div class="b-desc"><div><h4>${t('Что можно заказать','What you can order')}</h4><ul>${d.jobs.map(job=>'<li>'+job+'</li>').join('')}</ul></div>
+      <div><h4>${t('Что входит в стартовую цену','Included in the base rate')}</h4><p>${d.base}</p><h4>${t('Что считаем отдельно','Quoted separately')}</h4><p>${d.extra}</p></div></div></details>
       <button data-add="${item.id}"></button></article>`;
   }).join('');
   function filter(group){
@@ -75,24 +89,24 @@
       btn.innerHTML=svg(on?'M5 12l5 5 9-10':'M5 12h14M12 5v14');
       one('#b-options input[value="'+i.id+'"]').checked=on;
     }
-    document.querySelectorAll('.b-pack button').forEach(btn=>{
-      const ids=btn.dataset.preset.split(',');
-      btn.setAttribute('aria-pressed',String(ids.length===picked.size&&ids.every(id=>picked.has(id))));
-    });
+    one('#b-package').hidden=!packageName();
+    one('#b-package').textContent=packageName();
     one('#b-lines').innerHTML=chosen().map(i=>`<div><span>${i[language].name}</span><b>${prices(i)[0]}</b><button aria-label="${t('Убрать','Remove')} ${i[language].name}" data-remove="${i.id}">×</button></div>`).join('');
     one('#b-total').innerHTML=picked.size?displayPrice(priceSum()):t('Выберите услуги или опишите задачу','Choose services or describe your goals');
     one('.b-sum').hidden=!picked.size;
     one('.b-sum span').textContent=t('В смете','Selected')+' · '+picked.size+'　'+prices(priceSum()).join(' / ');
   }
   document.addEventListener('click',e=>{
-    const btn=e.target.closest('[data-cat],[data-add],[data-remove],[data-preset]');
+    const btn=e.target.closest('[data-cat],[data-add],[data-remove],[data-bundle]');
     if(!btn)return;
-    const {cat,add,remove,preset}=btn.dataset;
+    const {cat,add,remove,bundle}=btn.dataset;
     if(cat){changeCategory(cat);return}
-    if(preset){
-      const proposed=preset.split(',');
-      if(btn.closest('.b-pack'))picked.clear();
-      for(const id of proposed)if(items.some(i=>i.id===id))picked.add(id);
+    if(bundle){
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();
+      selectPack(bundle);
+      location.hash='estimate';
+      one('#estimate').scrollIntoView();
     }
     if(add){if(picked.has(add))picked.delete(add);else picked.add(add)}
     if(remove)picked.delete(remove);
@@ -116,6 +130,7 @@
     }
     draft.value=[
       t('Привет, Rivetmint! Хочу обсудить проект для бизнеса.','Hi Rivetmint! I’d like to discuss a business project.'),
+      packageName()?t('Пакет — ','Package — ')+packageName():'',
       picked.size?t('Услуги — ','Services — ')+chosen().map(item=>item[language].name).join(', '):'',
       goal, date?t('Желаемый срок — ','Target date — ')+date:'',
       picked.size?t('Предварительная смета — ','Base estimate — ')+prices(priceSum()).join(t(' или ',' or ')):'',

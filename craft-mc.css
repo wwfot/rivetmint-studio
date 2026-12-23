@@ -28,23 +28,6 @@
 #main .hero .btn.light:hover{color:var(--ice)}
 #main .hero .fx i{width:9px;height:9px;opacity:.5}
 #main .hero .fx i:nth-child(4){left:86%;top:10%}
-.mc-gallery{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 0 32px;border-top:1px solid #ffffff47}
-.mc-film{display:flex;gap:12px}
-.mc-film button{position:relative;display:block;opacity:.65;border-radius:4px;overflow:hidden}
-.mc-film button img{width:clamp(65px,6vw,120px);height:auto;display:block;aspect-ratio:1.67;object-fit:cover}
-.mc-film button:hover,.mc-film button:focus-visible,.mc-film button[aria-pressed=true]{opacity:1}
-.mc-film button[aria-pressed=true]{outline:2px solid #fff;outline-offset:3px}
-#main .showreel{
-  position:static;transform:none;background:none;backdrop-filter:none;border:0;border-radius:0;padding:0;gap:10px;box-shadow:none
-}
-#main .showreel a{order:-1;width:165px;font-size:1rem;padding:0;margin-right:20px}
-#main .showreel b{font-size:1.45rem;font-weight:650;letter-spacing:-.04em}
-#main .showreel span{font-size:.77rem;line-height:1.35;color:#d4e4fb;justify-content:flex-start;gap:7px}
-#main .showreel button{width:46px;height:46px;border-radius:50%;border:1px solid #ffffff6b;background:none}
-#main .showreel button:hover{background:white;color:#0b203d}
-#main .showreel svg{width:23px}
-#main .showreel .out{height:18px;width:18px;vertical-align:baseline}
-#main .showreel a:hover .out{transform:translate(2px,-2px)}
 #main .hero .falls{display:none}
 @media(max-width:760px){#main .hero .fx{height:42vw}}
 
@@ -80,12 +63,6 @@
 #main .quote{background:var(--paper);border-radius:12px;padding:32px;gap:20px}
 #main .quote p{max-width:600px}
 #main .services{padding-bottom:0}
-#main .worlds{padding-bottom:20px}
-#main .world-grid{margin-top:30px}
-#main .world-grid a,#main .feature,#main .portal{border-radius:14px}
-#main .world-grid a{aspect-ratio:1.28}
-#main .world-grid a:before{background:linear-gradient(transparent 25%,#030f22eb)}
-#main .world-grid b{font-size:clamp(26px,2.6vw,48px)}
 #main .catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
 #main .catalog h2{grid-column:1/-1}
 #main .feature{margin:0;display:flex;flex-direction:column;border:none;box-shadow:none;overflow:visible}
@@ -108,8 +85,6 @@
   #main .hero .btn{padding:0 16px;font-size:.92rem;min-height:49px}
   #main .hero .actions{gap:15px}
   #main .hero:after{background:linear-gradient(90deg,#020e27ec,#03152ec4 46%,transparent 82%),linear-gradient(0deg,#030d1ffa,transparent 42%)}
-  #main .mc-film{gap:9px}
-  #main .mc-film button img{width:6.8vw}
   #main .showreel a{width:130px;margin-right:12px}
   #main .world-grid a{aspect-ratio:.96}
 }
@@ -129,14 +104,6 @@
   #main .hero h1{font-size:clamp(42px,12.6vw,74px)}
   #main .hero .btn{min-height:48px;padding:0 15px;font-size:clamp(.82rem,3.5vw,.95rem);gap:7px}
   #main .hero .actions{margin-top:24px;gap:11px 17px}
-  #main .mc-gallery{flex-wrap:wrap;gap:19px;padding:20px 0 26px}
-  #main .mc-film{width:100%;gap:10px;justify-content:space-between}
-  #main .mc-film button{width:18%}
-  #main .mc-film button img{width:100%}
-  #main .showreel{width:100%}
-  #main .showreel a{margin-right:auto;gap:1px;width:auto}
-  #main .showreel b{font-size:1.28rem}
-  #main .showreel button{width:41px;height:41px}
   #main .services,#main .worlds,#main .catalog{padding-top:42px}
   #main .filters{gap:0 16px}
   #main .filters button{font-size:.875rem;line-height:35px}

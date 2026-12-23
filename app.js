@@ -1,39 +1,16 @@
 const $ = selector => document.querySelector(selector);
 const ru = document.documentElement.lang === 'ru';
 const themeButton = $('#theme');
-const worlds = ['Aetheria','Frostveil','Bloomcraft','Blackstone','NEXUS'];
-let currentWorld = 0;
-const hero = $('.hero');
-function setWorld(index) {
-  currentWorld = (index + worlds.length) % worlds.length;
-  const name = worlds[currentWorld];
-  const id = name.toLowerCase();
-  const link = $('.showreel a');
-  link.href = (ru ? 'portfolio.html#' : 'portfolio-en.html#') + id;
-  link.querySelector('b').firstChild.textContent = name + ' ';
-  link.querySelector('small').textContent = '0'+(currentWorld+1)+' / 05';
-  if (hero.dataset.world === id) return;
-  hero.dataset.world = id;
-  const img = $('.landscape img');
-  img.src = 'assets/'+id+'.webp';
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
-    img.animate([{opacity:.55},{opacity:1}], {duration:420});
-}
 function applyTheme(dark) {
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   $('meta[name="theme-color"]').content = dark ? '#081529' : '#ffffff';
   themeButton.setAttribute('aria-pressed',String(dark));
-  if(hero && currentWorld < 2) setWorld(dark ? 1 : 0);
 }
 themeButton.onclick = () => {
   applyTheme(document.documentElement.dataset.theme !== 'dark');
   try { localStorage.setItem('rivetmint.theme',document.documentElement.dataset.theme); } catch {}
 };
 applyTheme(document.documentElement.dataset.theme === 'dark');
-if(hero) {
-  $('.showreel button:first-child').onclick = () => setWorld(currentWorld-1);
-  $('.showreel button:last-child').onclick = () => setWorld(currentWorld+1);
-}
 const menu = $('#menu');
 function toggleMenu(open) {
   $('#nav').classList.toggle('open', open);
@@ -50,7 +27,7 @@ function preserveSection() {
     const params = new URLSearchParams(location.search);
     const allowed = new URLSearchParams();
     for(const [key,value] of params) {
-      if(['concept','service'].includes(key) && /^[a-zA-Z,-]{1,150}$/.test(value)) allowed.append(key,value);
+      if(['pack','service'].includes(key) && /^[a-zA-Z,-]{1,150}$/.test(value)) allowed.append(key,value);
     }
     alt.search = allowed;
   }
@@ -59,47 +36,8 @@ function preserveSection() {
 }
 window.addEventListener('hashchange',preserveSection);
 preserveSection();
-const walk = $('#walk');
-if(walk){
-  const stages = ru ? [
-    ['С возвращением!', 'Вас не было 10 дней. За это время на сервере открыли порт. Посмотрите, как туда добраться.', '/catchup'],
-    ['Дорога к порту','Идите от спавна на восток. Координаты причала в мире world — X 320, Y 64, Z −140. Подойдите к нему на восемь блоков.', 'Подойти к причалу'],
-    ['Вы открыли порт!', 'Маршрут завершён. Владелец сервера увидит в отчёте ещё одно посещение новой локации. Это демо, игровые данные не записаны.', 'Пройти ещё раз']
-  ] : [
-    ['Welcome back!', 'You were away for 10 days. A new harbor opened while you were gone. Find out how to get there.', '/catchup'],
-    ['To the harbor','Take the east road from spawn. The dock is at X 320, Y 64, Z −140 in world. Get within eight blocks of it.', 'Approach the dock'],
-    ['Harbor discovered!', 'Route complete. The server owner would see one more visit in the report. This demo saves no game data.', 'Try again']
-  ];
-  let step=0;
-  function show(n){
-    step=n;
-    $('#steps').textContent=(n+1)+' / 3';
-    [$('#stage').textContent,$('#story').textContent,$('.next').textContent]=stages[n];
-    $('.walk-art').style.backgroundPosition=['50% 46%','20% 85%','85% 22%'][n];
-  }
-  $('#demo').onclick=()=>{show(0);walk.showModal();$('.next').focus()};
-  $('.next').onclick=()=>show((step+1)%3);
-  $('.close').onclick=()=>walk.close();
-  walk.onclick=e=>{if(e.target===walk)walk.close()};
-}
-if($('#copy')){
-  const label=$('#copy span'), initial=label.textContent;
-  let reset;
-  $('#copy').onclick=async()=>{
-    const code=$('pre code');
-    try{
-      await navigator.clipboard.writeText(code.textContent);
-      label.textContent=ru?'Скопировано':'Copied';
-    }catch{
-      const range=document.createRange();range.selectNodeContents(code);
-      const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
-      label.textContent=ru?'Выделено':'Selected';
-    }
-    clearTimeout(reset);reset=setTimeout(()=>label.textContent=initial,2400);
-  };
-}
-
 if ($('#services')) {
+  if (location.hash === '#plugins' && $('#plugins-custom')) history.replaceState(null,'','#plugins-custom');
   const all = selector => [...document.querySelectorAll(selector)];
   const cards = all('.card');
   const filters = all('.filters button');
@@ -115,7 +53,7 @@ if ($('#services')) {
   if (standalone) active = {id:standalone};
   const requests = new Map();
   // Only service selections persist within this tab. Free text stays in the form.
-  const keyName = 'rivetmint.items.' + document.documentElement.lang;
+  const keyName = 'rivetmint.jobs.' + document.documentElement.lang;
   try {
     for(const [key,item] of JSON.parse(sessionStorage.getItem(keyName) || '[]')) {
       const field = choices.find(box => box.value === key.split('/')[0]);
@@ -334,9 +272,8 @@ if ($('#services')) {
     list.hidden = !requests.size;
   }
   showRequests();
-  function startBrief(example) {
+  function startBrief() {
     choices.find(box => box.value === active.id).checked = true;
-    if (example) requests.set(active.id + '/' + example, example);
     showRequests();
     dismissDetail();
     showPreview(false);
@@ -373,8 +310,6 @@ if ($('#services')) {
       showRequests();
       return;
     }
-    const button = event.target.closest('.choose-case');
-    if (button) startBrief(button.closest('details').querySelector('summary').textContent.trim());
   };
   all('.discuss').forEach(button => button.onclick = () => showPreview(false));
   choices.forEach(box => box.onchange = () => {
@@ -407,7 +342,7 @@ if ($('#services')) {
       ru ? 'Подскажите, сколько это будет стоить и когда сможете начать?' : 'Could you share an estimate and your availability?'
     ].filter(Boolean).join('\n\n');
     if (message.length > 1900) {
-      $('#goal').setCustomValidity(ru ? 'Сократите текст или уберите часть примеров, чтобы бриф поместился в одно сообщение.' : 'Shorten the description or remove a few examples to fit one message.');
+      $('#goal').setCustomValidity(ru ? 'Сократите текст или уберите часть задач, чтобы бриф поместился в одно сообщение.' : 'Shorten the description or remove some tasks to fit one message.');
       $('#goal').reportValidity();
       $('#goal').setCustomValidity('');
       return;

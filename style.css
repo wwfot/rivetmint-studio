@@ -92,7 +92,6 @@ code{font:500 .93em/1.6 Consolas,monospace;color:#164caf;background:#eaf3ff;bord
 dialog{padding:0;border:none;color:inherit;max-width:min(92vw,510px);border-radius:23px;margin:auto;box-shadow:0 24px 70px #11244444}
 dialog::backdrop{background:#041a39aa;backdrop-filter:blur(4px)}
 dialog[open]{animation:arrive .2s ease-out}
-.walk-art{height:clamp(105px,26vh,225px);background:url(assets/trail.webp) 50% 46% /cover}
 .close{position:absolute;right:15px;top:15px;width:38px;height:38px;background:white;border-radius:50%}
 .walk-body{padding:28px}
 .walk-body h3{font-size:1.8rem;margin:10px 0}
