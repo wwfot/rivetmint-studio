@@ -257,7 +257,9 @@ function mount(frame){
   const isIsland=frame.dataset.world==='island';
   const canvas=document.createElement('canvas');
   canvas.setAttribute('aria-hidden','true');
-  const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
+  const context=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'});
+  if(!context)return;
+  const renderer=new T.WebGLRenderer({canvas,context,alpha:true});
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate=false;
   const scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.1,80);

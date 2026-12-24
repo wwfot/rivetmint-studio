@@ -1,72 +1,115 @@
 <!doctype html>
-<html lang="ru"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rivetmint Studio — Разработка для Minecraft и бизнеса</title><meta name="description" content="Два направления студии Rivetmint. Серверы Minecraft на наших плагинах, дизайн, сайты, автоматизация и аудит для бизнеса."><meta name="theme-color" content="#ffffff">
-<meta property="og:title" content="Rivetmint Studio — Разработка для Minecraft и бизнеса"><meta property="og:description" content="Два направления студии Rivetmint. Серверы Minecraft на наших плагинах, дизайн, сайты, автоматизация и аудит для бизнеса.">
-<meta property="og:image" content="https://wwfot.github.io/rivetmint-studio/assets/boldsky.webp">
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RivetMint — Студия дизайна и разработки</title>
+<meta name="description" content="Дизайн и разработка сайтов, приложений и игровых миров. Интерактивная графика, 3D и собственные плагины для Minecraft.">
+<meta name="theme-color" content="#f3f4f0">
+<meta property="og:image" content="https://wwfot.github.io/rivetmint-studio/mint/unit0.webp">
 <link rel="alternate" hreflang="en" href="en.html">
 <link rel="icon" href="assets/icon.svg"><link rel="preload" href="assets/Inter.woff" as="font" type="font/woff" crossorigin>
-<script>try{if(localStorage.getItem('rivetmint.theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
-<link rel="stylesheet" href="style.css?v=60"><link rel="stylesheet" href="studio.css?v=60"><script defer src="app.js?v=60"></script><script defer src="mc-rates.js?v=60"></script><script defer src="biz-data.js?v=60"></script><script defer src="bundles.js?v=61"></script><link rel="stylesheet" href="edition.css?v=60"><script>
-function followMinecraftLink() {
-  if (/^#(services|find-service|count|cards|video|design|plugins-custom|web|mods|packs|launchers|forums|audit|qa|performance|bots|plugins|demo|studio|walk|steps|stage|story|detail|selected-title|full-service|scope|make-brief|share|brief|brief-title|edit|request|requests|goal|deadline|preview|message|revise|copy-brief)$/.test(location.hash)) location.replace('minecraft.html' + location.search + location.hash);
+<link rel="stylesheet" href="mint/studio.css?v=1">
+<script>
+if(matchMedia('(prefers-reduced-motion:no-preference)').matches){
+  document.documentElement.classList.add('enter');
+  setTimeout(()=>document.documentElement.classList.remove('enter'),1500);
 }
-followMinecraftLink();
-window.addEventListener('hashchange',followMinecraftLink);
-</script><link rel="stylesheet" href="cover.css?v=61"><script defer src="cover.js?v=60"></script><link rel="stylesheet" href="packages.css?v=61"><link rel="stylesheet" href="kinetic.css?v=61"><script type="module">if(!navigator.connection?.saveData)import('./worlds.js?v=61').catch(()=>{});</script></head>
-<body class="cover"><a class="skip" href="#main">К содержанию</a>
-<header><div class="wrap bar"><a class="brand" href="index.html" aria-label="Rivetmint Studio"><img width="40" height="40" alt="" src="assets/icon.svg"><span>Rivetmint<span> Studio</span></span></a>
-<nav id="nav"><a href="#directions">Направления</a><a href="#bundles">Пакеты</a><a href="#about">Как работаем</a></nav>
-<div class="tools"><button id="theme" type="button" aria-label="Тёмная тема" aria-pressed="false"><svg viewBox="0 0 24 24" class="i" aria-hidden="true" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="moon" d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></g></svg></button><div class="languages"><svg class="i globe" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg><a href="index.html" class="chosen" aria-current="true">RU</a><span>/</span><a class="switch" hreflang="en" href="en.html">EN</a></div>
-<button class="talk" data-contact>Обсудить проект <svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M4 20 20 4M5 4H20V19"/></svg></button><button id="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav"><svg class="i menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="i x" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div></div></header>
+const hash=location.hash,kit=new URLSearchParams(location.search).get('kit');
+if(hash==='#bundles')location.replace((['brand','shop','sales','review'].includes(kit)?'business.html':'minecraft.html')+location.search+hash);
+else if(/^#(services|find-service|cards|video|design|plugins-custom|web|mods|packs|launchers|forums|audit|qa|performance|bots|plugins|brief|request|goal|scope|share|message)$/.test(hash))location.replace('minecraft.html'+location.search+hash);
+</script>
+<script defer src="vendor/gsap.min.js"></script><script defer src="vendor/ScrollTrigger.min.js"></script>
+<script defer src="mint/studio.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+ <a href="#home" class="signature" aria-label="RivetMint"><svg class="mark" viewBox="0 0 240 256" fill="currentColor" aria-hidden="true"><path d="M0 0H175L226 51V116L177 165H145L240 256H153L60 165V256H0V156L50 106H166V59H0Z"/><circle cx="69" cy="135" r="20" fill="#13d494"/></svg>RivetMint</a>
+ <nav id="links"><a href="#approach">Студия</a><a href="#expertise">Услуги</a><a href="#work">Проекты</a><a href="#process">Процесс</a><a href="#contact">Контакты</a></nav>
+ <div class="tools"><a class="locale" href="en.html" hreflang="en">EN</a>
+ <button class="talk" data-start data-pull>Обсудить проект<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></button><button id="menu" aria-label="Меню" aria-expanded="false" aria-controls="links"><i></i><i></i></button></div>
+</header>
 <main id="main">
- <section id="directions" class="opening">
- <div class="mast"><h1><span class="sr">Rivetmint Studio</span><svg viewBox="0 0 1092 177" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
- <g transform="translate(0 26)">
-  <path fill-rule="evenodd" d="M1 1h55q46 0 46 39c0 18-9 30-24 36l30 44H72L47 81H32v39H1ZM32 26v31h21q17 0 17-16t-17-15Z"/>
-  <path transform="translate(3)" id="dot-i" d="M111 32h29v88h-29ZM110 13a15.5 13.5 0 1 1 31 0 15.5 13.5 0 1 1-31 0Z"/>
-  <path transform="translate(6)" d="M143 32h31l16 59 16-59h30l-31 88h-31Z"/>
-  <path transform="translate(9)" fill-rule="evenodd" d="M321 82h-62q2 19 20 19 10 0 15-8h26q-8 29-42 29-47 0-47-46 0-46 46-46t44 52ZM260 65h33q-1-15-16-15-14 0-17 15Z"/>
-  <path transform="translate(12)" id="stem-t" d="M335 9h29v23h18v22h-18v33q0 11 11 11h7v22q-5 1-17 1-30 0-30-30V54h-13V32h13Z"/>
-  <path transform="translate(15)" d="M388 32h28v12c11-18 41-19 51 1 7-10 15-15 29-15 19 0 30 12 30 33v57h-29V69q0-15-12-15-13 0-13 16v50h-29V69q0-15-12-15-14 0-14 16v50h-29Z"/>
-  <use href="#dot-i" x="437"/>
-  <path transform="translate(21)" d="M570 32h28v12q9-14 27-14 31 0 31 35v55h-29V71q0-17-13-17-15 0-15 18v48h-29Z"/>
-  <use href="#stem-t" x="350"/>
- </g>
- <g transform="translate(726 47)rotate(-8 165 60)" fill="none" stroke="var(--signature)" stroke-linecap="round" stroke-linejoin="round">
-  <path class="ink-line" stroke-width="9" d="M113 20C134-17 75-16 34 8 4 25 4 41 36 45L83 52C153 64-12 139-8 96Q-7 82 32 70"/>
-  <path class="ink-line" stroke-width="8.5" d="M157-10Q88 103 121 92Q132 88 157 62 M161 47Q131 111 164 83Q176 73 188 52Q151 128 215 68 M243 57C230 31 187 97 213 89C244 77 300-30 277-11C262 1 205 128 267 74L282 58Q253 111 300 78 M313 57C286 70 284 106 307 87C327 71 333 39 314 53Q300 75 342 62"/>
-  <path stroke-width="8" d="M108 32Q159 21 211 22M294 35l4-6"/>
-  <path stroke-width="6" d="M107 112Q209 94 331 103Q272 104 233 116"/>
- </g>
-</svg>
-</h1>
- <p>Студия дизайна и разработки <br>для Minecraft и бизнеса.</p></div>
- <div class="divide">
- <div class="gate-mc"><div class="exhibit" data-world="island" aria-label="Остров" role="group">
- <img src="assets/island.webp" width="1229" height="871" alt="" fetchpriority="high">
- <span class="orbit-tip" aria-hidden="true"><svg width="28" height="20" viewBox="0 0 32 22" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M8 16C-6 10 5 4 16 4S37 15 14 17m4-4-4 4 4 4"/></svg>Вращайте</span>
+<section class="hero paper" id="home" aria-labelledby="word">
+ <h1 id="word">RivetMint</h1>
+ <div class="space" id="hero-model"><img src="mint/unit0.webp" fetchpriority="high" alt="Узел из серебристых пластин с мятными вставками"></div>
+ <div class="lead">
+  <p>Дизайн и разработка сайтов, приложений и игровых миров.</p>
+  <a href="#expertise" class="under">Выбрать услугу<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
  </div>
- <a href="minecraft.html" class="gate-caption"><div><h2>Minecraft</h2><p>Собираем серверы на собственных плагинах. Рисуем текстурпаки, делаем лаунчеры и снимаем трейлеры.</p></div><svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M4 20 20 4M5 4H20V19"/></svg></a></div>
- <div class="gate-biz"><div class="exhibit" data-world="emblem" aria-label="Знак студии" role="group">
- <img src="assets/emblem.webp" width="1229" height="871" alt="" fetchpriority="high">
- <span class="orbit-tip" aria-hidden="true"><svg width="28" height="20" viewBox="0 0 32 22" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M8 16C-6 10 5 4 16 4S37 15 14 17m4-4-4 4 4 4"/></svg>Вращайте</span>
+ <div class="artifact">
+  <span class="micro">RM—01 &nbsp; / &nbsp; 144 пластины</span>
+  <button id="explode" aria-pressed="false" data-pull><i></i><span>Разобрать</span></button>
  </div>
- <a href="business.html" class="gate-caption"><div><h2>Для бизнеса</h2><p>Разрабатываем фирменный стиль, сайты и магазины. Настраиваем приём заявок, CRM и отчёты о продажах.</p></div><svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M4 20 20 4M5 4H20V19"/></svg></a></div>
-
- </div></section>
- <section class="wrap" id="bundles" data-group="mc">
-  <div class="bundle-top"><div><h2>Пакеты услуг</h2><p>Собрали услуги, которые удобно заказать вместе. В расчёте можно изменить состав пакета. Сумма пересчитается по стартовым ценам каталога.</p></div><div class="bundle-tabs" role="group" aria-label="Направление"><button data-tab="mc" aria-pressed="true">Minecraft</button><button data-tab="biz" aria-pressed="false">Для бизнеса</button></div></div>
-  <div class="bundle-list"></div></section><section class="how" id="about"><div class="wrap process"><div><h2>Как мы работаем</h2><p>Чтобы начать, достаточно короткого сообщения в Discord. Расскажите, что хотите сделать, что уже готово и к какой дате нужен результат. Если удобнее, заполните бриф на сайте.</p><button class="talk" data-contact>Обсудить проект ↗</button></div><ol><li><h3>Уточняем задачу</h3><p>Разберём, что нужно к запуску, а что можно оставить на потом. Запишем состав работ, сроки, стоимость и то, как вы будете принимать результат.</p></li><li><h3>Показываем работу по ходу проекта</h3><p>Сначала покажем макет, черновой монтаж или механику на тестовом сервере. Обсудим правки, пока ещё можно поменять важные детали без переделки всей работы.</p></li><li><h3>Проверяем и передаём</h3><p>Вместе сверим результат с договорённостями. Передадим файлы в согласованных форматах. Если проект нужно установить или обновлять, покажем, как это делать самостоятельно.</p></li></ol></div></section>
+</section>
+<section class="principle dark" id="approach">
+ <div class="label"><span>02</span>Подход</div>
+ <h2><span class="reveal-line"><b>Форма</b> <b>задаёт</b></span> <span class="reveal-line"><b>движение.</b></span> <span class="reveal-line"><b>Код</b> <b>делает</b> <b>его</b></span> <span class="reveal-line"><b>естественным.</b></span> </h2>
+ <div class="manifest-end">
+ <div class="ribs" aria-hidden="true"></div>
+ <p>Мы начинаем с жеста. Поворот мышью, касание, прокрутка. Дизайнер и разработчик вместе собирают первый прототип, чтобы сразу почувствовать, как продукт отвечает человеку.</p>
+ </div>
+</section>
+<section class="skills dark" id="expertise">
+ <div class="label"><span>03</span>Компетенции</div>
+ <div class="skills-grid">
+ <div class="skill-options"><h2 class="sr">Направления</h2><button data-ability="0" aria-pressed="true" aria-controls="specimen"><small>01</small>Веб-разработка<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></button><button data-ability="1" aria-pressed="false" aria-controls="specimen"><small>02</small>Креативный код<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></button><button data-ability="2" aria-pressed="false" aria-controls="specimen"><small>03</small>Дизайн интерфейсов<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></button><button data-ability="3" aria-pressed="false" aria-controls="specimen"><small>04</small>Веб-приложения<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></button><button data-ability="4" aria-pressed="false" aria-controls="specimen"><small>05</small>Моушн и интерактив<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></button><button data-ability="5" aria-pressed="false" aria-controls="specimen"><small>06</small>Цифровые продукты<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></button></div>
+ <div id="specimen"><canvas id="wire" aria-hidden="true"></canvas><div aria-live="polite"><div class="spec-copy" ><p>Проектируем и запускаем сайты, каталоги и магазины. Подключаем редактор, чтобы команда могла обновлять страницы сама.</p><a class="under" href="business.html#service-web">Подробнее<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div><div class="spec-copy" hidden><p>Превращаем фирменный знак в интерактивный объект. Пишем шейдеры, собираем 3D-сцены и связываем их с движениями посетителя.</p><a class="under" href="business.html#estimate">Обсудить задачу<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div><div class="spec-copy" hidden><p>Разбираем путь пользователя по шагам. В прототипе можно проверить вход, поиск и оформление заказа до начала разработки.</p><a class="under" href="business.html#service-ux">Подробнее<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div><div class="spec-copy" hidden><p>Разрабатываем кабинеты, системы записи и внутренние инструменты. Разделяем права сотрудников и связываем данные с CRM.</p><a class="under" href="business.html#service-apps">Подробнее<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div><div class="spec-copy" hidden><p>Ставим движение в кадре и в интерфейсе. Делаем продуктовую анимацию, интерактивные презентации и игровые трейлеры.</p><a class="under" href="minecraft.html#video">Подробнее<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div><div class="spec-copy" hidden><p>Собираем сервисы и игровые миры. Для Minecraft пишем свои плагины, делаем лаунчеры и соединяем сервер с сайтом.</p><a class="under" href="minecraft.html#services">Подробнее<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div></div></div>
+ </div>
+ <div class="directories"><span class="micro">Услуги и цены</span><a href="business.html#catalog">Для бизнеса<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a><a href="minecraft.html#services">Minecraft<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div>
+</section>
+<section id="work" class="work paper">
+ <div class="work-head"><div class="label"><span>04</span>Галерея</div><h2>Проекты</h2><span class="micro">Концепты студии</span></div>
+ <div class="product" aria-label="Интерактивная галерея">
+  <article class="strata case" aria-label="Strata">
+   <img id="architecture" src="mint/strata-1.webp" loading="lazy" alt="Павильон у воды">
+   <span class="case-caption">STRATA &nbsp; / &nbsp; Architecture</span>
+   <h3>Strata</h3>
+   <div class="alt-view"><button data-view="1" aria-pressed="true">Фасад</button><button data-view="2" aria-pressed="false">Двор</button></div>
+  </article>
+  <article class="pulse case" aria-label="Pulse" hidden>
+   <span class="case-caption">P—01 &nbsp; / &nbsp; Headphones</span>
+   <h3>Pulse</h3>
+   <img id="phones" src="mint/pulse-0.webp" loading="lazy" alt="Наушники Pulse">
+   <div class="finish" role="group" aria-label="Цвет"><button style="--finish:#fc471b" aria-pressed="true" aria-label="Оранжевый"></button><button style="--finish:#222325" aria-pressed="false" aria-label="Графит"></button><button style="--finish:#c5b59e" aria-pressed="false" aria-label="Песок"></button></div>
+  </article>
+  <article class="field case" aria-label="Drift" hidden>
+    <canvas id="print" aria-hidden="true"></canvas>
+    <span class="case-caption">Drift &nbsp; / &nbsp; Generative print</span><h3>Drift</h3>
+    <div class="print-tools"><label>Изгиб<input type="range" min="1" max="100" value="46" id="bend"></label><button id="save">Скачать PNG ↓</button></div>
+  </article>
+ </div>
+ <div class="work-bar"><div class="case-select" role="group" aria-label="Проекты"><button aria-pressed="true">01 Strata</button><button aria-pressed="false">02 Pulse</button><button aria-pressed="false">03 Drift</button></div>
+ <p aria-live="polite" id="case-note">Сайт архитектурного бюро. Смените ракурс павильона.</p>
+ <div class="cycle"><button id="prev" data-pull aria-label="Предыдущий проект"><svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></button><button id="next" data-pull aria-label="Следующий проект"><svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></button></div>
+ </div>
+</section>
+<section id="process" class="process paper">
+ <div class="rig">
+  <div class="label"><span>05</span>Процесс</div>
+  <h2 class="sr">Как собираем проект</h2>
+  <div class="dial"><div class="ticks" aria-hidden="true"></div><div class="space" id="rig-model"><img src="mint/unit3.webp" alt="" loading="lazy"></div></div>
+  <div class="readout"><span class="micro" id="phase-no">01 / 05</span><div aria-live="polite"><div class="phase" ><h3>Задача</h3><p>Разбираемся, кто будет пользоваться продуктом и в какой момент. Выбираем главное действие и записываем, как проверим результат.</p></div><div class="phase" hidden><h3>Концепция</h3><p>Ищем образ, на котором держится проект. Показываем его в движении на одном экране и проверяем самую сложную техническую идею.</p></div><div class="phase" hidden><h3>Дизайн</h3><p>Собираем прототип. Проходим основной сценарий, проверяем маленькие экраны и решаем, что увидит человек при ошибке.</p></div><div class="phase" hidden><h3>Разработка</h3><p>Пишем код, подключаем данные и настраиваем движение. Проверяем, как интерфейс реагирует на касания, клавиатуру и медленную сеть.</p></div><div class="phase" hidden><h3>Запуск</h3><p>Проверяем сборку на реальных устройствах, публикуем и передаём исходники. Показываем команде, как обновлять продукт.</p></div></div></div>
+  <div class="steps" role="group" aria-label="Этапы"><button data-step="0" aria-pressed="true" aria-label="Задача"><i></i><span>Discovery</span></button><button data-step="1" aria-pressed="false" aria-label="Концепция"><i></i><span>Concept</span></button><button data-step="2" aria-pressed="false" aria-label="Дизайн"><i></i><span>Design</span></button><button data-step="3" aria-pressed="false" aria-label="Разработка"><i></i><span>Engineering</span></button><button data-step="4" aria-pressed="false" aria-label="Запуск"><i></i><span>Launch</span></button></div>
+ </div>
+</section>
+<section class="final" id="contact">
+ <div class="label"><span>06</span>Контакты</div>
+ <div class="fan" aria-hidden="true"></div>
+ <h2><button data-start>Обсудим<br>проект?<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></button></h2>
+ <div class="outlets">
+  <a href="business.html#estimate">Бриф для бизнеса<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a><a href="builder.html">Бриф Minecraft<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
+  <a href="https://discord.gg/U5yGSvmCv" target="_blank" rel="noopener noreferrer">Discord<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
+ </div>
+ <footer><span>© RivetMint Studio</span><a href="#home">Наверх ↑</a></footer>
+</section>
 </main>
-<dialog id="contact" aria-labelledby="contact-title">
- <button class="close" aria-label="Закрыть"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
- <h2 id="contact-title">Обсудить проект</h2>
- <p>Соберите бриф с предварительной ценой или напишите нам в Discord.</p>
- <a href="builder.html">Minecraft <svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M2 12H21M13 4l8 8-8 8"/></svg></a>
- <a href="business.html#estimate">Для бизнеса <svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M2 12H21M13 4l8 8-8 8"/></svg></a>
- <a class="btn discord" href="https://discord.gg/U5yGSvmCv" target="_blank" rel="noopener noreferrer"><svg class="i discord" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M20.32 4.37A19.8 19.8 0 0 0 15.4 2.85l-.61 1.25a18.2 18.2 0 0 0-5.56 0l-.64-1.25a20.3 20.3 0 0 0-4.9 1.52C.57 9.02-.27 13.55.15 18.02a20.44 20.44 0 0 0 6 3.04l1.24-2.02a12.58 12.58 0 0 1-1.88-.91l.46-.36a14.39 14.39 0 0 0 12.05 0l.46.36a11.8 11.8 0 0 1-1.87.91l1.22 2.02a20.5 20.5 0 0 0 6.01-3.04c.51-5.18-.86-9.68-3.52-13.65ZM8.02 15.32c-1.2 0-2.16-1.11-2.16-2.47s.94-2.48 2.16-2.48 2.19 1.12 2.17 2.48c0 1.36-.96 2.47-2.17 2.47Zm7.97 0c-1.2 0-2.16-1.11-2.16-2.47s.94-2.48 2.16-2.48 2.18 1.12 2.16 2.48c0 1.36-.95 2.47-2.16 2.47Z"/></svg>Discord</a></dialog>
- <footer><div class="end"><a href="#main"><img src="assets/icon.svg" width="32" height="32" alt="">Rivetmint Studio</a>
- <a href="minecraft.html">Minecraft</a><a href="business.html">Для бизнеса</a><a href="https://discord.gg/U5yGSvmCv" target="_blank" rel="noopener noreferrer">Discord <svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M4 20 20 4M5 4H20V19"/></svg></a>
- <a href="#main">Наверх <svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M12 2V21M4 13l8 8 8-8"/></svg></a></div></footer>
- </body></html>
+<dialog id="start" aria-labelledby="choose">
+ <button class="close" aria-label="Закрыть">×</button>
+ <h2 id="choose">Что планируете?</h2>
+ <p>Соберите смету и бриф, затем отправьте текст нам в Discord. Можно сразу написать о задаче.</p>
+ <a href="business.html#estimate">Проект для бизнеса<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a><a href="builder.html">Проект Minecraft<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
+ <a href="https://discord.gg/U5yGSvmCv" target="_blank" rel="noopener noreferrer">Discord <svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
+</dialog>
+<div id="pointer" aria-hidden="true">↔</div>
+</body></html>
