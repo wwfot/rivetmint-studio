@@ -23,7 +23,7 @@ async function prepare(){
   if(loading)return;
   loading=true;
   try{
-    const {assembly}=await import('./assembly.js?v=64');
+    const {assembly}=await import('./assembly.js?v=65');
     model=assembly(stage.dataset.form);
     stage.append(model.canvas);
     model.canvas.addEventListener('webglcontextlost',event=>{

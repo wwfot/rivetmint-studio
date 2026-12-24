@@ -33,7 +33,7 @@ function catalogue(kind){
   const plates=[], voxel=kind==='mc';
   function add(pos,axis,a,blue){
     const basis=[[1,0,0],[0,1,0],[0,0,1]].map(v=>new Vector3(...v).applyAxisAngle(axis,a));
-    plates.push({pos,x:basis[0],y:basis[1],z:basis[2],shade:blue ? .155 : (plates.length%5===1 ? .22 : 0)});
+    plates.push({pos,x:basis[0],y:basis[1],z:basis[2],shade:blue ? .155 : (plates.length%13===1 ? .22 : 0)});
   }
   const up=new Vector3(0,1,0);
   if(voxel){
@@ -74,7 +74,7 @@ void main(){
   local=position;normalLocal=normal;spec=data;
   gl_Position=projectionMatrix*view;
 }`;
-// Studio strips reflected in brushed aluminium with an cobalt-anodised seam.
+// Studio strips reflected in brushed aluminium with an satin blue seam.
 // Fragment colors below are authored directly in display space.
 const fragmentShader=`
 uniform float clock,unfold;
@@ -99,18 +99,19 @@ void main(){
   float depth=.58+.42*smoothstep(-21.7,-18.,world.z);
   float shine=(intensity+.22*edge)*ao*depth;
   float cut=fract(spec.x*3.+.573);
-  float accent=1.-step(.136,cut);
-  // Polished steel, cobalt anodisation and a satin black finish.
-  float graphite=step(.16,cut)*(1.-step(.31,cut));
-  vec3 silver=vec3(.90,.953,1.)*shine+vec3(.012,.026,.05);
-  vec3 enamel=vec3(.026,.054,.21)*ao+vec3(.055,.269,.94)*shine;
-  enamel+=vec3(.22,.40,.65)*smoothstep(1.19,2.,shine);
-  vec3 carbon=vec3(.008,.012,.02)+vec3(.12,.155,.20)*shine+vec3(.42,.52,.65)*pow(edge,4.)*shine;
+  float accent=1.-step(.122,cut);
+  // Pale anodised aluminium with a narrow graphite seam.
+  float graphite=step(.207,cut)*(1.-step(.241,cut));
+  float fill=.09+.095*ao;
+  vec3 silver=vec3(.82,.866,.91)*shine+vec3(.80,.91,1.)*fill;
+  vec3 enamel=vec3(.125,.24,.335)*ao+vec3(.36,.575,.72)*shine;
+  enamel+=vec3(.30,.28,.21)*smoothstep(1.05,1.8,shine);
+  vec3 carbon=vec3(.044,.067,.095)+vec3(.20,.268,.34)*shine+vec3(.32,.43,.58)*pow(edge,4.)*shine;
   silver=mix(silver,carbon,graphite);
   vec3 col=mix(silver,enamel,accent);
   float rib=abs(local.y+.38);
   if(rib<.024&&abs(normalLocal.x)>.8)col*=.24;
-  if(rib<.012&&abs(normalLocal.x)>.8)col+=vec3(.06,.22,.53);
+  if(rib<.012&&abs(normalLocal.x)>.8)col+=vec3(.17,.30,.40);
   float grain=hash(gl_FragCoord.xy)+.48*hash(floor(local.xy*vec2(65.,840.)));
   col+=(grain-.75)*.047;
   gl_FragColor=vec4(col,1.);

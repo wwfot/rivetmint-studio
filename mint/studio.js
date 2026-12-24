@@ -40,8 +40,8 @@
     if(at===current)return;
     current=at;
     header.classList.toggle('sky',at.id==='home');
-    themeColor.content=at.id==='home'?'#438ed6':at.id==='contact'?'#164ac5':at.classList.contains('dark')?'#000000':'#ffffff';
-    header.classList.toggle('night',at.classList.contains('dark'));
+    themeColor.content=at.id==='home'?'#cde4f2':at.id==='contact'?'#dceef8':at.id==='expertise'?'#eef6fb':'#ffffff';
+    header.classList.toggle('mist',at.id==='expertise');
     header.classList.toggle('fresh',at.id==='contact');
     for(const a of all('nav a'))if(a.hash==='#'+at.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
     $('.locale').hash=at===chapters[0]?'':at.id;
@@ -63,12 +63,12 @@
   const state={intro:0,scroll:0,open:0,process:0,turn:0,vertical:0,x:0,y:0};
   let slow=0,quality=1;
   let model,stage,animating=false,spin=0,then=0,lastDraw=0,dirty=true;
-  const resting=new Map([[hero,'mint/unit0.webp?v=64'],[rig,'mint/unit3.webp?v=64']]);
+  const resting=new Map([[hero,'mint/unit0.webp?v=65'],[rig,'mint/unit3.webp?v=65']]);
   let posterOnly=false;
   async function load(){
     if(navigator.connection?.saveData)return;
     try{
-      const api=await import('./assembly.js?v=64');
+      const api=await import('./assembly.js?v=65');
       if(controller.signal.aborted)return;
       model=api.assembly();
       listen(model.canvas,'webglcontextlost',event=>{
@@ -155,7 +155,7 @@
     const on=button.getAttribute('aria-pressed')!=='true';
     button.setAttribute('aria-pressed',String(on));
     $('span',button).textContent=on?t('Собрать','Assemble'):t('Разобрать','Explode');
-    $('img',hero).src=on?'mint/unit3.webp?v=64':resting.get(hero);
+    $('img',hero).src=on?'mint/unit3.webp?v=65':resting.get(hero);
     gsap.to(state,{open:on?1:0,duration:reduce.matches?0:1.04,ease:'power3.inOut',overwrite:'auto',onUpdate:wake});
   };
   load();
@@ -174,7 +174,7 @@
     for(let i=0;i<n;i++){
       const u=i/(n-1),v=2*u-1,z=wireTime;
       pen.beginPath();pen.lineWidth=(i%7===0?1.7:1.05)*dpr/k;
-      pen.strokeStyle=i%7===0?'#ffffff':'#84cfff';
+      pen.strokeStyle=i%7===0?'#294e68':'#5087ab';
       pen.globalAlpha=.52+.45*Math.sin(u*Math.PI);
       if(mode===0||mode===2){
         pen.save();
@@ -234,7 +234,7 @@
   function poster(){
     print.width=2160;print.height=1350;
     const ctx=print.getContext('2d'),v=bend.value/100;
-    ctx.fillStyle='#123589';ctx.fillRect(0,0,2160,1350);
+    ctx.fillStyle='#577d99';ctx.fillRect(0,0,2160,1350);
     ctx.translate(1080,675);ctx.rotate(-.27);
     for(let j=0;j<161;j++){
       const z=j/160*2-1;
@@ -243,7 +243,7 @@
         const u=x/960,a=u*4+z*(v*5+.72),r=2*v+1;
         ctx.lineTo(x+Math.sin(a*.71)*130,z*245+(Math.cos(a+.6)*300+128*Math.sin(u*3-z*r))*(.87+.34*Math.cos(u*6+z*r)));
       }
-      ctx.lineWidth=j%8===0?3.9:2.6;ctx.strokeStyle=j%8===0?'#84cfff':'#ffffff';ctx.stroke();
+      ctx.lineWidth=j%8===0?3.9:2.6;ctx.strokeStyle=j%8===0?'#cce9f7':'#ffffff';ctx.stroke();
     }
   }
   bend.oninput=poster;
@@ -295,7 +295,7 @@
     phases.forEach((v,j)=>v.hidden=j!==i);press(steps,i);
     $('#phase-no').textContent='0'+(i+1)+' / 05';
     ticks.forEach((el,j)=>el.classList.toggle('lit',j<(i+1)*20));
-    if(!model||posterOnly)$('img',rig).src=i>=3?'mint/unit0.webp?v=64':resting.get(rig);
+    if(!model||posterOnly)$('img',rig).src=i>=3?'mint/unit0.webp?v=65':resting.get(rig);
     move(phases[i],{y:12,opacity:0},.42);
   }
   setPhase(0);
