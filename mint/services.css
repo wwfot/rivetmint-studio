@@ -197,7 +197,7 @@ body .service-page #detail .detail-cover .btn:hover{background:#ffffff;color:var
 .catalog-lead .stair i:last-child{top:14%}
 .catalog-lead h1{color:var(--steel)}
 .catalog-label{font-weight:700}
-.catalog-lead .catalog-label:before{background:var(--steel)}
+.catalog-lead .catalog-label:before{background:var(--brand)}
 .catalog-actions a:first-child{background:var(--black);color:white}
 .catalog-actions a:first-child:hover{background:white;color:black}
 .catalog-object:after{background:radial-gradient(ellipse,#04143450,transparent 71%)}
@@ -222,7 +222,7 @@ body #detail .detail-cover .eyebrow{opacity:1;color:var(--steel)}
 body .service-page #detail .detail-cover .btn{background:var(--steel);color:#fff}
 body .service-page #detail .detail-cover .sprite{mask:none;right:4%;width:min(28%,210px);rotate:6deg;border-radius:8%}
 body #builder .rb-tile{background-color:var(--frost)}
-body #main .page-intro:before{background:var(--blue)}
+body #main .page-intro:before{background:var(--brand)}
 #main{overflow-x:clip}
 @media(max-width:980px){
  .catalog-lead .stair{width:23%;height:73%}

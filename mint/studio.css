@@ -253,22 +253,21 @@ dialog a:hover{color:var(--steel)}.close{position:absolute;right:20px;top:10px;f
  .rig{height:calc(100svh - var(--head))}
 }
 
-.top.sky{background:var(--sky-blue)}
-.hero{background:linear-gradient(180deg,var(--sky-blue) 19%,#e0f0f9 73%,#f2f8fb)}
+.hero,.top.sky{background:var(--brand);color:var(--black)}
 .top.sky .talk:hover{background:#fff}
-.hero h1{color:var(--lake)}
-.hero .artifact{color:#20394b}
+.hero h1{color:#fff}
 #explode:is(:hover,[aria-pressed=true]) i{background:white;color:var(--steel)}
 #pointer{box-shadow:0 0 0 1px #fff9}
 .hero .lead p{font-weight:560}
 .hero .gateway-title{font-weight:700}
-.hero .gateway-title:before{background:var(--steel)}
+.hero .gateway-title:before{background:#fff}
 .hero .lead .gateways a:hover{color:white;background:var(--steel)}
 .hero .stair{height:56%;width:clamp(410px,37%,max(63svh,32vw))}
-.hero .stair i{height:110%}
-.hero .stair i:nth-child(2){top:7%;right:-8%}
-.hero .stair i:last-child{top:14%;right:-16%}
-.sky :focus-visible,.fresh :focus-visible,.hero :focus-visible,.final :focus-visible{outline:2px solid var(--steel);outline-offset:4px}
+.hero .stair i{height:110%;background:#65a6e2}
+.hero .stair i:nth-child(2){background:#8ac0ee;top:7%;right:-8%}
+.hero .stair i:last-child{background:#b4daf6;top:14%;right:-16%}
+.sky :focus-visible,.hero :focus-visible{outline:2px solid var(--black);outline-offset:4px}
+.fresh :focus-visible,.final :focus-visible{outline:2px solid var(--steel);outline-offset:4px}
 .fresh .talk{background:#fff;color:var(--slate)}
 .fresh .talk svg{color:var(--steel)}
 .fresh .talk:hover{background:var(--steel);color:white}

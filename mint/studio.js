@@ -40,7 +40,7 @@
     if(at===current)return;
     current=at;
     header.classList.toggle('sky',at.id==='home');
-    themeColor.content=at.id==='home'?'#cde4f2':at.id==='contact'?'#dceef8':at.id==='expertise'?'#eef6fb':'#ffffff';
+    themeColor.content=at.id==='home'?'#438ed6':at.id==='contact'?'#dceef8':at.id==='expertise'?'#eef6fb':'#ffffff';
     header.classList.toggle('mist',at.id==='expertise');
     header.classList.toggle('fresh',at.id==='contact');
     for(const a of all('nav a'))if(a.hash==='#'+at.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');

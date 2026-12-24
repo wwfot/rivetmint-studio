@@ -1,7 +1,7 @@
 /* Shared palette. Reserve black for compact controls and fine details. */
 :root{
  --sky-blue:#cde4f2;--mist:#eef6fb;--frost:#dceef8;--ice-blue:#b4d7ed;
- --steel:#406985;--lake:#4e7a97;--slate:#253d50;--black:#12171c;
+ --steel:#406985;--brand:#438ed6;--slate:#253d50;--black:#12171c;
 }
 /* The two catalogues remain reachable with a single link, even when the
    rest of the menu collapses. Both mastheads use the same breakpoints. */
@@ -82,7 +82,7 @@
 .stair i{position:absolute;width:100%;height:100%;background:#e0f0f9;clip-path:var(--step);right:0;top:0}
 .stair i:nth-child(2){background:#bbdaed;right:-9%;top:9%}
 .stair i:last-child{background:#a4cbe3;right:-18%;top:18%}
-.destinations a:is([aria-current],.in-branch)::after{background:var(--blue,var(--steel))}
+.destinations a:is([aria-current],.in-branch)::after{background:var(--brand)}
 @media(max-width:740px){
  .top .signature .mark,body>header .brand .mark{width:30px}
 }
