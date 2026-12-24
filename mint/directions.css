@@ -1,3 +1,5 @@
+/* RivetMint · the blue avatar, the cobalt rivet and the black wordmark. */
+:root{--cobalt:#164ac5;--sky-blue:#438ed6;--ice-blue:#84cfff;--black:#000;--white:#fff}
 /* The two catalogues remain reachable with a single link, even when the
    rest of the menu collapses. Both mastheads use the same breakpoints. */
 .top,body>header .bar{display:flex;justify-content:space-between;align-items:center;gap:clamp(16px,2.4vw,47px)}
@@ -9,10 +11,9 @@
 .destinations a:hover svg{transform:translateY(-2px) rotate(-8deg)}
 .destinations a::after{content:'';position:absolute;inset:auto 0 2px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .32s cubic-bezier(.2,.72,.24,1)}
 .destinations a:is(:hover,[aria-current],.in-branch)::after{transform:none}
-.destinations a:is([aria-current],.in-branch)::after{background:#15bb83}
 .gateways{gap:8px;width:max-content}
 .lead .gateways a{margin:0;gap:clamp(12px,1.35vw,26px);border-radius:40px;padding:.87em 1.18em;line-height:1.2;font-size:clamp(15px,1.12vw,22px);font-weight:560;background:var(--ink);color:var(--paper);transition:background .25s,transform .28s}
-.lead .gateways a+a{color:var(--ink);background:var(--mint)}
+.lead .gateways a+a{color:var(--ink);background:white}
 .gateways a svg,.menu-start svg{width:1em;height:1em;transition:transform .28s}
 .gateways a:hover svg{transform:translate(2px,-2px)}
 .lead .gateways a:hover{transform:translateY(-3px)}
@@ -26,7 +27,7 @@
  .top{gap:3.2vw}.top .destinations{gap:2.6vw}
  .top .tools{gap:2.25vw}
  .top .talk{display:none}
- nav.open .menu-start{display:flex;align-items:center;gap:12px;width:100%;font-size:24px;padding-top:14px;padding-bottom:8px;border-top:1px solid #93958f70}
+ nav.open .menu-start{display:flex;align-items:center;gap:12px;width:100%;font-size:24px;padding-top:14px;padding-bottom:8px;border-top:1px solid #9aaabd70}
 }
 @media(max-width:740px){
  .top .signature span,body>header .brand span{display:none}
@@ -55,7 +56,7 @@
  .hero h1{top:82px;font-size:min(22.8vw,130px)}
 }
 .gateway-title{display:flex;align-items:center;gap:12px;margin:26px 0 11px}
-.gateway-title:before{content:'';height:2px;width:26px;background:#0cc18b}
+.gateway-title:before{content:'';height:2px;width:26px;background:var(--cobalt)}
 @media(max-width:740px){
  .hero .gateway-title{margin:19px 0 9px;font-size:11px}
 }
@@ -70,4 +71,18 @@
 }
 @media(max-width:740px) and (max-height:550px){
  #hero-model{height:215px}
+}
+
+/* Stepped edge from the studio banners. The three layers move at different
+   speeds on the landing page and stay anchored on the service covers. */
+.stair{position:absolute;inset:auto 0 0 auto;overflow:hidden;pointer-events:none;width:36%;height:62%;--step:polygon(0 100%,0 84%,16% 84%,16% 68%,32% 68%,32% 52%,48% 52%,48% 36%,64% 36%,64% 20%,80% 20%,80% 4%,100% 4%,100% 100%)}
+.stair i{position:absolute;width:100%;height:100%;background:#66aeef;clip-path:var(--step);right:0;top:0}
+.stair i:nth-child(2){background:#236ecc;right:-9%;top:9%}
+.stair i:last-child{background:var(--cobalt);right:-18%;top:18%}
+.destinations a:is([aria-current],.in-branch)::after{background:var(--blue,var(--cobalt))}
+@media(max-width:740px){
+ .top .signature .mark,body>header .brand .mark{width:30px}
+}
+@media(max-width:360px){
+ .top .signature .mark,body>header .brand .mark{width:26px}
 }

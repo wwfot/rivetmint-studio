@@ -31,16 +31,16 @@ function frames(){
 // and rotate as one object. No animation clock runs while they are at rest.
 function catalogue(kind){
   const plates=[], voxel=kind==='mc';
-  function add(pos,axis,a,mint){
+  function add(pos,axis,a,blue){
     const basis=[[1,0,0],[0,1,0],[0,0,1]].map(v=>new Vector3(...v).applyAxisAngle(axis,a));
-    plates.push({pos,x:basis[0],y:basis[1],z:basis[2],shade:mint ? .155 : 0});
+    plates.push({pos,x:basis[0],y:basis[1],z:basis[2],shade:blue ? .155 : (plates.length%5===1 ? .22 : 0)});
   }
   const up=new Vector3(0,1,0);
   if(voxel){
     for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(let k=-1;k<=1;k++){
-      const mint=(i===1&&j===0&&k===1)||(j===1&&i===-1&&k===0)||(j===-1&&i===-1&&k===1);
+      const blue=(i===1&&j===0&&k===1)||(j===1&&i===-1&&k===0)||(j===-1&&i===-1&&k===1);
       const offset=(i===1&&j===1&&k===1) ? .41 : 0;
-      add(new Vector3(i*1.52+offset,j*1.52+offset,k*1.52+offset),up,0,mint);
+      add(new Vector3(i*1.52+offset,j*1.52+offset,k*1.52+offset),up,0,blue);
     }
   }else{
     for(let i=0;i<29;i++){
@@ -74,7 +74,7 @@ void main(){
   local=position;normalLocal=normal;spec=data;
   gl_Position=projectionMatrix*view;
 }`;
-// Studio strips reflected in brushed aluminium with an anodised mint seam.
+// Studio strips reflected in brushed aluminium with an cobalt-anodised seam.
 // Fragment colors below are authored directly in display space.
 const fragmentShader=`
 uniform float clock,unfold;
@@ -99,13 +99,18 @@ void main(){
   float depth=.58+.42*smoothstep(-21.7,-18.,world.z);
   float shine=(intensity+.22*edge)*ao*depth;
   float cut=fract(spec.x*3.+.573);
-  float accent=1.-step(.086,cut);
-  vec3 silver=vec3(.91,.952,1.)*shine+vec3(.032,.039,.045);
-  vec3 mint=vec3(.002,.43,.294)*ao+vec3(.135,.81,.62)*shine;
-  vec3 col=mix(silver,mint,accent);
+  float accent=1.-step(.136,cut);
+  // Polished steel, cobalt anodisation and a satin black finish.
+  float graphite=step(.16,cut)*(1.-step(.31,cut));
+  vec3 silver=vec3(.90,.953,1.)*shine+vec3(.012,.026,.05);
+  vec3 enamel=vec3(.026,.054,.21)*ao+vec3(.055,.269,.94)*shine;
+  enamel+=vec3(.22,.40,.65)*smoothstep(1.19,2.,shine);
+  vec3 carbon=vec3(.008,.012,.02)+vec3(.12,.155,.20)*shine+vec3(.42,.52,.65)*pow(edge,4.)*shine;
+  silver=mix(silver,carbon,graphite);
+  vec3 col=mix(silver,enamel,accent);
   float rib=abs(local.y+.38);
   if(rib<.024&&abs(normalLocal.x)>.8)col*=.24;
-  if(rib<.012&&abs(normalLocal.x)>.8)col+=vec3(.05,.4,.24);
+  if(rib<.012&&abs(normalLocal.x)>.8)col+=vec3(.06,.22,.53);
   float grain=hash(gl_FragCoord.xy)+.48*hash(floor(local.xy*vec2(65.,840.)));
   col+=(grain-.75)*.047;
   gl_FragColor=vec4(col,1.);
