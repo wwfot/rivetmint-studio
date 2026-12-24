@@ -170,6 +170,7 @@ if ($('#services')) {
     $('#full-service').href = card.querySelector('a').href;
     if (card.hidden) {search.value = ''; selectGroup('all');}
     $('.detail-cover').className = 'detail-cover ' + card.classList[1];
+    document.querySelector('.detail-cover').dataset.art = card.id;
     $('.eyebrow').textContent = filters.find(f => f.dataset.group === card.dataset.category).textContent;
     $('#selected-title').textContent = card.querySelector('h3').textContent;
     $('#scope').replaceChildren(card.querySelector('template').content.cloneNode(true));

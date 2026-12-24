@@ -346,3 +346,24 @@ body #builder .rb-art,body #builder .rb-kind .rb-art{background-image:url(mc-too
 #scope .quote-link{color:var(--blue);font:700 clamp(14px,1vw,18px)/1.4 Manrope,sans-serif;letter-spacing:-.02em;border-bottom:1px solid currentColor}
 #scope .quote-link:hover{color:var(--ink)}
 #scope .range-head{flex-wrap:wrap}
+#services.services .catalog-bar{flex-wrap:wrap}
+#services.services .catalog-bar .filters{flex:1 1 660px;overflow:visible}
+#services.services .catalog-bar .find{min-width:min(220px,100%)}
+#bundles[data-group=mc] .presets{max-height:clamp(390px,63vh,760px);overflow:auto;scrollbar-width:thin;padding-right:6px}
+#bundles[data-group=mc] .presets button{font-size:clamp(16px,1.35vw,24px);padding-block:15px}
+@media(max-width:760px){
+ #bundles[data-group=mc] .presets{display:flex;max-height:none;scroll-snap-type:x proximity;padding:0 0 10px}
+ #bundles[data-group=mc] .presets button{flex:0 0 47%;scroll-snap-align:start;overflow-wrap:anywhere}
+ #services.services .catalog-bar .filters{flex-wrap:wrap;gap:0 15px}
+}
+/* Voxel illustrations */
+#main #cards #bedrock a .sprite,body #detail .detail-cover[data-art="bedrock"] .sprite,body .service-page[data-service="bedrock"] #detail .detail-cover .sprite,body #builder label:has(input[value="bedrock"]) .rb-art{background:url(bedrock.svg) center / contain no-repeat}
+#main #cards #minigames a .sprite,body #detail .detail-cover[data-art="minigames"] .sprite,body .service-page[data-service="minigames"] #detail .detail-cover .sprite,body #builder label:has(input[value="minigames"]) .rb-art{background:url(minigames.svg) center / contain no-repeat}
+#main #cards #infra a .sprite,body #detail .detail-cover[data-art="infra"] .sprite,body .service-page[data-service="infra"] #detail .detail-cover .sprite,body #builder label:has(input[value="infra"]) .rb-art{background:url(infra.svg) center / contain no-repeat}
+#main #cards #textures a .sprite,body #detail .detail-cover[data-art="textures"] .sprite,body .service-page[data-service="textures"] #detail .detail-cover .sprite,body #builder label:has(input[value="textures"]) .rb-art{background:url(textures.svg) center / contain no-repeat}
+#main #cards #models a .sprite,body #detail .detail-cover[data-art="models"] .sprite,body .service-page[data-service="models"] #detail .detail-cover .sprite,body #builder label:has(input[value="models"]) .rb-art{background:url(models.svg) center / contain no-repeat}
+#main #cards #builds a .sprite,body #detail .detail-cover[data-art="builds"] .sprite,body .service-page[data-service="builds"] #detail .detail-cover .sprite,body #builder label:has(input[value="builds"]) .rb-art{background:url(builds.svg) center / contain no-repeat}
+#main #cards #terrain a .sprite,body #detail .detail-cover[data-art="terrain"] .sprite,body .service-page[data-service="terrain"] #detail .detail-cover .sprite,body #builder label:has(input[value="terrain"]) .rb-art{background:url(terrain.svg) center / contain no-repeat}
+#main #cards #gamedesign a .sprite,body #detail .detail-cover[data-art="gamedesign"] .sprite,body .service-page[data-service="gamedesign"] #detail .detail-cover .sprite,body #builder label:has(input[value="gamedesign"]) .rb-art{background:url(gamedesign.svg) center / contain no-repeat}
+#main #cards #marketing a .sprite,body #detail .detail-cover[data-art="marketing"] .sprite,body .service-page[data-service="marketing"] #detail .detail-cover .sprite,body #builder label:has(input[value="marketing"]) .rb-art{background:url(marketing.svg) center / contain no-repeat}
+#main #cards #support a .sprite,body #detail .detail-cover[data-art="support"] .sprite,body .service-page[data-service="support"] #detail .detail-cover .sprite,body #builder label:has(input[value="support"]) .rb-art{background:url(support.svg) center / contain no-repeat}

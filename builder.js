@@ -221,7 +221,7 @@
   root.querySelectorAll('[data-step]').forEach(btn=>btn.onclick=()=>navigate(Number(btn.dataset.step)));
   root.addEventListener('change',ev=>{
     const ctrl=ev.target;
-    if (ctrl.name==='rb-kind') fields('rb-service')[0].checked = ctrl.value==='server';
+    if (ctrl.name==='rb-kind') fields('rb-service').find(box=>box.value==='packs').checked = ctrl.value==='server';
     if (ctrl.name==='rb-service') fields('rb-kind')[selectedPack()?0:1].checked=true;
     if (ctrl.name==='rb-kind' || ctrl.name==='rb-service') update();
   });

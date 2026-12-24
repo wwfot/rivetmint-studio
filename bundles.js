@@ -2,31 +2,18 @@
   const ru = document.documentElement.lang === 'ru';
   const t = (a,b) => ru ? a : b;
   const packs = {mc: [
-    ['survival',['packs','design','qa'],
-      t('Старт сервера выживания','Survival server launch'),
-      t('Подготовим сервер на Paper к первым приглашениям. Проверим, что новый игрок может зайти, обустроить участок и вернуться к нему после выхода.', 'Get a Paper server ready for its first players. We check that a new player can join, claim land and return to it after logging out.'),
-      t('Мир, спавн и защита участков на наших плагинах','World, spawn and land protection using our own plugins'),
-      t('Иконка сервера и аватар для Discord','Server icon and Discord avatar'),
-      t('Проверка пути новичка с отчётом об ошибках','A first-time player walkthrough and bug report')],
-    ['season',['design','video','web'],
-      t('Анонс сезона','Season announcement'),
-      t('Дайте нам записи с сервера, дату старта и правила. Подготовим ролик для публикации и страницу, где игроки найдут всё для входа.', 'Send us your footage, launch date and rules. We’ll cut a teaser and build a page where players can find out how to join.'),
-      t('Иконка сервера в двух размерах','Server icon in two sizes'),
-      t('Монтаж тизера до 15 секунд из ваших записей','A teaser of up to 15 seconds edited from your footage'),
-      t('Страница до пяти разделов с адресом сервера и ссылкой на Discord','A page with up to five sections, server address and Discord link')],
-    ['quest',['plugins-custom','qa'],
-      t('Первый квест','First quest'),
-      t('Напишем плагин для Paper с одним заданием. Вы сможете сами менять цель и награду в настройках. Отдельно проверим прохождение квеста на вашей сборке.', 'We’ll write a Paper plugin for a single quest. You can edit the objective and reward in the config. We’ll also play through the quest on your build.'),
-      t('Наш плагин, конфигурация и список прав','Our plugin, configuration file and permissions list'),
-      t('Сохранение прогресса и защита от повторной награды','Saved progress and one-time rewards'),
-      t('Отчёт по одному прохождению на вашей версии сервера','A test report for one run on your server version')],
-    ['release',['audit','qa','performance'],
-      t('Проверка перед открытием','Pre-launch review'),
-      t('На тестовой копии проверим права и один важный игровой сценарий. По записи работы сервера разберём, из-за чего он замедлился и что стоит исправить в первую очередь.', 'On a test copy we’ll review permissions and run one key gameplay test. We’ll use a performance recording to investigate a slowdown and prioritise fixes.'),
-      t('Таблица прав для трёх ролей','Permissions matrix for three roles'),
-      t('Отчёт об ошибках в выбранном сценарии','Bug report for the agreed scenario'),
-      t('Разбор одного замедления и план повторного замера','Analysis of one slowdown and a plan to measure it again')]
-  ], biz: [
+["survival",["packs", "plugins-custom", "qa"],"Server Starter",t("Откройте Survival на Paper со стартовым квестом. Проверим прохождение от входа до награды.","Launch Paper Survival with a starter quest and test the path from first join to reward."), ...["packs", "plugins-custom", "qa"].map(id=>window.minecraftRates?.find(s=>s.id===id)?.scope)],
+["launch",["packs", "builds", "design", "web", "bots"],"Server Launch",t("Подготовим спавн, страницу входа и Discord для первых игроков. Свяжем оформление сервера и сайта.","Give your first players a spawn, a join page and a Discord application channel with matching visuals."), ...["packs", "builds", "design", "web", "bots"].map(id=>window.minecraftRates?.find(s=>s.id===id)?.scope)],
+["network",["infra", "packs", "plugins-custom"],"Network",t("Подготовим первый режим сети, настроим бэкап мира и напишем механику под Paper. Число узлов и маршруты Velocity уточним до оценки.","Set up the first network mode, world backups and a Paper mechanic. We scope additional nodes and Velocity routing separately."), ...["infra", "packs", "plugins-custom"].map(id=>window.minecraftRates?.find(s=>s.id===id)?.scope)],
+["modded",["mods", "packs", "launchers"],"Modded",t("Согласуем загрузчик и версии модов. Подготовим сервер и профиль для запуска сборки на Windows.","Agree on loader and mod versions and prepare the server and a Windows launcher profile."), ...["mods", "packs", "launchers"].map(id=>window.minecraftRates?.find(s=>s.id===id)?.scope)],
+["identity",["design", "marketing"],"Brand Identity",t("Оформим иконку и подготовим план публикаций. Логотип, баннеры и гайд по стилю оценим по списку носителей.","Pair a server icon with launch content. Logos, banners and brand guidelines are scoped by format."), ...["design", "marketing"].map(id=>window.minecraftRates?.find(s=>s.id===id)?.scope)],
+["visual",["textures", "models", "design"],"Visual Pack",t("Подготовим иконки и модель предмета в одной стилистике. Уточним версию клиента и формат ресурспака.","Match item icons and a model to the same style and agree on the client version and pack format."), ...["textures", "models", "design"].map(id=>window.minecraftRates?.find(s=>s.id===id)?.scope)],
+["media",["video", "design", "marketing"],"Media Launch",t("Смонтируем тизер из ваших записей и распланируем публикации на неделю открытия.","Cut a teaser from your footage and schedule content for launch week."), ...["video", "design", "marketing"].map(id=>window.minecraftRates?.find(s=>s.id===id)?.scope)],
+["platform",["web", "forums", "bots"],"Web Platform",t("Игрок найдёт инструкцию на сайте, правила на форуме и подаст заявку через Discord. Магазин и кабинет оценим отдельно.","Connect a join page, community forum and Discord applications. Store and account features are quoted separately."), ...["web", "forums", "bots"].map(id=>window.minecraftRates?.find(s=>s.id===id)?.scope)],
+["update",["gamedesign", "plugins-custom", "video", "design"],"Season Update",t("Согласуем правила сезона, напишем стартовый квест и подготовим короткий анонс.","Define season rules, implement the first quest and edit a short announcement."), ...["gamedesign", "plugins-custom", "video", "design"].map(id=>window.minecraftRates?.find(s=>s.id===id)?.scope)],
+["release",["audit", "qa", "performance"],"Pre-Launch QA",t("На тестовой копии проверим роли и игровой сценарий. Разберём замедление сервера и составим план исправлений.","Review permissions and test one player journey on staging. Investigate a slowdown and prioritise fixes."), ...["audit", "qa", "performance"].map(id=>window.minecraftRates?.find(s=>s.id===id)?.scope)],
+["full",["gamedesign", "packs", "plugins-custom", "builds", "design", "web", "video", "qa"],"Full Production",t("От правил режима до тестового открытия. Здесь собран минимальный состав. Объём контента и график запуска согласуем в брифе.","From game rules to a test launch. This is the minimum scope. We agree on content volume and launch dates in the brief."), ...["gamedesign", "packs", "plugins-custom", "builds", "design", "web", "video", "qa"].map(id=>window.minecraftRates?.find(s=>s.id===id)?.scope)],
+["partner",["support", "infra", "performance"],"Technical Partner",t("Начнём с обновления на тестовой копии, бэкапа и разбора производительности. Ежемесячное сопровождение рассчитываем по часам.","Start with a staging update, backup and performance review. Ongoing monthly support is quoted by hours."), ...["support", "infra", "performance"].map(id=>window.minecraftRates?.find(s=>s.id===id)?.scope)]  ], biz: [
     ['brand',['brand','landing'],
       t('Запуск бренда','Brand launch'),
       t('Если вы открываете дело и уже знаете, что предложить клиентам, соберём из ваших материалов сайт и оформим его в новом фирменном стиле.', 'If you know what you want to offer customers, we’ll turn your material into a landing page with a new visual identity.'),
@@ -52,7 +39,20 @@
       t('Технический отчёт по трём страницам','Technical report for three pages'),
       t('Поисковые запросы, заголовки и описания для пяти страниц','Target keywords, titles and descriptions for five pages')]
   ]};
-  const get = (group,key) => packs[group].find(p=>p[0]===key);
+  const legacy = [['season',['design','video','web'],
+      t('Анонс сезона','Season announcement'),
+      t('Дайте нам записи с сервера, дату старта и правила. Подготовим ролик для публикации и страницу, где игроки найдут всё для входа.', 'Send us your footage, launch date and rules. We’ll cut a teaser and build a page where players can find out how to join.'),
+      t('Иконка сервера в двух размерах','Server icon in two sizes'),
+      t('Монтаж тизера до 15 секунд из ваших записей','A teaser of up to 15 seconds edited from your footage'),
+      t('Страница до пяти разделов с адресом сервера и ссылкой на Discord','A page with up to five sections, server address and Discord link')],
+    ['quest',['plugins-custom','qa'],
+      t('Первый квест','First quest'),
+      t('Напишем плагин для Paper с одним заданием. Вы сможете сами менять цель и награду в настройках. Отдельно проверим прохождение квеста на вашей сборке.', 'We’ll write a Paper plugin for a single quest. You can edit the objective and reward in the config. We’ll also play through the quest on your build.'),
+      t('Наш плагин, конфигурация и список прав','Our plugin, configuration file and permissions list'),
+      t('Сохранение прогресса и защита от повторной награды','Saved progress and one-time rewards'),
+      t('Отчёт по одному прохождению на вашей версии сервера','A test report for one run on your server version')],
+];
+  const get = (group,key) => packs[group].find(p=>p[0]===key) || (group==='mc' && legacy.find(p=>p[0]===key));
   const match = (group,ids) => packs[group].find(p=>p[1].length===ids.length && p[1].every(id=>ids.includes(id)))?.[2] || '';
   window.rivetPacks = {get,match};
   const root = document.querySelector('#bundles');
@@ -101,7 +101,7 @@
     </div>`;
   const el=sel=>grid.querySelector(sel);
   const dial=el('.dial svg'),options=el('.mix-options'),next=el('.mix-cta a'),share=el('.share-estimate');
-  const colors=['var(--signal)','var(--second)','var(--third)'];
+  const colors=['var(--signal)','var(--second)','var(--third)','#6492bb','#809fb8','#416982','#537baf','#6da0a9'];
   const ticks=Array.from({length:120},(_,i)=>{
     const line=document.createElementNS('http://www.w3.org/2000/svg','path');
     line.setAttribute('transform','rotate('+(i*3)+')');
@@ -204,7 +204,7 @@
     group=newGroup;grid.dataset.kind=group;
     el('.presets').innerHTML=packs[group].map(([key,ids,title],i)=>{
       const all=getRates(ids);
-      return `<button data-kit="${key}"><span class="order">0${i+1}</span><span>${title}<small>${from}${fmt(sum(all,main),main)} · ${from}${fmt(sum(all,alt),alt)}</small></span>${svg}<path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>`;
+      return `<button data-kit="${key}"><span class="order">${String(i+1).padStart(2,"0")}</span><span>${title}<small>${from}${fmt(sum(all,main),main)} · ${from}${fmt(sum(all,alt),alt)}</small></span>${svg}<path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>`;
     }).join('');
     grid.querySelectorAll('[data-kit]').forEach(btn=>btn.onclick=()=>showPreset(btn.dataset.kit));
     tabs.forEach(b=>b.setAttribute('aria-pressed',String(group===b.dataset.tab)));
