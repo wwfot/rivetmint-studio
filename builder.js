@@ -19,6 +19,20 @@
   const query = new URLSearchParams(location.search);
   const pack = window.rivetPacks.get('mc',query.get('pack'));
   const ids = pack ? pack[1] : query.getAll('service').flatMap(s=>s.split(','));
+  // Explicit links to packages or individual services override the tab's selection.
+  const sourceKey='rivetmint.jobs.'+document.documentElement.lang;
+  const jobs=new Map();
+  if(!pack){
+    try{
+      for(const [key,title] of JSON.parse(sessionStorage.getItem(sourceKey)||'[]')){
+        const id=key.split('/')[0];
+        if(typeof title!=='string'||!services.some(s=>s.id===id))continue;
+        if(!jobs.has(id))jobs.set(id,new Set());
+        jobs.get(id).add(title);
+      }
+    }catch{}
+    if(!ids.length)ids.push(...jobs.keys());
+  }
   const packageName = () => window.rivetPacks.match('mc',choices('rb-service'));
   const preselected = services.filter(s=>ids.includes(s.id)).map(s=>s.id);
   if (!preselected.length) preselected.push('packs');
@@ -147,6 +161,14 @@
     const lines = find('lines');
     lines.hidden = !list.length;
     lines.innerHTML = list.map(s => '<div><span>'+s.name+'</span><b>'+currency(s.rub,s.eur)[0]+'</b></div>').join('');
+    for(const [i,s] of list.entries()){
+      const tasks=jobs.get(s.id);
+      if(!tasks)continue;
+      const note=document.createElement('small');
+      note.style.cssText='display:block;font-weight:500;line-height:1.4;margin-top:5px';
+      note.textContent=[...tasks].join(', ');
+      lines.children[i].firstChild.append(note);
+    }
     find('mechanic-group').hidden = !gamePlan();
     if (list.length) find('error').hidden = true;
   }
@@ -162,6 +184,7 @@
     add(t('Пиковый онлайн','Peak players'),value('online'));
     lines.push('');
     add(t('Услуги','Services'),list.map(s=>s.name).join(', '));
+    for(const s of list)if(jobs.has(s.id))add(s.name,[...jobs.get(s.id)].join(', '));
     if (gamePlan()) add(t('Механики','Mechanics'),choices('rb-mechanic').join(', '));
     if (find('style').selectedIndex) add(t('Этап проекта','Project stage'),value('style'));
     if (find('care').checked) lines.push(t('Нужна оценка ежемесячной поддержки.','Please quote monthly support.'));
@@ -232,6 +255,8 @@
       else if (['checkbox','radio'].includes(el.type)) el.checked = ['packs','server'].includes(el.value);
       else el.value='';
     });
+    jobs.clear();
+
     const clean=new URL(location.href);
     ['service','pack'].forEach(param=>clean.searchParams.delete(param));
     if (/^https?:$/.test(location.protocol)) history.replaceState(null,'',clean);

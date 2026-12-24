@@ -8,7 +8,7 @@
 <meta property="og:image" content="https://wwfot.github.io/rivetmint-studio/mint/unit0.webp?v=68">
 <link rel="alternate" hreflang="ru" href="index.html">
 <link rel="icon" href="assets/icon.svg?v=66"><link rel="preload" href="assets/RivetSansMark.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="assets/Manrope.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="mint/studio.css?v=68">
+<link rel="stylesheet" href="mint/studio.css?v=69">
 <script>
 if(matchMedia('(prefers-reduced-motion:no-preference)').matches){
   document.documentElement.classList.add('enter');
@@ -21,6 +21,9 @@ else if(/^#(services|find-service|cards|video|design|plugins-custom|web|mods|pac
 <script defer src="vendor/gsap.min.js"></script><script defer src="vendor/ScrollTrigger.min.js"></script>
 <script defer src="mint/studio.js?v=68"></script>
 <link rel="stylesheet" href="mint/directions.css?v=68">
+<script defer src="mc-rates.js?v=60"></script>
+<script defer src="biz-data.js?v=60"></script>
+<script defer src="mint/finder.js?v=69"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -34,9 +37,10 @@ else if(/^#(services|find-service|cards|video|design|plugins-custom|web|mods|pac
 <section class="hero paper" id="home" aria-labelledby="word">
  <h1 id="word">RivetMint</h1>
  <div class="space" id="hero-model"><img src="mint/unit0.webp?v=68" fetchpriority="high" alt="A knot of silver plates with sky-blue edges"></div>
+ <div class="peek" aria-hidden="true"><img src="mint/highland.webp" alt=""><img src="mint/atelier.webp" alt=""></div>
  <div class="lead">
   <p>We design and build websites, apps and game worlds.</p>
-  <span class="gateway-title micro">Services & pricing</span>
+  <button class="finder-launch" aria-haspopup="dialog" aria-controls="finder"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Find a service<kbd>/</kbd></button>
   <div class="gateways" role="group" aria-label="Services & pricing"><a href="minecraft-en.html#services" aria-label="Minecraft · Services & pricing">Minecraft<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a><a href="business-en.html#catalog" aria-label="Business · Services & pricing">Business<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div>
  </div>
  <div class="artifact">
@@ -107,6 +111,12 @@ else if(/^#(services|find-service|cards|video|design|plugins-custom|web|mods|pac
  <footer><span>© RivetMint Studio</span><a href="#home">Back to top ↑</a></footer>
 </section>
 </main>
+<dialog id="finder" aria-labelledby="finder-title">
+ <div class="finder-top"><h2 id="finder-title">Services & pricing</h2><button class="dismiss" aria-label="Close">×</button></div>
+ <label><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" autocomplete="off" aria-label="Find a service" placeholder="Try shop, trailer or plugin"></label>
+ <div class="segments"><button aria-pressed="true">All</button><button aria-pressed="false">Minecraft</button><button aria-pressed="false">Business</button><output></output></div>
+ <div class="matches"></div>
+</dialog>
 <dialog id="start" aria-labelledby="choose">
  <button class="close" aria-label="Close">×</button>
  <h2 id="choose">What are you planning?</h2>

@@ -343,3 +343,6 @@ body #world h2{color:#142639;font:700 clamp(20px,2vw,36px)/1.12 Manrope,sans-ser
  .world-tools{padding:16px}
 }
 body #builder .rb-art,body #builder .rb-kind .rb-art{background-image:url(mc-tools.svg);background-size:300% 400%;border-radius:0;box-shadow:none}
+#scope .quote-link{color:var(--blue);font:700 clamp(14px,1vw,18px)/1.4 Manrope,sans-serif;letter-spacing:-.02em;border-bottom:1px solid currentColor}
+#scope .quote-link:hover{color:var(--ink)}
+#scope .range-head{flex-wrap:wrap}

@@ -373,3 +373,88 @@ dialog a:hover{color:var(--steel)}.close{position:absolute;right:20px;top:10px;f
  .hero.paper .lead p{font-size:18px}
  .hero.paper .artifact{bottom:calc(5.25% + 65px)}
 }
+
+/* Each destination opens a window into its own landscape. */
+.hero .lead p{letter-spacing:-.04em}
+.hero .lead .gateways{width:clamp(258px,24.5vw,474px)}
+.hero .lead .gateways a{gap:16px;justify-content:start;padding:.55em 0;letter-spacing:-.032em}
+.hero .lead .gateways a:before,#start a:not([target]):before{
+ content:'';width:3.3em;aspect-ratio:1.55;flex:none;background:url(highland.webp) 86% center/cover;border-radius:4px
+}
+.hero .lead .gateways a+a:before,#start a[href^="business"]:before{background-image:url(atelier.webp);background-position:92% center}
+.hero .lead .gateways svg{margin-left:auto}
+.hero .lead .gateways a:hover{padding-inline:0 .2em}
+.peek{position:absolute;inset:29% 0 0;pointer-events:none;z-index:1;overflow:hidden;mask-image:linear-gradient(to bottom,transparent 4%,black 34%)}
+.peek img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:72% center;opacity:0;transition:opacity .42s,clip-path .75s var(--ease);clip-path:circle(0% at 75% 62%);mask-image:linear-gradient(90deg,transparent 22%,#000 55%)}
+#hero-model,.hero .artifact{transition:opacity .35s}
+#hero-model{transition:none}
+@media(min-width:741px) and (hover:hover) and (prefers-reduced-motion:no-preference){
+ .hero[data-peek="0"] .peek img:first-child,.hero[data-peek="1"] .peek img:last-child{opacity:1;clip-path:circle(80% at 75% 62%)}
+ .hero #hero-model :is(img,canvas),.hero #hero-model:before{transition:opacity .4s}
+ .hero[data-peek] #hero-model :is(img,canvas),.hero[data-peek] #hero-model:before,.hero[data-peek] .artifact{opacity:0}
+}
+.finder-launch{display:flex;align-items:center;gap:8px;font-size:clamp(15px,1.08vw,21px);font-weight:650;margin:clamp(14px,2.4svh,32px) 0 10px;min-height:37px;letter-spacing:-.02em}
+.finder-launch kbd{font:500 13px/1 Manrope;padding:4px 7px;background:#ffffff55;border-radius:4px}
+.finder-launch:hover kbd{background:#fff}
+#start,#finder{border-radius:12px;box-shadow:0 40px 95px #0e273b42;max-height:90dvh}
+#start::backdrop,#finder::backdrop{background:#071d365e;backdrop-filter:blur(10px)}
+#start h2,#finder h2{font:740 clamp(31px,3.3vw,48px)/1.07 Manrope;letter-spacing:-.055em}
+#start a{gap:18px;justify-content:start;font:650 clamp(18px,1.52vw,24px)/1.2 Manrope;letter-spacing:-.03em}
+#start a svg{margin-left:auto}
+#start a[target]{font-size:17px}
+#start .close{z-index:2}
+#finder{padding:0;width:min(92vw,730px);margin:auto;height:fit-content;overflow:hidden}
+.finder-top,#finder label,.segments,.matches a{display:flex;align-items:center;gap:16px}
+.finder-top{padding:28px 5% 22px;justify-content:space-between}
+#finder h2{margin:0;font-size:clamp(27px,3vw,38px)}
+.dismiss{font:32px/1 Arial;width:36px;height:36px;text-align:center}
+#finder label{margin-inline:5%;padding:0 16px;background:#eff5fa;border-radius:6px;border:1px solid transparent}
+#finder label:focus-within{border-color:var(--brand)}
+#finder input{width:100%;min-width:0;background:none;color:inherit;font:540 17px Manrope;border:0;padding:16px 0;outline:none}
+.segments{padding:8px 5% 0;border-bottom:1px solid var(--line);font-size:15px}
+.segments button{font-weight:630;padding:14px 0;border-bottom:2px solid transparent}
+.segments [aria-pressed=true]{border-color:var(--brand)}
+.segments output{margin-left:auto;font:13px monospace}
+.matches{overflow:auto;overscroll-behavior:contain;height:min(50dvh,456px);padding:0 5%}
+.matches a{font:685 20px/1.26 Manrope;letter-spacing:-.032em;border:0;border-bottom:1px solid var(--line)}
+.matches strong{white-space:nowrap;text-align:right;font-size:16px}
+.matches small{font-size:13px;letter-spacing:0;font-weight:550;display:block;color:#506579;margin:3px 0}
+.matches a:is(:hover,:focus-visible){background:#eef6fb;outline-offset:-2px}
+.matches button{padding:26px 0}
+@media(min-width:741px) and (max-width:1080px){
+ .hero .lead .gateways{width:29vw}
+ .hero .lead .gateways a{font-size:18px}
+}
+@media(max-width:740px){
+ .hero.paper .lead{bottom:max(19px,3.2svh)}
+ .hero.paper .lead p{width:66%;font-size:clamp(18px,4.9vw,27px)}
+ .hero.paper .lead .gateways{width:100%;gap:5vw;margin-top:8px}
+ .hero .lead .gateways a{gap:6px;font-size:clamp(15px,4.2vw,22px);padding:12px 0}
+ .hero .lead .gateways a:before{width:2em;aspect-ratio:1.14}
+ .hero.paper .artifact{bottom:calc(max(19px,3.2svh) + 108px)}
+ .finder-launch{margin:8px 0 0;font-size:14px}
+ .finder-launch kbd{display:none}
+ .finder-launch svg{width:16px}
+ .hero.paper #hero-model{top:calc(var(--head) + 18.5vw + 1.65svh);height:min(47svh,104vw,calc(100svh - 321px - 19vw))}
+ #finder input{font-size:16px}
+ #finder .matches a{font-size:16px}
+ #finder strong{font-size:14px}
+ .segments{font-size:14px;gap:12px}
+ #start a{gap:10px}
+ #start p{font-size:16px;margin-block:16px}
+}
+@media(max-height:500px){
+ #finder{overflow:auto}
+ .matches{height:auto;overflow:visible}
+}
+.matches i{width:46px;aspect-ratio:1;flex:none}
+.matches .mc{background:url(mc-tools.svg) 0 0/300% 400%}
+.matches .biz{background:url(biz-tools.svg) 0 0/700% 300%}
+.matches strong{margin-left:auto}
+@media(max-width:540px){
+ #finder .matches a{gap:9px;font-size:15px}
+ .matches i{width:32px}
+ .matches small{font-size:12px}
+ #finder input{padding:14px 0}
+ .segments{font-size:13px}
+}

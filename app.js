@@ -126,6 +126,23 @@ if ($('#services')) {
 
   function updateSelections() {
     const count = requests.size;
+    const hint = $('#scope .range-head > span');
+    if(hint){
+      let link = $('#scope .quote-link');
+      if(!link){
+        link=document.createElement('a');
+        link.className='quote-link';
+        hint.after(link);
+      }
+      const ids=new Set([...requests.keys()].map(k=>k.split('/')[0]));
+      const selected=window.minecraftRates.filter(item=>ids.has(item.id));
+      const total=key=>selected.reduce((sum,item)=>sum+item[key],0);
+      const rub=total('rub').toLocaleString('ru-RU')+' ₽',eur='€'+total('eur');
+      hint.hidden=!!selected.length;
+      link.hidden=!hint.hidden;
+      link.href=(ru?'builder.html':'builder-en.html')+'?service='+selected.map(item=>item.id).join(',');
+      link.textContent=ru?'Базовый расчёт от '+rub+' / '+eur+' ↗':'Base estimate from '+eur+' / '+rub+' ↗';
+    }
     const button = $('.shortlist');
     if(button) button.hidden = count === 0;
     if(button) button.querySelector('span').textContent = (ru ? 'Мой бриф' : 'My brief') + ' · ' + count;
