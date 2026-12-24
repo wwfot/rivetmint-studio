@@ -63,18 +63,19 @@
   const state={intro:0,scroll:0,open:0,process:0,turn:0,vertical:0,x:0,y:0};
   let slow=0,quality=1;
   let model,stage,animating=false,spin=0,then=0,lastDraw=0,dirty=true;
-  const resting=new Map([[hero,'mint/unit0.webp?v=65'],[rig,'mint/unit3.webp?v=65']]);
+  const resting=new Map([[hero,'mint/unit0.webp?v=68'],[rig,'mint/unit3.webp?v=68']]);
   let posterOnly=false;
   async function load(){
     if(navigator.connection?.saveData)return;
     try{
-      const api=await import('./assembly.js?v=65');
+      const api=await import('./assembly.js?v=68');
       if(controller.signal.aborted)return;
       model=api.assembly();
+      separation.hidden=false;
       listen(model.canvas,'webglcontextlost',event=>{
-        event.preventDefault();posterOnly=true;stage?.classList.remove('live');stop();
+        event.preventDefault();posterOnly=true;separation.hidden=true;stage?.classList.remove('live');stop();
       });
-      listen(model.canvas,'webglcontextrestored',()=>{posterOnly=false;stage=null;wake()});
+      listen(model.canvas,'webglcontextrestored',()=>{posterOnly=false;separation.hidden=false;stage=null;wake()});
       wake();
     }catch{posterOnly=true}
   }
@@ -151,12 +152,23 @@
       node.classList.remove('motion');if(!reduce.matches)shift(0,0);
     };
   }
+  const separation=$('#separation');
+  function labelShape(open){
+    button.setAttribute('aria-pressed',String(open));
+    $('span',button).textContent=open?t('Собрать форму','Assemble'):t('Разобрать форму','Disassemble');
+    $('img',hero).src=open?'mint/unit3.webp?v=68':resting.get(hero);
+  }
+  separation.oninput=()=>{
+    gsap.killTweensOf(state,'open');
+    state.open=separation.valueAsNumber/100;
+    labelShape(state.open>.01);wake();
+  };
   button.onclick=()=>{
     const on=button.getAttribute('aria-pressed')!=='true';
-    button.setAttribute('aria-pressed',String(on));
-    $('span',button).textContent=on?t('Собрать','Assemble'):t('Разобрать','Explode');
-    $('img',hero).src=on?'mint/unit3.webp?v=65':resting.get(hero);
-    gsap.to(state,{open:on?1:0,duration:reduce.matches?0:1.04,ease:'power3.inOut',overwrite:'auto',onUpdate:wake});
+    labelShape(on);
+    gsap.to(state,{open:on?1:0,duration:reduce.matches?0:1.04,ease:'power3.inOut',overwrite:'auto',onUpdate(){
+      separation.value=Math.round(state.open*100);wake();
+    }});
   };
   load();
 
@@ -295,7 +307,7 @@
     phases.forEach((v,j)=>v.hidden=j!==i);press(steps,i);
     $('#phase-no').textContent='0'+(i+1)+' / 05';
     ticks.forEach((el,j)=>el.classList.toggle('lit',j<(i+1)*20));
-    if(!model||posterOnly)$('img',rig).src=i>=3?'mint/unit0.webp?v=65':resting.get(rig);
+    if(!model||posterOnly)$('img',rig).src=i>=3?'mint/unit0.webp?v=68':resting.get(rig);
     move(phases[i],{y:12,opacity:0},.42);
   }
   setPhase(0);
@@ -320,7 +332,6 @@
       .fromTo('#hero-model',{opacity:0},{opacity:1,duration:.64},.06)
       .fromTo('.lead,.artifact',{y:15,opacity:0},{y:0,opacity:1,stagger:.06},.22);
     gsap.fromTo(state,{intro:1},{intro:0,duration:1.28,ease:'power4.out',onUpdate:wake});
-    gsap.to('.hero .stair i',{yPercent:i=>-6*(i+1),ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
     gsap.to('#hero-model',{yPercent:16,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
     gsap.to(state,{scroll:1,ease:'none',onUpdate:wake,scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.32}});
     gsap.fromTo('.reveal-line b',{opacity:.17},{opacity:1,stagger:.17,ease:'none',scrollTrigger:{trigger:'.principle',start:'top 78%',end:'58% 64%',scrub:.3}});

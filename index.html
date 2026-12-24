@@ -5,10 +5,10 @@
 <title>RivetMint — Студия дизайна и разработки</title>
 <meta name="description" content="Дизайн и разработка сайтов, приложений и игровых миров. Интерактивная графика, 3D и собственные плагины для Minecraft.">
 <meta name="theme-color" content="#438ed6">
-<meta property="og:image" content="https://wwfot.github.io/rivetmint-studio/mint/unit0.webp?v=65">
+<meta property="og:image" content="https://wwfot.github.io/rivetmint-studio/mint/unit0.webp?v=68">
 <link rel="alternate" hreflang="en" href="en.html">
-<link rel="icon" href="assets/icon.svg?v=66"><link rel="preload" href="assets/Manrope.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="mint/studio.css?v=67">
+<link rel="icon" href="assets/icon.svg?v=66"><link rel="preload" href="assets/RivetSansMark.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="assets/Manrope.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="mint/studio.css?v=68">
 <script>
 if(matchMedia('(prefers-reduced-motion:no-preference)').matches){
   document.documentElement.classList.add('enter');
@@ -19,8 +19,8 @@ if(hash==='#bundles')location.replace((['brand','shop','sales','review'].include
 else if(/^#(services|find-service|cards|video|design|plugins-custom|web|mods|packs|launchers|forums|audit|qa|performance|bots|plugins|brief|request|goal|scope|share|message)$/.test(hash))location.replace('minecraft.html'+location.search+hash);
 </script>
 <script defer src="vendor/gsap.min.js"></script><script defer src="vendor/ScrollTrigger.min.js"></script>
-<script defer src="mint/studio.js?v=66"></script>
-<link rel="stylesheet" href="mint/directions.css?v=67">
+<script defer src="mint/studio.js?v=68"></script>
+<link rel="stylesheet" href="mint/directions.css?v=68">
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
@@ -32,17 +32,17 @@ else if(/^#(services|find-service|cards|video|design|plugins-custom|web|mods|pac
 </header>
 <main id="main">
 <section class="hero paper" id="home" aria-labelledby="word">
- <div class="stair" aria-hidden="true"><i></i><i></i><i></i></div>
  <h1 id="word">RivetMint</h1>
- <div class="space" id="hero-model"><img src="mint/unit0.webp?v=65" fetchpriority="high" alt="Узел из серебристых пластин с мятными вставками"></div>
+ <div class="space" id="hero-model"><img src="mint/unit0.webp?v=68" fetchpriority="high" alt="Узел из серебристых пластин с голубыми гранями"></div>
  <div class="lead">
-  <p>Дизайн и разработка сайтов, приложений и игровых миров.</p>
+  <p>Создаём сайты, приложения и&nbsp;игровые миры.</p>
   <span class="gateway-title micro">Услуги и цены</span>
   <div class="gateways" role="group" aria-label="Услуги и цены"><a href="minecraft.html#services" aria-label="Minecraft · Услуги и цены">Minecraft<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a><a href="business.html#catalog" aria-label="Бизнес · Услуги и цены">Бизнес<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div>
  </div>
  <div class="artifact">
-  <span class="micro">RM—01 &nbsp; / &nbsp; 144 пластины</span>
-  <button id="explode" aria-pressed="false" data-pull><i></i><span>Разобрать</span></button>
+  <input id="separation" type="range" min="0" max="100" step="1" value="0" aria-label="Расстояние между пластинами" hidden>
+  <span class="micro">144 пластины</span>
+  <button id="explode" aria-pressed="false" data-pull><i></i><span>Разобрать форму</span></button>
  </div>
 </section>
 <section class="principle paper" id="approach">
@@ -50,7 +50,7 @@ else if(/^#(services|find-service|cards|video|design|plugins-custom|web|mods|pac
  <h2><span class="reveal-line"><b>Форма</b> <b>задаёт</b></span> <span class="reveal-line"><b>движение.</b></span> <span class="reveal-line"><b>Код</b> <b>делает</b> <b>его</b></span> <span class="reveal-line"><b>естественным.</b></span> </h2>
  <div class="manifest-end">
  <div class="ribs" aria-hidden="true"></div>
- <p>Мы начинаем с жеста. Поворот мышью, касание, прокрутка. Дизайнер и разработчик вместе собирают первый прототип, чтобы сразу почувствовать, как продукт отвечает человеку.</p>
+ <p>Скульптуру на главной можно разобрать на 144 пластины. В игре так же важен отклик на удар, а в магазине — мгновенный пересчёт заказа. Поэтому движение мы проверяем уже в первом прототипе.</p>
  </div>
 </section>
 <section class="skills mist" id="expertise">
@@ -91,7 +91,7 @@ else if(/^#(services|find-service|cards|video|design|plugins-custom|web|mods|pac
  <div class="rig">
   <div class="label"><span>05</span>Процесс</div>
   <h2 class="sr">Как собираем проект</h2>
-  <div class="dial"><div class="ticks" aria-hidden="true"></div><div class="space" id="rig-model"><img src="mint/unit3.webp?v=65" alt="" loading="lazy"></div></div>
+  <div class="dial"><div class="ticks" aria-hidden="true"></div><div class="space" id="rig-model"><img src="mint/unit3.webp?v=68" alt="" loading="lazy"></div></div>
   <div class="readout"><span class="micro" id="phase-no">01 / 05</span><div aria-live="polite"><div class="phase" ><h3>Задача</h3><p>Разбираемся, кто будет пользоваться продуктом и в какой момент. Выбираем главное действие и записываем, как проверим результат.</p></div><div class="phase" hidden><h3>Концепция</h3><p>Ищем образ, на котором держится проект. Показываем его в движении на одном экране и проверяем самую сложную техническую идею.</p></div><div class="phase" hidden><h3>Дизайн</h3><p>Собираем прототип. Проходим основной сценарий, проверяем маленькие экраны и решаем, что увидит человек при ошибке.</p></div><div class="phase" hidden><h3>Разработка</h3><p>Пишем код, подключаем данные и настраиваем движение. Проверяем, как интерфейс реагирует на касания, клавиатуру и медленную сеть.</p></div><div class="phase" hidden><h3>Запуск</h3><p>Проверяем сборку на реальных устройствах, публикуем и передаём исходники. Показываем команде, как обновлять продукт.</p></div></div></div>
   <div class="steps" role="group" aria-label="Этапы"><button data-step="0" aria-pressed="true" aria-label="Задача"><i></i><span>Discovery</span></button><button data-step="1" aria-pressed="false" aria-label="Концепция"><i></i><span>Concept</span></button><button data-step="2" aria-pressed="false" aria-label="Дизайн"><i></i><span>Design</span></button><button data-step="3" aria-pressed="false" aria-label="Разработка"><i></i><span>Engineering</span></button><button data-step="4" aria-pressed="false" aria-label="Запуск"><i></i><span>Launch</span></button></div>
  </div>

@@ -50,11 +50,33 @@ function catalogue(kind){
   }
   return {plates,size:voxel?[1.425,1.425,1.425,2,.079]:[4.32,.131,4.32,2,.061]};
 }
+// Ambient visibility sampled once at the four corners of each plate.
+// Ignore consecutive samples along this strand. Only the other turns of the
+// knot cast these soft shadows. Local grooves are shaded separately.
+function cornerLight(plates,index){
+  const {pos,x,y}=plates[index];
+  const delta=new Vector3();
+  return [[-1,-1],[1,-1],[-1,1],[1,1]].map(([i,j])=>{
+    const p=pos.clone().addScaledVector(x,i*.71).addScaledVector(y,j*.71);
+    let shadow=0;
+    for(let n=13;n<=N-13;n+=3){
+      const other=plates[(index+n)%N];
+      delta.subVectors(other.pos,p);
+      const distance2=delta.lengthSq();
+      if(distance2>14)continue;
+      const facing=Math.max(0,i*delta.dot(x)+j*delta.dot(y));
+      shadow+=Math.min(1,facing/Math.sqrt(distance2+.001))*Math.exp(-distance2*.49);
+    }
+    return .29+.71*Math.exp(-shadow*1.6);
+  });
+}
 const vertexShader=`
 attribute vec3 data;
+attribute vec4 light;
+varying float visibility;
 uniform float unfold;
 varying vec3 vNormal,local,normalLocal,world;
-varying vec3 spec;
+varying float phase;
 void main(){
   vec3 p=position;
   float angle=data.x*6.2831853;
@@ -66,55 +88,81 @@ void main(){
   n.xy=tilt*n.xy;
   p*=1.-.33*f;
   vec3 center=instanceMatrix[3].xyz;
-  vec3 direction=normalize(center);
+  vec3 direction=center/max(length(center),.0001);
   center+=f*(direction*(.72+1.5*data.z)+vec3(0.,0.,1.4*sin(angle*6.)));
   vec4 view=modelViewMatrix*vec4(mat3(instanceMatrix)*p+center,1.);
   world=view.xyz;
   vNormal=normalMatrix*mat3(instanceMatrix)*n;
-  local=position;normalLocal=normal;spec=data;
+  local=position;normalLocal=normal;phase=data.x;
+  vec2 uv=clamp(position.xy/1.46+.5,0.,1.);
+  visibility=mix(mix(light.x,light.y,uv.x),mix(light.z,light.w,uv.x),uv.y);
   gl_Position=projectionMatrix*view;
 }`;
-// Studio strips reflected in brushed aluminium with an satin blue seam.
-// Fragment colors below are authored directly in display space.
+// The studio is defined in camera space. A finite radius gives specular
+// reflections parallax across broad faces and narrow polished bevels.
 const fragmentShader=`
-uniform float clock,unfold;
-varying vec3 vNormal,local,normalLocal,world,spec;
-float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
-float softBox(float v,float c,float w,float blur){return 1.-smoothstep(w,w+blur,abs(v-c));}
+uniform float clock,unfold,knot;
+varying vec3 vNormal,local,normalLocal,world;
+varying float phase;
+varying float visibility;
+float hash(vec2 p){
+  vec3 q=fract(p.xyx*vec3(.1031,.1030,.0973));
+  q+=dot(q,q.yzx+33.33);
+  return fract((q.x+q.y)*q.z);
+}
+float box(float x,float width,float penumbra){
+  return 1.-smoothstep(width,width+penumbra,abs(x));
+}
+vec3 studio(vec3 d,float gloss){
+  float y=d.y+.21*d.x+.075*sin(clock*.56);
+  float x=d.x-.32*d.z;
+  float a=mix(.29,.084,gloss);
+  vec3 light=mix(vec3(.34,.45,.56),vec3(.78,.83,.88),smoothstep(-.75,.95,y));
+  // Overhead diffuser, warm key, icy bounce and two negative-fill flags.
+  light+=vec3(.33,.33,.32)*box(y-.59,.115,a);
+  light+=vec3(.48,.43,.36)*box(x+.49,.084,a*.94);
+  light+=vec3(.36,.43,.49)*box(y+.58,.056,a);
+  light+=vec3(.31,.38,.42)*box(d.z+.31*d.y-.7,.04,a*.83);
+  light*=1.-vec3(.64,.62,.56)*box(y-.06,.032,a*1.12);
+  light*=1.-vec3(.60,.54,.42)*box(d.x+.19*d.z-.43,.03,a);
+  return light;
+}
 void main(){
-  vec3 n=normalize(vNormal),v=normalize(vec3(-world.xy*.033,1.));
+  vec3 n=normalize(vNormal),v=normalize(vec3(-world.xy*.032,1.));
+  vec3 pos=world+vec3(0.,-.2,20.);
+  n=normalize(n+vec3(pos.xy*.023,0.));
+  float bevel=clamp((1.-max(max(abs(normalLocal.x),abs(normalLocal.y)),abs(normalLocal.z)))*6.,0.,1.);
   vec3 r=reflect(-v,n);
-  float sweep=sin(clock*.58)*.095;
-  float y=r.y+.22*r.x+sweep;
-  float intensity=.155+.36*max(0.,y)+.18*max(0.,r.x);
-  intensity+=.69*softBox(y,.53,.105,.27)+.68*softBox(y,-.54,.085,.29);
-  intensity+=.86*softBox(r.x-.34*r.z,-.525,.07,.14);
-  intensity+=.68*softBox(r.z+.14*r.y,.79,.055,.12);
-  intensity*=1.-.84*softBox(y,.07,.075,.09);
-  intensity*=1.-.90*softBox(r.x+.19*r.z,.48,.07,.15);
-  float edge=pow(1.-abs(n.z),2.6);
+  // A bevel can occupy less than a pixel. Integrate its brightest
+  // reflections into the environment average instead of sparkling.
+  float footprint=smoothstep(.19,1.12,length(fwidth(n)));
+  vec3 studioLight=studio(normalize(r+pos*.162),bevel*(1.-footprint));
+  studioLight=mix(studioLight,vec3(.73,.79,.86),footprint*.71);
+  float grazing=pow(1.-clamp(dot(n,v),0.,1.),3.);
   float side=pow(abs(normalLocal.z),6.);
-  float cavity=mix(.16,1.,smoothstep(.56,.735,max(abs(local.x),abs(local.y))));
-  float ao=mix(1.,cavity,side*(1.-unfold));
-  float depth=.58+.42*smoothstep(-21.7,-18.,world.z);
-  float shine=(intensity+.22*edge)*ao*depth;
-  float cut=fract(spec.x*3.+.573);
+  float cavity=mix(.24,1.,smoothstep(.56,.738,max(abs(local.x),abs(local.y))));
+  float occlusion=mix(visibility,1.,smoothstep(0.,.66,unfold));
+  float groove=side*(1.-unfold)*knot;
+  float ao=mix(1.,cavity,groove)*occlusion;
+  // Cool interreflection from the neighbouring lamella.
+  studioLight=mix(studioLight,vec3(.65,.73,.79),groove*.36);
+  float depth=.53+.47*smoothstep(-2.2,1.9,pos.z);
+  float cut=fract(phase*3.+.573);
   float accent=1.-step(.122,cut);
-  // Pale anodised aluminium with a narrow graphite seam.
-  float graphite=step(.207,cut)*(1.-step(.241,cut));
-  float fill=.09+.095*ao;
-  vec3 silver=vec3(.82,.866,.91)*shine+vec3(.80,.91,1.)*fill;
-  vec3 enamel=vec3(.125,.24,.335)*ao+vec3(.36,.575,.72)*shine;
-  enamel+=vec3(.30,.28,.21)*smoothstep(1.05,1.8,shine);
-  vec3 carbon=vec3(.044,.067,.095)+vec3(.20,.268,.34)*shine+vec3(.32,.43,.58)*pow(edge,4.)*shine;
-  silver=mix(silver,carbon,graphite);
-  vec3 col=mix(silver,enamel,accent);
-  float rib=abs(local.y+.38);
-  if(rib<.024&&abs(normalLocal.x)>.8)col*=.24;
-  if(rib<.012&&abs(normalLocal.x)>.8)col+=vec3(.17,.30,.40);
-  float grain=hash(gl_FragCoord.xy)+.48*hash(floor(local.xy*vec2(65.,840.)));
-  col+=(grain-.75)*.047;
-  gl_FragColor=vec4(col,1.);
+  float seam=step(.207,cut)*(1.-step(.229,cut));
+  vec3 alloy=mix(vec3(1.,.997,.989),vec3(.42,.79,1.07),accent);
+  alloy=mix(alloy,vec3(.46,.59,.7),seam);
+  vec3 color=studioLight*alloy;
+  color+=vec3(.13,.14,.17)*grazing+.115*bevel;
+  color=mix(color,vec3(1.14),smoothstep(.96,1.45,studioLight.g)*.43);
+  color*=depth*ao;
+  color+=vec3(.034,.055,.086)*(1.-ao*.65);
+  // Compress bright reflectors; keep subtle gradients in the silver.
+  vec3 over=max(color-.76,vec3(0.));
+  color=min(color,vec3(.76))+.33*over/(over+.31);
+  float grain=hash(gl_FragCoord.xy)+.5*hash(floor(local.xy*vec2(95.,540.)));
+  color+=(grain-.75)*.025;
+  gl_FragColor=vec4(color,1.);
 }`;
 export function assembly(kind='knot'){
   const canvas=document.createElement('canvas');
@@ -124,19 +172,22 @@ export function assembly(kind='knot'){
   const scene=new Scene(),cam=new OrthographicCamera(-4,4,4,-4,.1,80);
   cam.position.z=20;
   const {plates,pitch,size}=kind==='knot'?frames():catalogue(kind);
-  const geometry=new RoundedBoxGeometry(...(size||[1.46,1.46,pitch*.865,1,.038]));
-  const uniforms={unfold:{value:0},clock:{value:0}};
+  const geometry=new RoundedBoxGeometry(...(size||[1.46,1.46,pitch*.87,1,.044]));
+  const uniforms={unfold:{value:0},clock:{value:0},knot:{value:kind==='knot'?1:0}};
   const material=new ShaderMaterial({vertexShader,fragmentShader,uniforms});
-  const body=new InstancedMesh(geometry,material,plates.length),attrs=[];
+  const body=new InstancedMesh(geometry,material,plates.length),attrs=[],light=[];
   plates.forEach(({pos,x,y,z,shade},i)=>{
+    light.push(...(kind==='knot'?cornerLight(plates,i):[1,1,1,1]));
     attrs.push(shade??i/N,i,Math.pow(Math.sin(i*1.683),2));
     body.setMatrixAt(i,new Matrix4().makeBasis(x,y,z).setPosition(pos));
   });
+  geometry.setAttribute('light',new InstancedBufferAttribute(new Float32Array(light),4));
   geometry.setAttribute('data',new InstancedBufferAttribute(new Float32Array(attrs),3));
   scene.add(body);
   canvas.setAttribute('aria-hidden','true');
   let w=0,h=0,resolution=0;
   function paint(width,height,{a=0,b=0,c=0,explode=0,time=0,zoom=1,quality=1}={}){
+    if(!width||!height)return;
     if(w!==width||h!==height||resolution!==quality){
       w=width;h=height;resolution=quality;
       const scale=Math.min(1.65,devicePixelRatio,1440/w,1280/h)*quality;
