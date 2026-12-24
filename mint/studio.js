@@ -65,7 +65,7 @@
   async function load(){
     if(navigator.connection?.saveData)return;
     try{
-      const api=await import('./assembly.js?v=1');
+      const api=await import('./assembly.js?v=2');
       if(controller.signal.aborted)return;
       model=api.assembly();
       listen(model.canvas,'webglcontextlost',event=>{

@@ -3,7 +3,7 @@ const ru = document.documentElement.lang === 'ru';
 const themeButton = $('#theme');
 function applyTheme(dark) {
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  $('meta[name="theme-color"]').content = dark ? '#081529' : '#ffffff';
+  $('meta[name="theme-color"]').content = dark ? '#121411' : '#f3f4f0';
   themeButton.setAttribute('aria-pressed',String(dark));
 }
 themeButton.onclick = () => {

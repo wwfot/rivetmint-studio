@@ -27,6 +27,29 @@ function frames(){
   }
   return {plates,pitch};
 }
+// Related sculptures for the two catalogues. Both reuse the same shader
+// and rotate as one object. No animation clock runs while they are at rest.
+function catalogue(kind){
+  const plates=[], voxel=kind==='mc';
+  function add(pos,axis,a,mint){
+    const basis=[[1,0,0],[0,1,0],[0,0,1]].map(v=>new Vector3(...v).applyAxisAngle(axis,a));
+    plates.push({pos,x:basis[0],y:basis[1],z:basis[2],shade:mint ? .155 : 0});
+  }
+  const up=new Vector3(0,1,0);
+  if(voxel){
+    for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(let k=-1;k<=1;k++){
+      const mint=(i===1&&j===0&&k===1)||(j===1&&i===-1&&k===0)||(j===-1&&i===-1&&k===1);
+      const offset=(i===1&&j===1&&k===1) ? .41 : 0;
+      add(new Vector3(i*1.52+offset,j*1.52+offset,k*1.52+offset),up,0,mint);
+    }
+  }else{
+    for(let i=0;i<29;i++){
+      const u=i/28;
+      add(new Vector3(0,(u-.5)*4.85,0),up,u*1.55-.52,i===6||i===7||i===8||i===21);
+    }
+  }
+  return {plates,size:voxel?[1.425,1.425,1.425,2,.079]:[4.32,.131,4.32,2,.061]};
+}
 const vertexShader=`
 attribute vec3 data;
 uniform float unfold;
@@ -87,20 +110,20 @@ void main(){
   col+=(grain-.75)*.047;
   gl_FragColor=vec4(col,1.);
 }`;
-export function assembly(){
+export function assembly(kind='knot'){
   const canvas=document.createElement('canvas');
   const context=canvas.getContext('webgl2',{antialias:true,alpha:true,powerPreference:'low-power'});
   if(!context)throw new Error('WebGL 2 unavailable');
   const renderer=new WebGLRenderer({canvas,context,alpha:true});
   const scene=new Scene(),cam=new OrthographicCamera(-4,4,4,-4,.1,80);
   cam.position.z=20;
-  const {plates,pitch}=frames();
-  const geometry=new RoundedBoxGeometry(1.46,1.46,pitch*.865,1,.038);
+  const {plates,pitch,size}=kind==='knot'?frames():catalogue(kind);
+  const geometry=new RoundedBoxGeometry(...(size||[1.46,1.46,pitch*.865,1,.038]));
   const uniforms={unfold:{value:0},clock:{value:0}};
   const material=new ShaderMaterial({vertexShader,fragmentShader,uniforms});
-  const body=new InstancedMesh(geometry,material,N),attrs=[];
-  plates.forEach(({pos,x,y,z},i)=>{
-    attrs.push(i/N,i,Math.pow(Math.sin(i*1.683),2));
+  const body=new InstancedMesh(geometry,material,plates.length),attrs=[];
+  plates.forEach(({pos,x,y,z,shade},i)=>{
+    attrs.push(shade??i/N,i,Math.pow(Math.sin(i*1.683),2));
     body.setMatrixAt(i,new Matrix4().makeBasis(x,y,z).setPosition(pos));
   });
   geometry.setAttribute('data',new InstancedBufferAttribute(new Float32Array(attrs),3));
@@ -116,7 +139,9 @@ export function assembly(){
       cam.top=half;cam.bottom=-half;cam.right=half*w/h;cam.left=-cam.right;
       cam.updateProjectionMatrix();
     }
-    body.rotation.set(.19+a,-.31+b,.29+c);
+    if(kind==='mc')body.rotation.set(.55+a,-.72+b,-.085+c);
+    else if(kind==='biz')body.rotation.set(.48+a,-.88+b,-.23+c);
+    else body.rotation.set(.19+a,-.31+b,.29+c);
     body.scale.setScalar(zoom/(1+.38*explode));
     body.position.y=.2;
     uniforms.clock.value=time;uniforms.unfold.value=explode;

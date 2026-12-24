@@ -19,13 +19,14 @@ if(hash==='#bundles')location.replace((['brand','shop','sales','review'].include
 else if(/^#(services|find-service|cards|video|design|plugins-custom|web|mods|packs|launchers|forums|audit|qa|performance|bots|plugins|brief|request|goal|scope|share|message)$/.test(hash))location.replace('minecraft.html'+location.search+hash);
 </script>
 <script defer src="vendor/gsap.min.js"></script><script defer src="vendor/ScrollTrigger.min.js"></script>
-<script defer src="mint/studio.js?v=1"></script>
+<script defer src="mint/studio.js?v=2"></script>
+<link rel="stylesheet" href="mint/directions.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
 <header class="top">
- <a href="#home" class="signature" aria-label="RivetMint"><svg class="mark" viewBox="0 0 240 256" fill="currentColor" aria-hidden="true"><path d="M0 0H175L226 51V116L177 165H145L240 256H153L60 165V256H0V156L50 106H166V59H0Z"/><circle cx="69" cy="135" r="20" fill="#13d494"/></svg>RivetMint</a>
- <nav id="links"><a href="#approach">Студия</a><a href="#expertise">Услуги</a><a href="#work">Проекты</a><a href="#process">Процесс</a><a href="#contact">Контакты</a></nav>
+ <a href="#home" class="signature" aria-label="RivetMint"><svg class="mark" viewBox="0 0 240 256" fill="currentColor" aria-hidden="true"><path d="M0 0H175L226 51V116L177 165H145L240 256H153L60 165V256H0V156L50 106H166V59H0Z"/><circle cx="69" cy="135" r="20" fill="#13d494"/></svg><span>RivetMint</span></a><div class="destinations" role="group" aria-label="Услуги и цены"><a href="minecraft.html#services" aria-label="Minecraft · Услуги и цены"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M12 2 2.8 7.1v9.8L12 22l9.2-5.1V7.1L12 2ZM3 7l9 5 9-5M12 12v10"/></svg>Minecraft</a><a href="business.html#catalog" aria-label="Бизнес · Услуги и цены"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M3 21h18M5 21V4h9v17M14 9h5v12M8.2 8h2.5M8.2 12h2.5M8.2 16h2.5"/></svg>Бизнес</a></div>
+ <nav id="links"><a href="#approach">Студия</a><a href="#expertise">Компетенции</a><a href="#work">Проекты</a><a href="#process">Процесс</a><a href="#contact">Контакты</a><button class="menu-start" data-start>Обсудить проект<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></button></nav>
  <div class="tools"><a class="locale" href="en.html" hreflang="en">EN</a>
  <button class="talk" data-start data-pull>Обсудить проект<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></button><button id="menu" aria-label="Меню" aria-expanded="false" aria-controls="links"><i></i><i></i></button></div>
 </header>
@@ -35,7 +36,8 @@ else if(/^#(services|find-service|cards|video|design|plugins-custom|web|mods|pac
  <div class="space" id="hero-model"><img src="mint/unit0.webp" fetchpriority="high" alt="Узел из серебристых пластин с мятными вставками"></div>
  <div class="lead">
   <p>Дизайн и разработка сайтов, приложений и игровых миров.</p>
-  <a href="#expertise" class="under">Выбрать услугу<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
+  <span class="gateway-title micro">Услуги и цены</span>
+  <div class="gateways" role="group" aria-label="Услуги и цены"><a href="minecraft.html#services" aria-label="Minecraft · Услуги и цены">Minecraft<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a><a href="business.html#catalog" aria-label="Бизнес · Услуги и цены">Бизнес<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div>
  </div>
  <div class="artifact">
   <span class="micro">RM—01 &nbsp; / &nbsp; 144 пластины</span>
