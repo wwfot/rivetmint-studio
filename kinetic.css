@@ -42,14 +42,14 @@
 .mix-body{border-radius:16px;background:color-mix(in srgb,var(--signal) 6%,var(--surface));padding:clamp(21px,2.35vw,46px) clamp(22px,2.65vw,52px);min-width:0}
 .mix-header{display:flex;align-items:center;gap:4%;justify-content:space-between;margin-bottom:24px}
 .mix-copy{order:-1;flex:1}
-.mix-body h3{font:650 clamp(1.52rem,2.25vw,2.6rem)/1.07 Inter,sans-serif;letter-spacing:-.05em;margin:0;text-wrap:balance}
+.mix-body h3{font:650 clamp(1.52rem,2.25vw,2.6rem)/1.07 Manrope,sans-serif;letter-spacing:-.05em;margin:0;text-wrap:balance}
 .mix-copy p{font-size:clamp(.95rem,1.06vw,1.15rem);line-height:1.47;letter-spacing:-.017em;color:var(--mid);text-wrap:pretty;margin:13px 0 0}
 .dial{width:36%;max-width:290px;aspect-ratio:1;position:relative;display:grid;place-items:center;isolation:isolate;container-type:inline-size}
 .dial svg{width:100%;height:100%;position:absolute;inset:0;z-index:-1}
 .dial path{transition:stroke .25s,stroke-width .14s,stroke-dashoffset .2s;stroke-dasharray:20 22}
 .dial path.lit{stroke-dasharray:23 23;stroke-width:3.85}
 .dial div{font-weight:550;letter-spacing:-.02em;text-align:center;line-height:1.1;max-width:70%;font-size:8cqw;text-wrap:balance}
-.dial strong{display:block;font:690 11.6cqw/1.05 Inter,sans-serif;letter-spacing:-.055em}
+.dial strong{display:block;font:690 11.6cqw/1.05 Manrope,sans-serif;letter-spacing:-.055em}
 .dial small{display:block;margin-top:6px;color:var(--mid);font-size:7.4cqw;font-weight:520}
 .mix-option{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:15px;cursor:pointer;position:relative;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);padding:17px 0;letter-spacing:-.023em;line-height:1.32}
 .mix-option input{position:absolute;width:24px;height:24px;opacity:0}

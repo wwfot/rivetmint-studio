@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 20" shape-rendering="crispEdges">
+  <!-- Turf, banner, quest scroll and inspection shield. -->
+  <path fill="#53382f" d="M1 3h18v15H1z"/>
+  <path fill="#ad6742" d="M2 5h16v12H2z"/>
+  <path fill="#d58a57" d="M3 9h2v2H3zm6 2h3v2H9zm-4 3h2v2H5zm9-5h3v2h-3z"/>
+  <path fill="#724632" d="M3 12h2v2H3zm10 1h2v2h-2zm-6-4h2v2H7z"/>
+  <path fill="#327541" d="M1 2h18v6h-3V7h-3v3h-3V8H7V7H5v2H1z"/>
+  <path fill="#84c936" d="M2 3h16v3h-5V5h-3v2H7V5H5v2H2z"/>
+  <path fill="#cbeb5a" d="M2 3h5v1H2zm8 0h4v1h-4z"/>
+  <g transform="translate(20)">
+    <path fill="#47312c" d="M3 2h3v1h8v2h4v9h-5v-2H6v7H3z"/>
+    <path fill="#e8583f" d="M6 4h7v2h4v7h-3v-2H6z"/>
+    <path fill="#ff9769" d="M6 4h7v2H6z"/><path fill="#a83436" d="M13 6h2v5h-2z"/>
+    <path fill="#ffe38b" d="M3 1h3v3H3zm6 5h1v1h1v1h-1v1H9V8H8V7h1z"/>
+    <path fill="#bd7a40" d="M4 5h1v13H4z"/>
+  </g>
+  <g transform="translate(40)">
+    <path fill="#6c3e2d" d="M3 2h14v1h2v4h-3v10h-2v1H2v-1H1v-5h3V7H2V3h1z"/>
+    <path fill="#f3bd68" d="M3 4h15v2h-3v10H2v-3h3V6H3z"/>
+    <path fill="#ffedb5" d="M5 5h9v10h-1v-2H5z"/>
+    <path fill="#ad6540" d="M7 7h6v1H7zm0 2h4v1H7z"/>
+    <path fill="#d33b36" d="M11 12h4v4h-1v2l-1-1h-1v1h-1z"/>
+  </g>
+  <g transform="translate(60)">
+    <path fill="#20375b" d="M2 2h5V1h6v1h5v10h-2v3h-2v2h-2v2H8v-2H6v-2H4v-3H2z"/>
+    <path fill="#64c8f3" d="M3 3h5V2h4v1h5v9h-2v2h-2v2h-2v2H9v-2H7v-2H5v-2H3z"/>
+    <path fill="#3983c3" d="M10 3h2v1h4v7h-2v2h-2v2h-2z"/>
+    <path fill="#f0fcff" d="M5 9h2v1h1v1h1v-1h1V9h1V8h1V7h1V6h2v3h-1v1h-1v1h-1v1h-1v1h-1v1H8v-1H7v-1H6v-1H5z"/>
+  </g>
+</svg>

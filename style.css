@@ -1,9 +1,7 @@
-@font-face{font-family:Inter;src:url('assets/Inter.woff') format('woff');font-weight:100 900;font-display:swap}
-@font-face{font-family:Manrope;src:url('assets/Manrope.woff') format('woff');font-weight:200 800;font-display:swap}
 :root{--ink:#0c2348;--blue:#1558df;--mid:#42597a;--line:#dce7f5;--paper:#f5f9ff;--wide:1200px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:108px}
-body{margin:0;color:var(--ink);font:1rem/1.6 Inter,Arial,sans-serif}
+body{margin:0;color:var(--ink);font:1rem/1.6 Manrope,Arial,sans-serif}
 body:has(dialog[open]){overflow:hidden}
 a{text-decoration:none;color:inherit}
 button{color:inherit;border:0;background:none;cursor:pointer;padding:0;font:inherit}
@@ -46,7 +44,7 @@ header .btn{min-height:43px;padding:0 19px;font-size:.94rem;border-radius:11px;b
 .over{color:#1454bf;gap:10px;text-transform:uppercase;letter-spacing:.115em;font-weight:750;font-size:.81rem}
 .over .cube{width:22px;height:22px}
 h1,h2,h3,p{margin:0}
-h1,h2,h3{font-family:Manrope,Inter,sans-serif;font-weight:800;letter-spacing:-.052em;line-height:1.13}
+h1,h2,h3{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.052em;line-height:1.13}
 h1{font-size:clamp(4rem,5.72vw,5.6rem);line-height:1.03;letter-spacing:-.052em;margin:19px 0 23px}
 h1 em{font:inherit;color:var(--blue)}
 p{color:var(--mid);font-size:1.08rem;line-height:1.65}
@@ -256,7 +254,7 @@ legend{margin-bottom:8px;padding:0}
 .choices label:hover{border-color:#b9d1f6}
 .choices label:has(:checked){background:#e8f2ff;color:#0c4cb9;border-color:#94bfff}
 .field{display:block;margin-top:16px}
-textarea,.field input{display:block;width:100%;border:1px solid #c8d7e9;resize:vertical;border-radius:10px;font:400 1rem/1.45 Inter,sans-serif;color:var(--ink);padding:11px 13px;margin:6px 0 0}
+textarea,.field input{display:block;width:100%;border:1px solid #c8d7e9;resize:vertical;border-radius:10px;font:400 1rem/1.45 Manrope,sans-serif;color:var(--ink);padding:11px 13px;margin:6px 0 0}
 textarea::placeholder,.field input::placeholder{color:#637995}
 #brief small{color:#566980;display:block;margin-top:10px;font-size:.82rem}
 #preview .discord{background:#e8f2ff;color:#184da9;box-shadow:none}
@@ -364,7 +362,7 @@ textarea::placeholder,.field input::placeholder{color:#637995}
 .pricing-note{margin:0 0 23px;font-size:.94rem;line-height:1.55}
 .rate-row,.scope-rate{display:flex;align-items:center}
 .rate-row{gap:10px;margin-top:auto}
-.price{font:800 1.12rem/1.25 Manrope,Inter,sans-serif;letter-spacing:-.03em;color:#103467;white-space:nowrap;font-variant-numeric:tabular-nums}
+.price{font:800 1.12rem/1.25 Manrope,sans-serif;letter-spacing:-.03em;color:#103467;white-space:nowrap;font-variant-numeric:tabular-nums}
 .rate-row .go{margin:0;width:31px;height:31px}
 .rate-row .go svg{width:16px;height:16px}
 .card p{max-width:57%;text-wrap:pretty}
@@ -389,7 +387,7 @@ textarea::placeholder,.field input::placeholder{color:#637995}
   #detail .pane{padding-top:17px}
 }
 .price{display:block;line-height:1.24}
-.price .alt-rate{display:block;width:100%;margin-top:3px;font:550 .82rem/1.26 Inter,sans-serif;letter-spacing:-.01em;color:#364f70}
+.price .alt-rate{display:block;width:100%;margin-top:3px;font:550 .82rem/1.26 Manrope,sans-serif;letter-spacing:-.01em;color:#364f70}
 .scope-rate .price{flex-shrink:0}
 .rate-row{gap:15px}
 .card .price .alt-rate{font-size:.85rem}

@@ -42,7 +42,7 @@ html[data-theme=dark] #builder{--rb-accent:#9cc7ff;--rb-tint:#152e54;--rb-glow:#
 #builder .rb-grid label,#builder .rb-group legend{font-weight:650;font-size:.93rem;letter-spacing:-.015em;line-height:1.45}
 #builder .rb-full{grid-column:1/-1}
 #builder :is(.rb-grid input,textarea,select){
-  display:block;font:400 1rem/1.4 Inter,sans-serif;letter-spacing:-.015em;
+  display:block;font:400 1rem/1.4 Manrope,sans-serif;letter-spacing:-.015em;
   width:100%;margin-top:7px;min-height:48px;color:var(--ink);background:var(--surface,#fff);
   border-radius:11px;border:1px solid var(--line);padding:11px 12px;resize:vertical;min-width:0
 }
@@ -89,7 +89,7 @@ html[data-theme=dark] #builder .rb-page .rb-alert{color:#ffb5a8}
 #builder .btn{min-height:48px;font-size:.96rem;background:#1558df;color:white}
 #builder .btn:hover{background:#1049be}
 #builder .rb-preview{width:100%}
-#builder #rb-result{margin:20px 0;font-size:.93rem;background:var(--paper);line-height:1.56;padding:16px 18px;font-family:Inter,sans-serif}
+#builder #rb-result{margin:20px 0;font-size:.93rem;background:var(--paper);line-height:1.56;padding:16px 18px;font-family:Manrope,sans-serif}
 #builder .rb-share{gap:12px}
 #builder .rb-save,#builder .rb-share a{padding:0 16px;justify-content:center;min-height:48px;border-radius:12px;color:var(--rb-accent)}
 #builder .rb-save{background:var(--rb-tint)}
@@ -101,7 +101,7 @@ html[data-theme=dark] #builder .rb-page .rb-alert{color:#ffb5a8}
 #builder .rb-tile{background:linear-gradient(115deg,#154aac 0%,#1756cbc4 54%,#174ebc45 100%),url(assets/castle.webp) 71% 50% / cover;color:#fff;padding:var(--rb-pad)}
 #builder .rb-tile h2{font-size:1.1rem;font-weight:700;letter-spacing:-.015em}
 #builder #rb-total{display:flex;flex-direction:column;align-items:start;gap:6px;margin-top:13px;font-size:1rem;font-weight:600;text-shadow:0 1px 5px #0e357733}
-#builder #rb-total strong{font:800 clamp(1.85rem,2.45vw,2.55rem)/1.16 Manrope,Inter,sans-serif;letter-spacing:-.038em}
+#builder #rb-total strong{font:800 clamp(1.85rem,2.45vw,2.55rem)/1.16 Manrope,sans-serif;letter-spacing:-.038em}
 #builder #rb-total small{display:inline-flex;align-items:center;gap:7px;font-size:.83rem;padding:6px 11px;background:#0827577a;margin-top:11px;border-radius:12px}
 #builder .rb-lines{padding:8px var(--rb-pad)}
 #builder .rb-lines>div{display:flex;gap:9px;justify-content:space-between;font-size:.88rem;letter-spacing:-.015em;font-weight:500;line-height:1.38;padding:12px 0;border-bottom:1px solid var(--line)}

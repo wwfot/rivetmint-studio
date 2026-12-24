@@ -2,7 +2,7 @@
 .dual-logo{gap:5px;font-size:1.26rem}
 .dual-logo .brand{font-size:inherit}
 .dual-logo>a+a{color:var(--blue)}
-.dual-toggle{background:var(--paper);color:var(--blue);font:650 .91rem Inter,sans-serif;letter-spacing:-.02em;gap:7px;min-height:42px;padding:0 15px;border:1px solid var(--line);border-radius:11px}
+.dual-toggle{background:var(--paper);color:var(--blue);font:650 .91rem Manrope,sans-serif;letter-spacing:-.02em;gap:7px;min-height:42px;padding:0 15px;border:1px solid var(--line);border-radius:11px}
 .dual-toggle .i{width:16px}
 .dual-toggle:hover{background:var(--action);color:white}
 .gateway{padding:clamp(36px,4.2vw,76px) 0}

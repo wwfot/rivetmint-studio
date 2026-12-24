@@ -14,7 +14,7 @@
   min-height:clamp(605px,calc(92svh - 76px),920px);display:flex;flex-direction:column;align-items:stretch;justify-content:center
 }
 #main .hero .intro{padding:clamp(65px,8vh,115px) 0 clamp(56px,8vh,110px);margin:auto 0;text-align:left}
-#main .hero h1{font:800 clamp(66px,6.65vw,120px)/.98 Manrope,Inter,sans-serif;letter-spacing:-.055em;word-spacing:.025em;margin:0}
+#main .hero h1{font:800 clamp(66px,6.65vw,120px)/.98 Manrope,sans-serif;letter-spacing:-.055em;word-spacing:.025em;margin:0}
 #main .mc-mark{display:block;color:var(--ice);width:6.25em;max-width:100%;margin-top:.21em}
 #main .mc-mark svg{display:block;width:100%;filter:drop-shadow(0 .05em 0 #3060a0)}
 #main .hero .intro p{font-size:clamp(17px,1.3vw,22px);width:min(39vw,28em);color:#eaf3ff;margin:clamp(28px,2.4vw,48px) 0 0;letter-spacing:-.01em;line-height:1.55;text-wrap:pretty;text-shadow:0 2px 6px #04163585}

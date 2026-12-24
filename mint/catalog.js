@@ -23,8 +23,10 @@ async function prepare(){
   if(loading)return;
   loading=true;
   try{
-    const {assembly}=await import('./assembly.js?v=65');
-    model=assembly(stage.dataset.form);
+    const factory=stage.dataset.form==='mc'
+      ? (await import('./valley.js?v=67')).valley
+      : (await import('./assembly.js?v=65')).assembly;
+    model=factory(stage.dataset.form);
     stage.append(model.canvas);
     model.canvas.addEventListener('webglcontextlost',event=>{
       event.preventDefault();stage.classList.remove('rendered');

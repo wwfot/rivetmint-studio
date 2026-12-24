@@ -8,7 +8,7 @@
 .top,body>header .bar{display:flex;justify-content:space-between;align-items:center;gap:clamp(16px,2.4vw,47px)}
 .top nav{gap:clamp(14px,1.64vw,36px)}
 .destinations,.destinations a,.gateways,.gateways a{display:flex;align-items:center}
-.destinations{margin-right:auto;gap:clamp(17px,1.65vw,32px);font:580 clamp(14px,1.05vw,21px)/1.2 Inter,sans-serif;letter-spacing:-.03em}
+.destinations{margin-right:auto;gap:clamp(17px,1.65vw,32px);font:580 clamp(14px,1.05vw,21px)/1.2 Manrope,sans-serif;letter-spacing:-.03em}
 .destinations a{position:relative;gap:.45em;min-height:44px;color:inherit;white-space:nowrap}
 .destinations svg{width:1.26em;height:1.26em;transition:transform .28s}
 .destinations a:hover svg{transform:translateY(-2px) rotate(-8deg)}
@@ -89,3 +89,13 @@
 @media(max-width:360px){
  .top .signature .mark,body>header .brand .mark{width:26px}
 }
+
+/* Original lettering is restricted to the two words it was drawn for. */
+@font-face{font-family:RivetMark;src:url(../assets/RivetMark.woff) format("woff");font-display:swap}
+@font-face{font-family:Unbounded;src:url(../assets/Unbounded.woff) format("woff");font-weight:200 900;font-display:swap}
+@font-face{font-family:Manrope;src:url(../assets/Manrope.woff) format("woff");font-weight:200 800;font-display:swap}
+:root{--display:Unbounded,Manrope,sans-serif}
+.top .signature span,body .brand span,.hero #word{
+ font-family:RivetMark,Manrope,sans-serif;font-weight:400;letter-spacing:0;font-synthesis:none;
+}
+.top .signature span,body .brand span{font-size:.92em;line-height:1}

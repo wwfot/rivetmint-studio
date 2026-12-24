@@ -23,7 +23,7 @@
 #b-lines>div:first-child{margin-top:16px}
 #b-lines button{font-size:20px;line-height:32px;width:32px;flex:none;border-radius:4px;color:var(--blue);background:var(--paper)}
 #b-total{margin:20px 0;color:var(--blue);font-weight:600}
-#b-total strong{font:650 clamp(2rem,3.8vw,3.75rem)/1.2 Inter,sans-serif;letter-spacing:-.04em}
+#b-total strong{font:650 clamp(2rem,3.8vw,3.75rem)/1.2 Manrope,sans-serif;letter-spacing:-.04em}
 #b-total small{font-weight:550;font-size:1rem}
 #b-error,#b-notice{display:block;color:var(--blue);padding-top:10px}
 #b-result{width:min(92vw,640px);max-width:640px}
@@ -50,11 +50,11 @@
 
 /* Business edition */
 #main{--folio-space:clamp(48px,5.3vw,90px)}
-#main h2{font:625 clamp(2.1rem,4.15vw,4.8rem)/1.08 Inter,sans-serif;letter-spacing:-.049em}
+#main h2{font:625 clamp(2.1rem,4.15vw,4.8rem)/1.08 Manrope,sans-serif;letter-spacing:-.049em}
 #main .btn{border-radius:5px;box-shadow:none;font-weight:600;letter-spacing:-.02em}
 #main .btn:hover{transform:none}
 .b-intro .wrap{display:grid;grid-template-columns:46% 50%;align-items:center;justify-content:space-between;padding-block:var(--folio-space);border-bottom:1px solid var(--line)}
-.b-lead h1{font:650 clamp(3rem,5.76vw,6.55rem)/.988 Inter,sans-serif;letter-spacing:-.052em;word-spacing:.025em;margin:0}
+.b-lead h1{font:650 clamp(3rem,5.76vw,6.55rem)/.988 Manrope,sans-serif;letter-spacing:-.052em;word-spacing:.025em;margin:0}
 .b-lead h1 em{color:var(--blue)}
 .b-lead p{font-size:clamp(1rem,1.36vw,1.35rem);line-height:1.48;letter-spacing:-.022em;max-width:26em;margin:26px 0 0;text-wrap:pretty}
 .b-lead .actions{gap:clamp(20px,2.2vw,42px);margin-top:33px}
@@ -113,7 +113,7 @@
 #b-catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,4vw,68px)}
 #b-catalog article{position:relative;container-type:inline-size;border-top:1px solid var(--line);display:flex}
 .b-open{display:grid;width:100%;padding:clamp(20px,4.7cqw,32px) 0;grid-template-columns:15% 1fr auto;grid-template-areas:'art name cost' 'art info cost';gap:6px clamp(13px,3.35cqw,24px);align-items:center;align-content:center;padding-right:48px}
-.b-open h3{grid-area:name;align-self:end;margin:0;font:650 clamp(18px,3.95cqw,29px)/1.16 Inter,sans-serif;letter-spacing:-.043em;text-wrap:pretty;overflow-wrap:anywhere}
+.b-open h3{grid-area:name;align-self:end;margin:0;font:650 clamp(18px,3.95cqw,29px)/1.16 Manrope,sans-serif;letter-spacing:-.043em;text-wrap:pretty;overflow-wrap:anywhere}
 .b-open p{grid-area:info;align-self:start;margin:0;line-height:1.46;font-size:clamp(.86rem,2.6cqw,1.075rem);color:var(--mid);text-wrap:pretty}
 .b-art{display:block;grid-area:art;aspect-ratio:1;border-radius:13%;position:relative;background:linear-gradient(145deg,color-mix(in srgb,var(--tone) 56%,white),var(--tone));transition:transform .28s}
 .b-art:after{content:'';position:absolute;inset:2%;background:url(assets/business-art.webp) calc(var(--col)*100%/6) calc(var(--row)*50%)/700% 300% no-repeat;filter:drop-shadow(0 4px 3px #16205f26) saturate(1.25) contrast(1.12)}
@@ -142,12 +142,12 @@
 }
 #detail.b-detail{background:var(--surface);border-radius:16px}
 #detail .detail-cover .b-art{position:absolute;right:8%;width:108px;top:50%;transform:translateY(-50%);background:none}
-#detail .detail-cover h2{font:670 clamp(25px,3vw,36px)/1.09 Inter,sans-serif;letter-spacing:-.045em;max-width:72%;margin:0;text-wrap:balance}
+#detail .detail-cover h2{font:670 clamp(25px,3vw,36px)/1.09 Manrope,sans-serif;letter-spacing:-.045em;max-width:72%;margin:0;text-wrap:balance}
 #b-scope{display:grid;grid-template-columns:1fr 1.04fr;gap:19px 30px;padding:24px 32px 28px;min-height:0;overflow:auto;overscroll-behavior:contain}
 #b-scope:focus-visible{outline-offset:-3px}
 #b-scope p{margin:0;color:var(--mid);line-height:1.53}
 #b-scope #b-intro{grid-column:1/-1;color:var(--ink);font-size:1.04rem;max-width:84ch;letter-spacing:-.012em}
-#b-scope h3{margin:0 0 5px;font:650 1.14rem/1.26 Inter,sans-serif;letter-spacing:-.031em}
+#b-scope h3{margin:0 0 5px;font:650 1.14rem/1.26 Manrope,sans-serif;letter-spacing:-.031em}
 #b-scope .tasks>p{font-size:.915rem}
 #b-jobs{display:grid;gap:7px;margin-top:14px}
 #b-jobs button{display:flex;text-align:left;align-items:center;justify-content:space-between;gap:13px;border:1px solid var(--line);border-radius:8px;line-height:1.3;font-size:.94rem;font-weight:540;letter-spacing:-.016em;padding:8px 10px 8px 14px;min-height:45px}

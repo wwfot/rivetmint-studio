@@ -1,9 +1,8 @@
-@font-face{font-family:Inter;src:url(../assets/Inter.woff) format("woff");font-weight:100 900;font-display:swap}
 :root{--p:4.25vw;--head:clamp(72px,6.1vw,104px);--paper:#ffffff;--ink:var(--slate);--line:#cbd3df;--ease:cubic-bezier(.2,.72,.24,1);color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-padding-top:var(--head);background:var(--paper)}
 body,h1,h2,h3,p{margin:0}
-body{font:500 16px/1.42 Inter,Arial,sans-serif;letter-spacing:-.03em;color:var(--ink);-webkit-font-smoothing:antialiased}
+body{font:500 16px/1.42 Manrope,Arial,sans-serif;letter-spacing:-.03em;color:var(--ink);-webkit-font-smoothing:antialiased}
 button,a{color:inherit;text-decoration:none;background:none;cursor:pointer;font:inherit;letter-spacing:inherit;padding:0;border:0;touch-action:manipulation}
 button{text-align:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #3e6e90;outline-offset:4px}
 svg{display:block;flex:none}
@@ -91,7 +90,7 @@ nav a:is(:hover,[aria-current]):after,.locale:hover:after{transform:none}
 .directories a:hover{color:var(--steel)}
 .work{padding-block:2.4vw 2.9vw}
 .work-head{justify-content:space-between;margin-bottom:1.85vw}
-.work-head h2{font:570 clamp(58px,5.75vw,135px)/1 Inter,sans-serif;letter-spacing:-.068em}
+.work-head h2{font:570 clamp(58px,5.75vw,135px)/1 Manrope,sans-serif;letter-spacing:-.068em}
 .product{height:clamp(495px,min(43vw,59svh),960px);position:relative;overflow:hidden;isolation:isolate;background:#050914}
 .case{position:absolute;inset:0;overflow:hidden;isolation:isolate;color:white}
 .case-caption{position:absolute;left:3.1%;top:6%;z-index:2}
@@ -108,7 +107,7 @@ nav a:is(:hover,[aria-current]):after,.locale:hover:after{transform:none}
 .finish{gap:18px;background:#fff;padding:14px 20px}
 .finish button{width:26px;height:26px;background:var(--finish);border-radius:50%}
 .finish [aria-pressed=true]{outline:1px solid black;outline-offset:4px}
-.field{background:#577d99}.field h3{position:absolute;left:3.1%;bottom:4%;letter-spacing:-.08em;font:450 10vw/.95 Inter,sans-serif}
+.field{background:#577d99}.field h3{position:absolute;left:3.1%;bottom:4%;letter-spacing:-.08em;font:450 10vw/.95 Manrope,sans-serif}
 .print-tools label{display:flex;align-items:center;gap:12px}.print-tools input{accent-color:white;width:13vw}
 .work-bar{justify-content:space-between;gap:2.6vw;margin-top:24px}
 .case-select{display:flex;gap:2vw;white-space:nowrap}
@@ -297,4 +296,19 @@ dialog a:hover{color:var(--steel)}.close{position:absolute;right:20px;top:10px;f
 @media(min-width:741px) and (max-width:1220px){.hero .artifact .micro{display:none}}
 @media(max-width:740px){
  .hero .artifact #explode[aria-pressed=true] i,.hero .artifact #explode:hover i{background:transparent;color:inherit}
+}
+
+.principle h2,.skill-options button,.work-head h2,.phase h3,.final h2,dialog h2{
+ font-family:var(--display);letter-spacing:-.043em;font-weight:520;
+}
+.principle h2{font-size:min(6.45vw,10.6svh);line-height:1.04}
+.reveal-line:nth-child(2){font-family:inherit;font-weight:300;font-style:normal;letter-spacing:inherit}
+.skill-options button{padding-right:.21em;font-size:clamp(20px,2.77vw,66px)}
+.phase h3{font-size:4.7vw}
+.final h2{font-size:clamp(76px,min(10vw,18svh),300px);line-height:1.02}
+@media(max-width:740px){
+ .principle h2{font-size:8.1vw}
+ .skill-options button{font-size:5.2vw}
+ .phase h3{font-size:9.5vw}
+ .final h2{font-size:13.6vw}
 }

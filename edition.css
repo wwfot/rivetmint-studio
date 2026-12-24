@@ -3,25 +3,25 @@
 html[data-theme=dark]{--signature:#6296ff}
 body>header{border:0;box-shadow:none;background:color-mix(in srgb,var(--surface) 95%,transparent);backdrop-filter:blur(16px)}
 body>header .bar{min-height:76px;border-bottom:1px solid var(--line);gap:22px}
-header .brand,.foot .brand{font-family:Inter,sans-serif;font-weight:780;letter-spacing:-.055em;gap:10px}
+header .brand,.foot .brand{font-family:Manrope,sans-serif;font-weight:780;letter-spacing:-.055em;gap:10px}
 header .brand img,.foot .brand img,.end img{border-radius:8px;filter:saturate(1.7) hue-rotate(11deg) brightness(.93)}
 header .brand img{width:37px;height:37px}
 header .brand span span{color:var(--ink)}
 body>header #theme{border:none;border-radius:50%;width:35px;height:35px}
-header .dual-toggle,button.talk{display:inline-flex;align-items:center;justify-content:center;gap:13px;border:0;border-radius:7px;box-shadow:none;background:var(--ink);color:var(--surface);font:580 .92rem Inter,sans-serif;letter-spacing:-.02em;padding:13px 18px;white-space:nowrap;transition:background .22s}
+header .dual-toggle,button.talk{display:inline-flex;align-items:center;justify-content:center;gap:13px;border:0;border-radius:7px;box-shadow:none;background:var(--ink);color:var(--surface);font:580 .92rem Manrope,sans-serif;letter-spacing:-.02em;padding:13px 18px;white-space:nowrap;transition:background .22s}
 .talk .i,header .dual-toggle .i{height:15px;width:15px}
 header .dual-toggle:hover,button.talk:hover{background:var(--action);color:white}
 header .languages{gap:6px;letter-spacing:-.02em;font-size:.81rem}
 body>header #nav a{font-weight:550;letter-spacing:-.02em}
 body>header #nav a:hover{text-decoration:underline;text-underline-offset:6px}
-header .dual-logo{letter-spacing:-.05em;gap:4px;font-family:Inter,sans-serif}
+header .dual-logo{letter-spacing:-.05em;gap:4px;font-family:Manrope,sans-serif}
 header .dual-logo>a+a{font-weight:640}
 body>footer .foot{font-size:.925rem;font-weight:560}
 body>footer .fine{font-size:.81rem;color:var(--mid)}
 :where(#portfolio,#builder,#labs,.docs,.service-page) :is(.btn,.btn.light){border-radius:7px;box-shadow:none}
 body:has(#portfolio,#labs,#builder,.service-page,.docs) .page-intro{padding:clamp(34px,4vw,82px) 0}
 .page-intro .pixel,.lb-intro .over img{display:none}
-.page-intro h1,.lb-intro h1,.service-page h1{font-family:Inter,sans-serif;font-weight:720;letter-spacing:-.066em}
+.page-intro h1,.lb-intro h1,.service-page h1{font-family:Manrope,sans-serif;font-weight:720;letter-spacing:-.066em}
 #portfolio .pf-grid a,.service-page #detail .detail-cover,#labs .lb-preview,.service-page .offer{border-radius:9px;box-shadow:none}
 #main .lb-preview{border-radius:8px;box-shadow:none}
 #main .lb-meta span{border:none;border-radius:6px;font-size:30px}

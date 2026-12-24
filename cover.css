@@ -5,7 +5,7 @@
 .cover .brand{justify-self:start}
 .cover .tools{justify-self:end}
 .cover #nav{gap:clamp(23px,3vw,54px)}
-.cover h2{font-family:Inter,Arial,sans-serif;font-weight:680;letter-spacing:-.064em}
+.cover h2{font-family:Manrope,Arial,sans-serif;font-weight:680;letter-spacing:-.064em}
 .mast{display:flex;align-items:center;justify-content:space-between;padding:clamp(30px,3.3vw,66px) 0 clamp(28px,2.7vw,55px)}
 .mast h1{width:68.5%;margin:0}
 .mast h1 svg{display:block;width:100%;overflow:visible}
