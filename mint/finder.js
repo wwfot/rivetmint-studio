@@ -8,9 +8,9 @@
  const keywords={
   packs:'сборка сервер paper smp survival',video:'видео анимация трейлер ролик промо trailer promo animation',
   design:'дизайн лого баннер текстурпак скин меню resource pack texture logo model',
-  'plugins-custom':'плагин квест java paper velocity экономика plugin quest',
-  mods:'моды mod fabric neoforge',web:'сайт разработка website',bots:'бот discord дискорд',
-  performance:'лаги tps lag',qa:'баги тест дюпы testing bugs',audit:'защита аудит security'
+  'plugins-custom':'плагин квест джава java plugin development java edition плагины paper velocity экономика plugin quest',
+  mods:'моды фэбрик фабрик mod development fabric neoforge',web:'сайт разработка website',bots:'бот discord дискорд',
+  performance:'лаги tps lag',qa:'bedrock бедрок эдишн кроссплей crossplay java edition баги тест дюпы testing bugs',audit:'защита аудит security'
  };
  const businessTerms={
    shop:'shop ecommerce cart shopping магазин корзина',landing:'landing лендинг промо',

@@ -19,17 +19,17 @@ if(hash==='#bundles')location.replace((['brand','shop','sales','review'].include
 else if(/^#(services|find-service|cards|video|design|plugins-custom|web|mods|packs|launchers|forums|audit|qa|performance|bots|plugins|brief|request|goal|scope|share|message)$/.test(hash))location.replace('minecraft-en.html'+location.search+hash);
 </script>
 <script defer src="vendor/gsap.min.js"></script><script defer src="vendor/ScrollTrigger.min.js"></script>
-<script defer src="mint/studio.js?v=68"></script>
+<script defer src="mint/studio.js?v=70"></script>
 <link rel="stylesheet" href="mint/directions.css?v=68">
-<script defer src="mc-rates.js?v=60"></script>
+<script defer src="mc-rates.js?v=70"></script>
 <script defer src="biz-data.js?v=60"></script>
-<script defer src="mint/finder.js?v=69"></script>
+<script defer src="mint/finder.js?v=70"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top sky">
  <a href="#home" class="signature" aria-label="RivetMint"><img class="mark" src="assets/icon.svg?v=66" width="32" height="32" alt=""><span>RivetMint</span></a><div class="destinations" role="group" aria-label="Services & pricing"><a href="minecraft-en.html#services" aria-label="Minecraft · Services & pricing"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M12 2 2.8 7.1v9.8L12 22l9.2-5.1V7.1L12 2ZM3 7l9 5 9-5M12 12v10"/></svg>Minecraft</a><a href="business-en.html#catalog" aria-label="Business · Services & pricing"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M3 21h18M5 21V4h9v17M14 9h5v12M8.2 8h2.5M8.2 12h2.5M8.2 16h2.5"/></svg>Business</a></div>
- <nav id="links"><a href="#approach">Studio</a><a href="#expertise">Expertise</a><a href="#work">Work</a><a href="#process">Process</a><a href="#contact">Contact</a><button class="menu-start" data-start>Start a project<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></button></nav>
+ <nav id="links"><a href="#approach">Studio</a><a href="#expertise">Expertise</a><a href="#process">Process</a><a href="#contact">Contact</a><button class="menu-start" data-start>Start a project<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></button></nav>
  <div class="tools"><a class="locale" href="index.html" hreflang="ru">RU</a>
  <button class="talk" data-start data-pull>Start a project<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></button><button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button></div>
 </header>
@@ -61,39 +61,14 @@ else if(/^#(services|find-service|cards|video|design|plugins-custom|web|mods|pac
  <div class="label"><span>03</span>Expertise</div>
  <div class="skills-grid">
  <div class="skill-options"><h2 class="sr">Capabilities</h2><button data-ability="0" aria-pressed="true" aria-controls="specimen"><small>01</small>Web development<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></button><button data-ability="1" aria-pressed="false" aria-controls="specimen"><small>02</small>Creative development<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></button><button data-ability="2" aria-pressed="false" aria-controls="specimen"><small>03</small>UI/UX design<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></button><button data-ability="3" aria-pressed="false" aria-controls="specimen"><small>04</small>Web applications<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></button><button data-ability="4" aria-pressed="false" aria-controls="specimen"><small>05</small>Motion & interaction<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></button><button data-ability="5" aria-pressed="false" aria-controls="specimen"><small>06</small>Digital products<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></button></div>
- <div id="specimen"><canvas id="wire" aria-hidden="true"></canvas><div aria-live="polite"><div class="spec-copy" ><p>Websites, catalogs and stores with publishing tools your team can use without a developer.</p><a class="under" href="business-en.html#service-web">Explore<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div><div class="spec-copy" hidden><p>We turn brand marks into interactive objects, writing shaders and building 3D scenes that respond to touch and movement.</p><a class="under" href="business-en.html#estimate">Discuss your project<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div><div class="spec-copy" hidden><p>Try the complete journey from sign-in to checkout in a working prototype before development starts.</p><a class="under" href="business-en.html#service-ux">Explore<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div><div class="spec-copy" hidden><p>Customer portals, booking systems and internal tools with role-based access and CRM integration.</p><a class="under" href="business-en.html#service-apps">Explore<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div><div class="spec-copy" hidden><p>We choreograph movement on screen, from product animation and interactive presentations to game trailers.</p><a class="under" href="minecraft-en.html#video">Explore<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div><div class="spec-copy" hidden><p>We build digital services and game worlds. For Minecraft, we write our own plugins, develop launchers and connect servers to the web.</p><a class="under" href="minecraft-en.html#services">Explore<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div></div></div>
+ <div id="specimen"><canvas id="wire" aria-hidden="true"></canvas><div aria-live="polite"><div class="spec-copy" ><p>Websites, catalogs and stores with publishing tools your team can use without a developer.</p><a class="under" href="business-en.html#service-web">Explore<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div><div class="spec-copy" hidden><p>We turn brand marks into interactive objects, writing shaders and building 3D scenes that respond to touch and movement.</p><a class="under" href="business-en.html#estimate">Discuss your project<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div><div class="spec-copy" hidden><p>Try the complete journey from sign-in to checkout in a working prototype before development starts.</p><a class="under" href="business-en.html#service-ux">Explore<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div><div class="spec-copy" hidden><p>Customer portals, booking systems and internal tools with role-based access and CRM integration.</p><a class="under" href="business-en.html#service-apps">Explore<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div><div class="spec-copy" hidden><p>We choreograph movement on screen, from product animation and interactive presentations to game trailers.</p><a class="under" href="minecraft-en.html#video">Explore<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div><div class="spec-copy" hidden><p>We write Minecraft plugins in Java for Paper and Velocity, build mods for Fabric and NeoForge, and connect your launcher, website and server through one account.</p><a class="under" href="minecraft-en.html#services">Explore<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div></div></div>
  </div>
  <div class="directories"><span class="micro">Services & pricing</span><a href="business-en.html#catalog">Business<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a><a href="minecraft-en.html#services">Minecraft<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div>
 </section>
-<section id="work" class="work paper">
- <div class="work-head"><div class="label"><span>04</span>Gallery</div><h2>Selected work</h2><span class="micro">Studio concepts</span></div>
- <div class="product" aria-label="Interactive gallery">
-  <article class="strata case" aria-label="Strata">
-   <img id="architecture" src="mint/strata-1.webp" loading="lazy" alt="Waterside pavilion">
-   <span class="case-caption">STRATA &nbsp; / &nbsp; Architecture</span>
-   <h3>Strata</h3>
-   <div class="alt-view"><button data-view="1" aria-pressed="true">Exterior</button><button data-view="2" aria-pressed="false">Courtyard</button></div>
-  </article>
-  <article class="pulse case" aria-label="Pulse" hidden>
-   <span class="case-caption">P—01 &nbsp; / &nbsp; Headphones</span>
-   <h3>Pulse</h3>
-   <img id="phones" src="mint/pulse-0.webp" loading="lazy" alt="Pulse headphones">
-   <div class="finish" role="group" aria-label="Color"><button style="--finish:#fc471b" aria-pressed="true" aria-label="Orange"></button><button style="--finish:#222325" aria-pressed="false" aria-label="Graphite"></button><button style="--finish:#c5b59e" aria-pressed="false" aria-label="Sand"></button></div>
-  </article>
-  <article class="field case" aria-label="Drift" hidden>
-    <canvas id="print" aria-hidden="true"></canvas>
-    <span class="case-caption">Drift &nbsp; / &nbsp; Generative print</span><h3>Drift</h3>
-    <div class="print-tools"><label>Bend<input type="range" min="1" max="100" value="46" id="bend"></label><button id="save">Save PNG ↓</button></div>
-  </article>
- </div>
- <div class="work-bar"><div class="case-select" role="group" aria-label="Projects"><button aria-pressed="true">01 Strata</button><button aria-pressed="false">02 Pulse</button><button aria-pressed="false">03 Drift</button></div>
- <p aria-live="polite" id="case-note">Architecture studio website. Switch between pavilion views.</p>
- <div class="cycle"><button id="prev" data-pull aria-label="Previous project"><svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></button><button id="next" data-pull aria-label="Next project"><svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></button></div>
- </div>
-</section>
+
 <section id="process" class="process paper">
  <div class="rig">
-  <div class="label"><span>05</span>Process</div>
+  <div class="label"><span>04</span>Process</div>
   <h2 class="sr">How we build</h2>
   <div class="dial"><div class="ticks" aria-hidden="true"></div><div class="space" id="rig-model"><img src="mint/unit3.webp?v=68" alt="" loading="lazy"></div></div>
   <div class="readout"><span class="micro" id="phase-no">01 / 05</span><div aria-live="polite"><div class="phase" ><h3>Discovery</h3><p>We identify who will use the product and when, then agree on the key action and how to test it.</p></div><div class="phase" hidden><h3>Concept</h3><p>We try the central visual idea in motion on one screen and test the most technically demanding interaction.</p></div><div class="phase" hidden><h3>Design</h3><p>We prototype the core journey, check small screens and design what happens when something goes wrong.</p></div><div class="phase" hidden><h3>Engineering</h3><p>We build the interface, connect data and tune motion. We test touch, keyboard navigation and slow connections.</p></div><div class="phase" hidden><h3>Launch</h3><p>We check the build on devices, publish it and hand over the source files. We show your team how to keep it up to date.</p></div></div></div>
@@ -101,7 +76,7 @@ else if(/^#(services|find-service|cards|video|design|plugins-custom|web|mods|pac
  </div>
 </section>
 <section class="final" id="contact">
- <div class="label"><span>06</span>Contact</div>
+ <div class="label"><span>05</span>Contact</div>
  <div class="fan" aria-hidden="true"></div>
  <h2><button data-start>Let’s build<br>together.<svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></button></h2>
  <div class="outlets">

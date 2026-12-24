@@ -239,65 +239,6 @@
       if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();skills[(i+(e.key==='ArrowDown'?1:5))%6].focus()}
     };
   });
-  // Live product studies, deliberately separate from client work.
-  const cases=all('.case'),select=all('.case-select button');
-  const captions=[$('#case-note').textContent,t('Предметная съёмка в 3D. Выберите отделку наушников.','3D product study. Pick a headphone finish.'),t('Генератор постеров. Измените форму и сохраните изображение.','Poster generator. Adjust the form and save a print.')];
-  const print=$('#print'),bend=$('#bend');
-  function poster(){
-    print.width=2160;print.height=1350;
-    const ctx=print.getContext('2d'),v=bend.value/100;
-    ctx.fillStyle='#577d99';ctx.fillRect(0,0,2160,1350);
-    ctx.translate(1080,675);ctx.rotate(-.27);
-    for(let j=0;j<161;j++){
-      const z=j/160*2-1;
-      ctx.beginPath();
-      for(let x=-1420;x<=1420;x+=7){
-        const u=x/960,a=u*4+z*(v*5+.72),r=2*v+1;
-        ctx.lineTo(x+Math.sin(a*.71)*130,z*245+(Math.cos(a+.6)*300+128*Math.sin(u*3-z*r))*(.87+.34*Math.cos(u*6+z*r)));
-      }
-      ctx.lineWidth=j%8===0?3.9:2.6;ctx.strokeStyle=j%8===0?'#cce9f7':'#ffffff';ctx.stroke();
-    }
-  }
-  bend.oninput=poster;
-  $('#save').onclick=()=>print.toBlob(blob=>{
-    const a=document.createElement('a');a.download='RivetMint-Drift-'+bend.value+'.png';a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
-  });
-  let active=0,transition;
-  function changeCase(next,direction=1){
-    const i=(next+3)%3;
-    if(i===active)return;
-    transition?.progress(1);
-    const old=cases[active],dest=cases[i];active=i;
-    if(i===2)poster();
-    dest.hidden=false;dest.inert=false;old.inert=true;dest.style.zIndex=2;
-    press(select,i);$('#case-note').textContent=captions[i];
-    const end=()=>{old.hidden=true;dest.style.zIndex='';gsap.set([old,dest],{clearProps:'clipPath,transform'})};
-    if(reduce.matches){end();return}
-    transition=gsap.timeline({defaults:speed,onComplete:end})
-      .to(old,{xPercent:-direction*9},0)
-      .fromTo(dest,{clipPath:direction>0?'inset(0 0 0 100%)':'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0%)'},0)
-      .fromTo($('h3',dest),{opacity:.15},{opacity:1},.08);
-  }
-  select.forEach((el,i)=>el.onclick=()=>changeCase(i,i>active?1:-1));
-  $('#prev').onclick=()=>changeCase(active-1,-1);$('#next').onclick=()=>changeCase(active+1);
-  let swipe;
-  listen($('.product'),'touchstart',e=>{swipe=e.target.closest('input,button')?null:e.touches[0]},{passive:true});
-  listen($('.product'),'touchend',e=>{
-    if(!swipe)return;
-    const dx=e.changedTouches[0].clientX-swipe.clientX,dy=e.changedTouches[0].clientY-swipe.clientY;
-    if(Math.abs(dx)>Math.max(Math.abs(dy)*1.4,50)){const delta=dx<0?1:-1;changeCase(active+delta,delta)}
-  });
-  function swap(img,url){
-    img.src=url;
-    if(!reduce.matches)gsap.fromTo(img,{opacity:.52},{opacity:1,duration:.45,ease:speed.ease,overwrite:true});
-  }
-  const shots=all('[data-view]'),finishes=all('.finish button');
-  shots.forEach((btn,i)=>btn.onclick=()=>{press(shots,i);swap($('#architecture'),'mint/strata-'+(i+1)+'.webp')});
-  finishes.forEach((btn,i)=>btn.onclick=()=>{
-    press(finishes,i);swap($('#phones'),'mint/pulse-'+i+'.webp');
-    $('.pulse').style.background=['#ff5428','#929fb8','#ded4bc'][i];
-  });
-
   // One short pin for five states. Navigation always uses native scrolling.
   const steps=all('[data-step]'),phases=all('.phase');
   let pin,phase=-1;

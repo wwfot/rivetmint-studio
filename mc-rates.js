@@ -17,8 +17,8 @@
   };
   window.minecraftRates = [
     ['packs',t('Сборка сервера','Server setup'),5490,85,5,5],
-    ['plugins-custom',t('Плагины Rivetmint','Rivetmint plugins'),1990,30,2,2],
-    ['mods',t('Моды','Mods'),3490,55,3,4],
+    ['plugins-custom',t('Java-плагины','Java Plugin Development'),1990,30,2,2],
+    ['mods',t('Моды для Minecraft','Minecraft Mods'),3490,55,3,4],
     ['launchers',t('Лаунчер','Launcher'),7900,120,6,6],
     ['design',t('Дизайн','Design'),990,15,1,1],
     ['video',t('Видео и анимация','Video & animation'),2490,39,2,0],

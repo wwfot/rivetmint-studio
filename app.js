@@ -72,7 +72,7 @@ if ($('#services')) {
     const title = card.querySelector('h3').textContent;
     const subjects = [...card.querySelector('template').content.querySelectorAll('.offer')];
     return [card, {
-      title: normal(title),
+      title: normal(title + ' ' + (card.dataset.terms || '')),
       description: normal(card.querySelector('.summary').textContent),
       subjects: subjects.map(row => {
         const name = row.querySelector('summary span').textContent;
@@ -83,6 +83,7 @@ if ($('#services')) {
   function matchOptions(card) {
     const query = search.value.toLowerCase().trim().split(/\s+/).map(normal).map(stem).filter(term => term && !['для','с','и','на','of','a','and','for'].includes(term));
     const group = index.get(card);
+    if (/^(мод|моды|модов|mods?)$/.test(normal(search.value))) return card.id === 'mods' ? null : [];
     const joined = query.join('');
     if (joined.length > 3 && !query.includes(joined)) {
       const exact = group.subjects.filter(s => s.keywords.includes(joined));
