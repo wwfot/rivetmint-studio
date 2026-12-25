@@ -1,0 +1,254 @@
+(()=>{
+'use strict'
+const root=document.querySelector('#orders')
+if(!root)return
+const ru=document.documentElement.lang==='ru'
+const t=(ruText,enText)=>ru?ruText:enText
+const $=q=>root.querySelector(q)
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const date=n=>new Date(n).toLocaleString(ru?'ru-RU':'en-GB',{dateStyle:'medium',timeStyle:'short'})
+const op=new URL(location.href).searchParams.get('operator')==='1'
+const statuses={new:t('Заявка получена','Received'),discuss:t('Обсуждение','In discussion'),work:t('В работе','In progress'),review:t('На проверке','Review'),done:t('Готово','Completed'),cancelled:t('Отменено','Cancelled')}
+const discord='<a class="o-cta" target="_blank" rel="noopener noreferrer" href="https://discord.gg/U5yGSvmCv">Discord <svg width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>'
+const text=()=>window.rmStore?.all().length?String(window.RM8?.text?.()||'').replace(/\n+https:\/\/discord\.gg\/\w+$/,''):''
+const btn=(action,title,cls='')=>`<button type="button" class="${cls}" data-order="${action}">${title}</button>`
+const actions=items=>'<div class="o-buttons">'+items.join('')+'</div>'
+let channels=[],key='',id='',offset=0,pending='',locked=false
+const createKey=()=>btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32)))).replaceAll('+','-').replaceAll('/','_').slice(0,43)
+root.innerHTML=`<h2 tabindex="-1">${op?t('Заявки студии','Studio inbox'):t('Связь со студией','Contact the studio')}</h2>
+  <div class="o-stage" aria-busy="true"></div><p role="status" class="o-notice"></p>`
+const stage=$('.o-stage')
+function show(message=''){ $('.o-notice').textContent=message }
+function paint(html){
+  stage.innerHTML=html
+  show()
+}
+const problem={
+  400:t('Проверьте поля и название файла.','Check the fields and filename.'),
+  401:t('Проверьте ключ доступа.','Check the access key.'),
+  403:t('Доступ запрещён.','Access denied.'),
+  404:t('Проверьте ключ доступа или срок хранения заявки.','Check the access key and order retention period.'),
+  409:t('Условия отправки изменились. Скопируйте текст и обновите страницу.','Submission details changed. Copy your text, then reload.'),
+  413:t('Превышен лимит данных заявки или файла.','File or order limit exceeded.'),
+  415:t('Проверьте формат и содержимое файла.','Check the file type and contents.'),
+  429:t('Слишком много запросов. Повторите позже.','Too many requests. Try again later.')
+}
+async function request(path,data=null,secret=key,file=false){
+  const headers={'Accept':file?'application/octet-stream':'application/json'}
+  if(secret)headers.Authorization='Bearer '+secret
+  let body
+  if(data instanceof File){
+    headers['Content-Type']='application/octet-stream'
+    headers['X-RM-File']=encodeURIComponent(data.name)
+    body=data
+  }else if(data){
+    headers['Content-Type']='application/json'
+    body=JSON.stringify(data)
+  }
+  const response=await fetch('api/'+path,{method:data?'POST':'GET',headers,body,redirect:'error',
+    cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(data instanceof File?40000:15000)})
+  if(!response.ok)throw Object.assign(new Error('API'),{status:response.status})
+  return file?response.blob():response.json()
+}
+async function run(fn){
+  if(locked)return
+  locked=true
+  show()
+  stage.setAttribute('aria-busy','true')
+  const buttons=[...stage.querySelectorAll('button:not(:disabled)')]
+  buttons.forEach(b=>b.disabled=true)
+  try{await fn()}
+  catch(error){
+    show(problem[error.status]||t('Не удалось получить ответ сервера. Проверьте соединение и повторите.','The server did not respond. Check your connection and try again.'))
+    $('.o-notice').scrollIntoView({block:'nearest'})
+  }finally{
+    buttons.forEach(b=>b.disabled=false)
+    locked=false
+    stage.setAttribute('aria-busy','false')
+  }
+}
+let manual=null
+function manualBrief(){
+  const field=$('#o-manual')
+  if(!field)return
+  field.value=manual??text()
+  const msg=$('#o-length')
+  msg.textContent=field.value.length>2000?t('Текст длиннее 2 000 символов. Скачайте его и прикрепите в Discord.','Over 2,000 characters. Download the file and attach it on Discord.'):''
+}
+function offline(){
+  paint(`<div class="o-invite"><div><h3>${t('Отправить через Discord','Send via Discord')}</h3>
+   <p>${t('Проверьте текст, скопируйте его и отправьте команде в Discord. В этой версии сервер заявок и чат не подключены.','Review the draft, copy it and send it to the team on Discord. This version has no order server or chat.')}</p>
+   <label for="o-manual">${t('Текст сообщения','Your message')}</label>
+   <textarea rows="6" id="o-manual" maxlength="24000" placeholder="${t('Расскажите о задаче, сроках и бюджете','Describe your project, timeline and budget')}"></textarea>
+   <small id="o-length" role="status"></small>
+   ${actions([btn('copy',t('Скопировать бриф','Copy brief'),'o-solid'),discord,btn('download','↓ TXT')])}
+   ${btn('probe',t('Проверить подключение','Check connection'))}</div>
+   <div class="o-mark" aria-hidden="true"><img src="assets/icon.svg" width="72" height="72" alt=""></div></div>`)
+  manualBrief()
+  $('#o-manual').oninput=e=>{manual=e.target.value;manualBrief()}
+}
+addEventListener('rmchange',()=>queueMicrotask(manualBrief))
+function download(){
+  const value=$('#o-manual').value
+  if(!value.trim()){show(t('Напишите сообщение или добавьте услуги.','Write a message or add services.'));return}
+  const link=document.createElement('a')
+  link.download='RivetMint.txt'
+  link.href=URL.createObjectURL(new Blob(['\uFEFF',value],{type:'text/plain;charset=utf-8'}))
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),10000)
+}
+const keyField=()=>`<form id="o-login"><label>${op?t('Ключ оператора','Operator key'):t('Ключ заявки','Order key')}<input type="password" maxlength="128" minlength="32" autocomplete="off" name="key" required></label>
+  <button class="o-solid" type="submit">${t('Открыть','Open')}</button></form>`
+function home(){
+  if(id)manual=null
+  key=id=pending=''
+  offset=0
+  if(op){paint(keyField());return}
+  paint(`<div class="o-home"><div><h3>${t('Новая заявка','New enquiry')}</h3>
+   <p>${t('Проверьте бриф перед отправкой. Вы получите ключ для просмотра статуса, переписки и обмена файлами.','Review the brief before submitting. You’ll get a key to track progress, chat and share files.')}</p>
+   ${actions([btn('new',t('Проверить бриф','Review brief'),'o-solid'),discord])}</div>
+   <div><h3>${t('Уже отправили заявку?','Already submitted?')}</h3>${keyField()}</div></div>`)
+}
+async function probe(){
+  try{
+    const status=await request('status.json',null,'')
+    if(status.rm!==1||!status.online||!Array.isArray(status.channels))return offline()
+    channels=status.channels
+    home()
+  }catch{offline()}
+}
+function create(){
+  pending=createKey()
+  const privacy=channels.length?t('Контакт и начало брифа также получит команда через ','Your contact and a brief excerpt will also reach the team via ')+esc(channels.join(', '))+'.':
+    t('Команда увидит заявку в кабинете. Уведомления в мессенджеры отключены.','The team can access this in the studio inbox. Messenger notifications are off.')
+  paint(`<form id="o-create">
+    <label>${t('Как с вами связаться?','How can we reach you?')}<input name="contact" maxlength="160" placeholder="Email / Discord / Telegram" required></label>
+    <label>${t('Бриф','Brief')}<textarea name="brief" rows="9" maxlength="24000" required></textarea></label>
+    <p>${privacy} ${t('Заявка, сообщения и файлы хранятся на сервере студии 180 дней после последнего изменения. Не указывайте пароли.','The studio stores your enquiry, messages and files for 180 days after the last update. Never include passwords.')}</p>
+    <label class="o-check"><input name="consent" type="checkbox" required>${t('Согласен на передачу и хранение этих данных для обсуждения проекта.','I agree to share and store these details to discuss this project.')}</label>
+    <div class="o-buttons"><button class="o-solid" type="submit">${t('Отправить заявку','Submit enquiry')}</button>${btn('home',t('Назад','Back'))}</div>
+  </form>`)
+  $('#o-create').elements.brief.value=manual??text()
+}
+const logout=()=>btn('home',t('Выйти','Sign out'))
+const refresh=()=>btn('refresh',t('Обновить','Refresh'))
+const stamp=o=>`<span class="o-flag">${statuses[o.status]}</span><b>#${esc(o.id)}</b> <time>${date(o.updated)}</time>`
+async function inbox(){
+  const orders=await request('list?offset='+offset)
+  id=''
+  paint(`<div class="o-head"><h3>${t('Заявки','Enquiries')}</h3>${actions([refresh(),logout()])}</div>
+   <div class="o-list">${orders.map(o=>`<button type="button" data-ticket="${esc(o.id)}">${stamp(o)}</button>`).join('')||t('Список пуст','No orders')}</div>
+   ${actions([offset?btn('prev','← '+t('Назад','Back')):'',orders.length===30?btn('next',t('Далее','Next')+' →'):''])}`)
+}
+const event=e=>`<div class="o-event"><time>${date(e.created)}</time><strong>${e.role==='studio'?'RivetMint':t('Заказчик','Client')}</strong>
+  ${e.kind==='file'?`<button type="button" data-file="${esc(e.id)}" data-name="${esc(e.value)}">↓ ${esc(e.value)} · ${Math.ceil(e.filesize/1024)} KB</button>`:
+     e.kind==='status'?`<span class="o-flag">${statuses[e.value]}</span>`:`<p>${esc(e.value)}</p>`}</div>`
+const query=()=>id?'?id='+encodeURIComponent(id):''
+const codePanel=()=>`<div class="o-secret">
+ <b>${t('Сохраните ключ до закрытия страницы','Save your key before leaving')}</b>
+ <p>${t('Любой, у кого есть этот ключ, может открыть переписку и файлы. Ключ не сохраняется в браузере.','Anyone with this key can access your messages and files. The browser does not save it.')}</p>
+ <code>${esc(key)}</code> ${btn('secret',t('Копировать ключ','Copy key'))}</div>`
+async function order(first=false){
+  const data=await request('order'+query())
+  id=data.id
+  const opts=Object.entries(statuses).map(([v,n])=>`<option value="${v}" ${v===data.status?'selected':''}>${n}</option>`).join('')
+  const draft=$('#o-message')?.elements.value.value
+  paint(`<div class="o-head">${stamp(data)}${actions([op?btn('inbox',t('К списку','All orders')):'',refresh(),logout()])}</div>
+   ${op?`<form id="o-status"><label>${t('Статус','Status')}<select name="value">${opts}</select></label><button type="submit">${t('Изменить статус','Change status')}</button></form>`:
+       first?codePanel():`<details><summary>${t('Показать ключ','Show key')}</summary>${codePanel()}</details>`}
+   ${first&&channels.length?`<p>${t('Заявка сохранена. Доставка уведомлений при отправке','Enquiry saved. Notification delivery at submission')} — ${esc(data.sent.join(', ')||t('нет подтверждения','unconfirmed'))}.</p>`:''}
+   <details><summary>${t('Бриф и контакты','Brief and contact')}</summary><p>${esc(data.contact)}</p><p class="o-brief">${esc(data.brief)}</p></details>
+   <h3>${t('Переписка','Conversation')}</h3>
+   <div class="o-log">${data.events.map(event).join('')||t('Здесь появятся ответы и файлы. Нажмите «Обновить», чтобы проверить сообщения.','Replies and attachments will appear here. Press Refresh to check for messages.')}</div>
+   <form id="o-message"><label>${t('Сообщение','Message')}<textarea name="value" maxlength="2500" required rows="3"></textarea></label>
+   <button type="submit" class="o-solid">${t('Отправить сообщение','Send message')}</button></form>
+   <form id="o-upload"><label>${t('Файл до 5 МБ, всего до 20 МБ','File up to 5 MB, 20 MB total')}<small>PNG, JPG, PDF, TXT, JSON, YAML</small>
+   <input type="file" name="upload" accept=".jpg,.jpeg,.png,.pdf,.txt,.json,.yml,.yaml" required></label>
+   <button type="submit">${t('Загрузить файл','Upload file')}</button></form>`)
+  if(draft)$('#o-message').elements.value.value=draft
+  $('.o-log').scrollTop=$('.o-log').scrollHeight
+}
+async function copy(value){
+  if(!value.trim()){show(t('Напишите сообщение или добавьте услуги.','Write a message or add services.'));return}
+  try{await navigator.clipboard.writeText(value);show(t('Скопировано','Copied'))}
+  catch{
+    const field=$('#o-manual')||document.createElement('textarea')
+    if(!field.isConnected){
+      field.value=value
+      field.readOnly=true
+      field.setAttribute('aria-label',t('Текст для копирования','Copy this text'))
+      stage.append(field)
+    }
+    field.select()
+    show(t('Скопируйте выделенный текст вручную.','Copy the selected text manually.'))
+  }
+}
+const handlers={
+  probe,home,new:create,inbox,download,copy:()=>copy($('#o-manual').value),secret:()=>copy(key),
+  refresh:()=>id?order():inbox(),
+  prev:()=>{offset=Math.max(0,offset-30);return inbox()},
+  next:()=>{offset+=30;return inbox()}
+}
+root.addEventListener('click',e=>{
+  const button=e.target.closest('button[type="button"]')
+  if(!button)return
+  const data=button.dataset
+  run(async()=>{
+    if(data.file){
+      const blob=await request('file'+query()+'&file='+encodeURIComponent(data.file),null,key,true)
+      const link=document.createElement('a')
+      link.href=URL.createObjectURL(blob)
+      link.download=data.name
+      link.click()
+      setTimeout(()=>URL.revokeObjectURL(link.href),10000)
+    }else if(data.ticket){id=data.ticket;await order()}
+    else if(handlers[data.order])await handlers[data.order]()
+    if(['home','new','inbox'].includes(data.order)||data.ticket)$('h2').focus()
+  })
+})
+root.addEventListener('submit',e=>{
+  e.preventDefault()
+  const form=e.target
+  const data=Object.fromEntries(new FormData(form))
+  run(async()=>{
+    if(form.id==='o-login'){
+      key=data.key.trim()
+      if(op)await inbox();else await order()
+    }else if(form.id==='o-create'){
+      if(!data.contact.trim()||!data.brief.trim())throw {status:400}
+      let saved
+      try{saved=await request('orders',{...data,channels,consent:!!data.consent},pending)}
+      catch(err){
+        if(!err.status||err.status>=500){
+          try{saved=await request('order',null,pending)}
+          catch{throw err}
+        }else throw err
+      }
+      key=pending;id=saved.id
+      paint(codePanel()+actions([refresh(),logout()]))
+      await order(true)
+    }else if(form.id==='o-upload'){
+      if(data.upload.size>5*1024**2)throw {status:413}
+      await request('file'+query(),data.upload)
+      form.reset()
+      await order()
+    }else{
+      const path=form.id==='o-message'?'message':'status'
+      if(!data.value.trim())throw {status:400}
+      await request(path+query(),data)
+      form.reset()
+      await order()
+    }
+    $('h2').focus()
+  })
+})
+window.addEventListener('pagehide',()=>{
+  manual=null;key=id=pending=''
+  stage.replaceChildren()
+  show()
+})
+window.addEventListener('pageshow',e=>{if(e.persisted)run(probe)})
+if(location.protocol==='file:'){stage.setAttribute('aria-busy','false');offline()}
+else run(probe)
+})()
+

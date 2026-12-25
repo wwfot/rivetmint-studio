@@ -42,8 +42,9 @@ const both=list=>price(list)+' / '+from+fmt(total(list,money==='rub'?'eur':'rub'
 const packsData=Object.entries(window.rivetPacks.packs).flatMap(([group,sets])=>sets.map(([id,ids,title,copy])=>({id,group,title,copy,list:codes(ids.map(k=>group+':'+k)),url:paths[group]+'?kit='+id+'#bundles'})))
 const section=$('#rm-top')
 let category='mc'
+const heart=s=>`<button data-fav="${s.key}" aria-label="${t('Избранное','Save')} · ${s.title}">♡</button>`
 const plus=s=>`<button class="rm-add" data-toggle="${s.key}" aria-pressed="false" aria-label="${t('Добавить','Add')} ${s.title}">+</button>`
-const row=(s,details=false)=>`<div class="rm-row"><a href="${s.href}"><span><small>${names[s.group]}</small><b>${s.title}</b>${details?`<em>${s.scope}</em>`:''}</span><strong>${price([s])}</strong></a>${plus(s)}</div>`
+const row=(s,details=false)=>`<div class="rm-row"><a href="${s.href}"><span><small>${names[s.group]}</small><b>${s.title}</b>${details?`<em>${s.scope}</em>`:''}</span><strong>${price([s])}</strong></a>${heart(s)}${plus(s)}</div>`
 function badgeArt(s){
  const biz=s.group==='biz',count=biz?7:3,pos=biz?window.businessServices.findIndex(v=>v.id===s.id):s.art
  return `<i class="rm-picture ${s.group}" style="background-position:${pos%count*100/(count-1)}% ${Math.floor(pos/count)*100/(biz?2:3)}%" aria-hidden="true"></i>`
@@ -73,18 +74,21 @@ function open(id,opener){
  if(!panel.open)returnTo=opener||document.activeElement
  page=id
  let body=''
- if(id==='explore')body=pane(tags,'<div class="rm-map">'+routeBtns()+'</div>'+`<div class="rm-actions">${go('search',t('Поиск по услугам','Search services'),'rm-primary')}${go('guide',guide)}</div><h3>${t('Быстрый доступ','Quick links')}</h3>`+calcLinks())
+ panel.dataset.view=id
+ if(id==='explore')body=pane(tags,'<div class="rm-map">'+routeBtns()+'</div>'+
+ `<div class="v8-fast">${[['mc',['plugins-custom','mods','packs']],['biz',['web','brand','crm']]].map(([g,keys])=>'<div>'+keys.map(k=>{const s=byKey.get(g+':'+k);return nav(s.href,s.title)}).join('')+nav('config'+suffix+'?area='+g,t('Рассчитать','Get estimate'))+'</div>').join('')}</div>`+`<div class="rm-actions">${nav("desk"+suffix+"#compare",t("Сравнить услуги","Compare services"))}${go('search',t('Поиск по услугам','Search services'),'rm-primary')}${go('guide',guide)}</div><h3>${t('Быстрый доступ','Quick links')}</h3>`+calcLinks())
  if(id==='map'){
   syncLang()
   body=pane(t('Меню','Menu'),`<nav class="rm-map">
    <div class="rm-toolbar">${nav(home,t('Главная','Home'))}${$('#theme')?'<button data-theme-switch>'+t('Сменить тему','Switch theme')+'</button>':''}${nav($('.rm-lang').href,t('English','Русский'))}</div>
    ${routeBtns()}
    <div class="rm-index">${go('search',tags)}${go('guide',guide)}${nav('packages'+suffix,packs)}${go('project',project+' · '+chosen().length)}</div>
+   <div class="rm-shortcuts">${nav('config'+suffix,t('Конфигуратор','Planner'))}${nav('tools'+suffix,'RivetMint Tools')}${nav('desk'+suffix,t('Личный кабинет','Workspace'))}${nav('team'+suffix,t('Команда и условия','Team & terms'))}</div>
    <div class="rm-shortcuts">${nav(builder,t('Конструктор Minecraft','Minecraft builder'))}${nav(paths.biz+'#estimate',t('Смета для бизнеса','Business estimate'))}</div>
    <div class="rm-index">${nav('studio'+suffix,t('Студия','Studio'))}${nav('studio'+suffix+'#process',t('Как работаем','Process'))}${go('contact',t('Контакты','Contact'))}</div>
   </nav>`)
  }
- if(id==='contact')body=pane(t('Обсудить проект','Discuss a project'),`<p>${t('Опишите задачу в Discord или подготовьте бриф. Формы составят текст, который вы сможете проверить и отправить сами.','Message us in Discord or use a brief to prepare the details. Review the text and send it yourself.')}</p><div class="rm-actions">${discord}${go('project',project)}</div>`+calcLinks())
+ if(id==='contact')body=pane(t('Обсудить проект','Discuss a project'),`<p>${t('Опишите задачу в Discord или подготовьте бриф. Формы составят текст, который вы сможете проверить и отправить сами.','Message us in Discord or use a brief to prepare the details. Review the text and send it yourself.')}</p><div class="rm-actions">${nav("desk"+suffix+"#orders",t("Заявки и поддержка","Requests and support"))}${discord}${go('project',project)}</div>`+calcLinks())
  if(id==='search'){
   body=pane(tags,`<input id="rm-q" type="text" inputmode="search" aria-label="${tags}" placeholder="${t('Например, плагины или CRM','Try plugins or CRM')}">
   <div class="rm-tabs">${[['',allLabel],['mc','Minecraft'],['biz',business]].map(([k,name])=>`<button data-branch="${k}" aria-pressed="${branch===k}">${name}</button>`).join('')}</div>
@@ -161,22 +165,24 @@ function summary(){
  const groups=['mc','biz'].map(g=>{
   const part=list.filter(s=>s.group===g)
   if(!part.length)return ''
-  const url=(g==='mc'?builder:paths.biz)+'?service='+part.map(s=>s.id).join(',')+(g==='mc'?'':'#estimate')
-  return `<h3>${names[g]}</h3>${part.map(s=>row(s,true)).join('')}${nav(url,t('Подробный бриф','Detailed brief')+' · '+names[g])}`
+  const configured=window.RM8?.configured(g)
+  const url=configured?'config'+suffix+'?area='+g+'&edit=1':(g==='mc'?builder:paths.biz)+'?service='+part.map(s=>s.id).join(',')+(g==='mc'?'':'#estimate')
+  return `<h3>${names[g]}</h3>${part.map(s=>row(s,true)).join('')}${nav(url,(configured?t('Параметры','Options'):t('Подробный бриф','Detailed brief'))+' · '+names[g])}`
  }).join('')
  $('#rm-summary').innerHTML=list.length?`
  <div class="rm-sub"><span>${t('Стартовая стоимость','Starting price')}</span><button data-currency aria-label="${t('Сменить валюту','Change currency')}">${defaultCurrency()} ⇄</button></div>
- <strong class="rm-total">${both(list)}</strong>
- <p>${t('Сумма за базовый объём. Сохраняем на устройстве только список услуг.','Estimate for the base scopes. Only your list of services is saved on this device.')}</p>
+ <strong class="rm-total">${window.RM8?.price()||both(list)}</strong>
+ ${window.RM8?.panel()||""}
+ <p>${t('Учитываем настройки конфигуратора. Цену уточним по брифу. По ссылке передаётся только список услуг.','Planner options are included. We confirm pricing after review. Shared links include service IDs only.')}</p>
  <div class="rm-actions"><button data-export="copy" class="rm-primary">${t('Скопировать смету','Copy estimate')}</button><button data-export="link" class="rm-outline">${t('Поделиться','Share')}</button><button data-export="save">${t('Скачать TXT','Save TXT')}</button></div><span role="status" id="rm-status"></span>
  ${groups}<div class="rm-actions">${go('search',t('Добавить ещё','Add more'))}${discord}<button data-clear>${t('Очистить','Clear')}</button></div>`:
- `<h3>${t('Соберите свою смету','Build your estimate')}</h3><p>${t('Нажмите «+» рядом с услугой, чтобы добавить её в проект. Можно совместить задачи для бизнеса и Minecraft.','Use + next to any service. Combine Minecraft and business tasks in one project.')}</p><div class="rm-actions">${go('guide',guide,'rm-primary')}${go('search',tags)}</div>`
+ `<h3>${t('Соберите свою смету','Build your estimate')}</h3><p>${t('Нажмите «+» рядом с услугой, чтобы добавить её в проект. Можно совместить задачи для бизнеса и Minecraft.','Use + next to any service. Combine Minecraft and business tasks in one project.')}</p><div class="rm-actions">${nav('desk'+suffix,t('Мои проекты','Workspace'))}${go('guide',guide,'rm-primary')}${go('search',tags)}</div>`
 }
 async function exportProject(type){
  const list=chosen()
  const url=new URL(home,location.href)
  url.searchParams.set('selection',list.map(s=>s.key).join(','))
- const data=type==='link'?url.href:['RivetMint',...['mc','biz'].map(g=>{const part=list.filter(s=>s.group===g);return part.length?names[g]+'\n'+line(part):''}),t('Стартовая стоимость','Starting price')+' · '+both(list),'https://discord.gg/U5yGSvmCv'].filter(Boolean).join('\n\n')
+ const data=type==='link'?url.href:window.RM8?.text()||['RivetMint',...['mc','biz'].map(g=>{const part=list.filter(s=>s.group===g);return part.length?names[g]+'\n'+line(part):''}),t('Стартовая стоимость','Starting price')+' · '+both(list),'https://discord.gg/U5yGSvmCv'].filter(Boolean).join('\n\n')
  const status=$('#rm-status')
  if(type==='save'){
   const blob=URL.createObjectURL(new Blob(['\ufeff',data],{type:'text/plain;charset=utf-8'}))
@@ -194,7 +200,7 @@ function packageView(){
  const list=packsData.filter(p=>!packFilter||packFilter===p.group)
  packageBox.innerHTML=`<div class="rm-tabs">${[['',allLabel],['mc','Minecraft'],['biz',business]].map(([k,n])=>`<button data-pack-filter="${k}" aria-pressed="${packFilter===k}">${n}</button>`).join('')}</div>
  <div class="rm-pair"><span>${selected.length?selected.map(p=>p.title).join(' + '):t('Выберите два пакета для сравнения','Choose two packages to compare')}</span><button class="rm-primary" data-panel="compare" ${selected.length===2?'':'disabled'}>${t('Сравнить','Compare')} · ${selected.length}/2</button></div>
- ${list.map(p=>`<article><div><small>${names[p.group]}</small><h2>${p.title}</h2></div><div><p>${p.copy}</p><div class="rm-tags">${p.list.map(s=>`<span>${s.title}</span>`).join('')}</div></div>
+ ${list.map(p=>`<article><div>${window.RM8?.art(p)||""}<small>${names[p.group]}</small><h2>${p.title}</h2></div><div><p>${p.copy}</p><div class="rm-tags">${p.list.map(s=>`<span>${s.title}</span>`).join('')}</div></div>
  <div><strong>${both(p.list)}</strong><a href="${p.url}">${t('Настроить','Customise')} ${arrow}</a><button aria-pressed="${compare.includes(p.id)}" data-compare="${p.id}">${compare.includes(p.id)?t('✓ В сравнении','✓ Comparing'):t('+ Сравнить','+ Compare')}</button></div></article>`).join('')}`
 }
 function comparison(){
@@ -217,7 +223,7 @@ function refresh(){
   btn.setAttribute('aria-label',(on?t('Убрать из проекта','Remove from project'):t('Добавить в проект','Add to project'))+' · '+s.title)
   btn.textContent=btn.hasAttribute('data-full')?(on?t('✓ В проекте','✓ Selected'):t('+ В проект','+ Add to project')):on?'✓':'+'
  })
- text($('[data-subtotal]'),list.length?price(list):'')
+ text($('[data-subtotal]'),list.length?window.RM8?.price(true)||price(list):'');window.RM8?.refresh()
 }
 const incoming=codes((currentUrl.searchParams.get('selection')||'').split(','))
 function imported(){
@@ -253,7 +259,7 @@ document.addEventListener('click',e=>{
  if(d.toggle){
   const key=d.toggle
   store.toggle(key)
-  if(page==='project'){
+  if(page==='project'&&panel.open){
     const offset=$('.rm-body').scrollTop
     summary();refresh();$('.rm-body').scrollTop=offset;$('.rm-x').focus({preventScroll:true})
   }
@@ -310,6 +316,7 @@ if(detail&&$('#make-brief')){
 }
 for(const btn of all('[data-panel]'))btn.setAttribute('aria-haspopup','dialog')
 addEventListener('rmchange',refresh)
+window.RMPortal={items,byKey,codes,chosen,both,price,open,refresh,summary,panel,get money(){return money},get view(){return page}}
 popular();packageView()
 if(incoming.length)imported()
 if(location.hash==='#services'&&section)open('search')
