@@ -54,7 +54,7 @@
 ];
   const get = (group,key) => packs[group].find(p=>p[0]===key) || (group==='mc' && legacy.find(p=>p[0]===key));
   const match = (group,ids) => packs[group].find(p=>p[1].length===ids.length && p[1].every(id=>ids.includes(id)))?.[2] || '';
-  window.rivetPacks = {get,match};
+  window.rivetPacks = {get,match,packs};
   const root = document.querySelector('#bundles');
   if(!root) return;
   const grid=root.querySelector('.bundle-list');

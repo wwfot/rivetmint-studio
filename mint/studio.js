@@ -32,7 +32,7 @@
   all('[data-start]').forEach(btn=>btn.onclick=open);
   $('.close').onclick=()=>start.close();
   start.onclick=e=>{const box=start.getBoundingClientRect();if(e.target===start&&(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom))start.close()};
-  const header=$('.top'),chapters=all('main>section');
+  const header=$('.rm-bar'),chapters=all('main>section');
   let current;
   const themeColor=$('meta[name="theme-color"]');
   function chapter(){

@@ -31,7 +31,7 @@
         jobs.get(id).add(title);
       }
     }catch{}
-    if(!ids.length)ids.push(...jobs.keys());
+    if(!ids.length)ids.push(...rmStore.group('mc'));
   }
   const packageName = () => window.rivetPacks.match('mc',choices('rb-service'));
   const preselected = services.filter(s=>ids.includes(s.id)).map(s=>s.id);
@@ -223,7 +223,7 @@
     const ctrl=ev.target;
     if (ctrl.name==='rb-kind') fields('rb-service').find(box=>box.value==='packs').checked = ctrl.value==='server';
     if (ctrl.name==='rb-service') fields('rb-kind')[selectedPack()?0:1].checked=true;
-    if (ctrl.name==='rb-kind' || ctrl.name==='rb-service') update();
+    if (ctrl.name==='rb-kind' || ctrl.name==='rb-service'){rmStore.replace('mc',choices('rb-service'),'builder');update()}
   });
   const selectedPack = () => choices('rb-service').includes('packs');
   find('copy').onclick = async () => {
@@ -255,7 +255,7 @@
       else if (['checkbox','radio'].includes(el.type)) el.checked = ['packs','server'].includes(el.value);
       else el.value='';
     });
-    jobs.clear();
+    jobs.clear();rmStore.replace('mc',['packs'],'builder');
 
     const clean=new URL(location.href);
     ['service','pack'].forEach(param=>clean.searchParams.delete(param));
@@ -263,5 +263,13 @@
     reached=0;
     navigate(0);
   };
+  addEventListener('rmchange',event=>{
+    if(event.detail==='builder')return
+    const saved=rmStore.group('mc')
+    for(const box of fields('rb-service'))box.checked=saved.includes(box.value)
+    fields('rb-kind')[selectedPack()?0:1].checked=true
+    update()
+  })
+  if(pack||query.has('service'))rmStore.replace('mc',choices('rb-service'),'builder')
   navigate(0,true);
 })();

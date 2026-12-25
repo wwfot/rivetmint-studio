@@ -125,6 +125,16 @@ if ($('#services')) {
     };
   }
 
+  function syncShortlist(){
+    const saved=rmStore.group('mc')
+    for (const k of requests.keys()) if(!saved.includes(k.split('/')[0]))requests.delete(k)
+    for (const box of choices)box.checked=saved.includes(box.value)
+    try{sessionStorage.setItem(keyName,JSON.stringify([...requests]))}catch{}
+    updateSelections()
+  }
+  window.addEventListener('rmchange',syncShortlist)
+  window.addEventListener('pageshow',syncShortlist)
+  function saveMC(){rmStore.replace('mc',choices.filter(b=>b.checked).map(b=>b.value),'mc')}
   function updateSelections() {
     const count = requests.size;
     const hint = $('#scope .range-head > span');
@@ -172,6 +182,7 @@ if ($('#services')) {
     $('.detail-cover').className = 'detail-cover ' + card.classList[1];
     document.querySelector('.detail-cover').dataset.art = card.id;
     $('.eyebrow').textContent = filters.find(f => f.dataset.group === card.dataset.category).textContent;
+    document.querySelector('#detail').dataset.code=card.id
     $('#selected-title').textContent = card.querySelector('h3').textContent;
     $('#scope').replaceChildren(card.querySelector('template').content.cloneNode(true));
     const hits = matchOptions(card);
@@ -270,6 +281,7 @@ if ($('#services')) {
     (on ? $('#message') : brief.querySelector('.close')).focus({preventScroll:true});
   }
   function showRequests() {
+    saveMC();
     try {sessionStorage.setItem(keyName,JSON.stringify([...requests]));} catch {}
     updateSelections();
     const list = $('#requests');
@@ -290,7 +302,7 @@ if ($('#services')) {
     }
     list.hidden = !requests.size;
   }
-  showRequests();
+  syncShortlist();showRequests();
   function startBrief() {
     choices.find(box => box.value === active.id).checked = true;
     showRequests();
@@ -303,7 +315,7 @@ if ($('#services')) {
       const items = JSON.parse(sessionStorage.getItem(keyName) || '[]');
       requests.clear();
       for (const [k,v] of items) requests.set(k,v);
-      choices.forEach(box=>box.checked=[...requests.keys()].some(k=>k.startsWith(box.value+'/')));
+      syncShortlist();
       showRequests();
     } catch {}
   });
@@ -332,6 +344,7 @@ if ($('#services')) {
   };
   all('.discuss').forEach(button => button.onclick = () => showPreview(false));
   choices.forEach(box => box.onchange = () => {
+    saveMC()
     if (!box.checked) {
       for (const key of requests.keys()) {
         if (key.startsWith(box.value + '/')) requests.delete(key);

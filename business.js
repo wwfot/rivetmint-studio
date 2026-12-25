@@ -26,7 +26,7 @@
   const picked = new Set();
   const key = 'rivetmint.business.selection';
   try {
-    const saved=JSON.parse(sessionStorage.getItem(key)||'[]');
+    const saved=rmStore.group('biz');
     for (const id of saved) if(items.some(item=>item.id===id))picked.add(id);
   } catch {}
   const packageName=()=>window.rivetPacks.match('biz',[...picked]);
@@ -210,7 +210,15 @@
   }
   search.oninput=()=>filter('');
   const result=one('#b-result'),draft=one('#b-text');
-  function update(){
+  window.addEventListener('rmchange',event=>{
+    if(event.detail==='business')return
+    picked.clear()
+    rmStore.group('biz').forEach(id=>picked.add(id))
+    update(true)
+  })
+  function update(localOnly=false){
+    if(!localOnly)rmStore.replace('biz',[...picked],'business')
+
     for(const id of jobs.keys())if(!picked.has(id))jobs.delete(id);
     try {
       sessionStorage.setItem(key,JSON.stringify([...picked]));
