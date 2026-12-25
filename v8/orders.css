@@ -9,8 +9,8 @@
 #orders p,#orders time,#orders small{color:var(--rmmute);font-size:clamp(15px,1.15vw,22px);max-width:62ch}
 #orders time,#orders small{font-size:14px}
 #orders .o-invite{display:flex;justify-content:space-between;align-items:center;gap:32px}
-#orders .o-mark{padding-inline:6vw;transform:rotate(8deg)}
-#orders .o-mark img{width:clamp(84px,8vw,148px);height:auto;display:block}
+#orders .o-mark{padding-inline:6vw}
+#orders .o-mark img{transform:rotate(8deg);width:clamp(84px,8vw,148px);height:auto;display:block}
 #orders .o-buttons,#orders .o-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 #orders .o-head{padding-block:14px;border-block:1px solid var(--rmline)}
 #orders .o-head h3{margin:0}
