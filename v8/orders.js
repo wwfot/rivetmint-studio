@@ -13,6 +13,7 @@ const discord='<a class="o-cta" target="_blank" rel="noopener noreferrer" href="
 const text=()=>window.rmStore?.all().length?String(window.RM8?.text?.()||'').replace(/\n+https:\/\/discord\.gg\/\w+$/,''):''
 const btn=(action,title,cls='')=>`<button type="button" class="${cls}" data-order="${action}">${title}</button>`
 const actions=items=>'<div class="o-buttons">'+items.join('')+'</div>'
+let api='api/'
 let channels=[],key='',id='',offset=0,pending='',locked=false
 const createKey=()=>btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32)))).replaceAll('+','-').replaceAll('/','_').slice(0,43)
 root.innerHTML=`<h2 tabindex="-1">${op?t('Заявки студии','Studio inbox'):t('Связь со студией','Contact the studio')}</h2>
@@ -45,8 +46,8 @@ async function request(path,data=null,secret=key,file=false){
     headers['Content-Type']='application/json'
     body=JSON.stringify(data)
   }
-  const response=await fetch('api/'+path,{method:data?'POST':'GET',headers,body,redirect:'error',
-    cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(data instanceof File?40000:15000)})
+  const response=await fetch(api+path,{method:data?'POST':'GET',headers,body,redirect:'error',
+    cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(path==='status.json'?4500:data instanceof File?40000:15000)})
   if(!response.ok)throw Object.assign(new Error('API'),{status:response.status})
   if(response.status===204)return null
   return file?response.blob():response.json()
@@ -77,8 +78,9 @@ function manualBrief(){
   msg.textContent=field.value.length>2000?t('Текст длиннее 2 000 символов. Скачайте его и прикрепите в Discord.','Over 2,000 characters. Download the file and attach it on Discord.'):''
 }
 function offline(){
+  api='api/'
   paint(`<div class="o-invite"><div><h3>${t('Отправить через Discord','Send via Discord')}</h3>
-   <p>${t('Проверьте текст, скопируйте его и отправьте команде в Discord. В этой версии сервер заявок и чат не подключены.','Review the draft, copy it and send it to the team on Discord. This version has no order server or chat.')}</p>
+   <p>${t('Проверьте текст, скопируйте его и отправьте команде в Discord. Автоматическая отправка сейчас недоступна.','Review the draft, copy it and send it to the team on Discord. Automatic submission is currently unavailable.')}</p>
    <label for="o-manual">${t('Текст сообщения','Your message')}</label>
    <textarea rows="6" id="o-manual" maxlength="24000" placeholder="${t('Расскажите о задаче, сроках и бюджете','Describe your project, timeline and budget')}"></textarea>
    <small id="o-length" role="status"></small>
@@ -90,7 +92,7 @@ function offline(){
 }
 addEventListener('rmchange',()=>queueMicrotask(manualBrief))
 function download(){
-  const value=$('#o-manual').value
+  const value=($('#o-manual')||$('#o-create').elements.brief).value
   if(!value.trim()){show(t('Напишите сообщение или добавьте услуги.','Write a message or add services.'));return}
   const link=document.createElement('a')
   link.download='RivetMint.txt'
@@ -112,9 +114,18 @@ function home(){
    <div><h3>${t('Уже отправили заявку?','Already submitted?')}</h3>${keyField()}</div></div>`)
 }
 async function probe(){
+  api='api/'
   try{
-    const status=await request('status.json',null,'')
-    if(status.rm!==1||!status.online||!Array.isArray(status.channels))return offline()
+    let status=await request('status.json',null,'')
+    // Only the same-origin deployment file can designate a separate customer API.
+    if(!op&&status.rm===1&&status.online===false&&status.customerApi){
+      const target=new URL(status.customerApi)
+      if(target.protocol!=='https:'||target.origin!==status.customerApi)return offline()
+      api=target.origin+'/api/'
+      status=await request('status.json',null,'')
+      if(status.customerOnly!==true)return offline()
+    }
+    if(status.rm!==1||status.online!==true||!Array.isArray(status.channels))return offline()
     channels=status.channels
     home()
   }catch{offline()}
@@ -133,7 +144,9 @@ function create(){
     <label class="o-check"><input name="consent" type="checkbox" required>${t('Согласен на передачу и хранение этих данных для обсуждения проекта.','I agree to share and store these details to discuss this project.')}</label>
     <div class="o-buttons"><button class="o-solid" type="submit">${t('Отправить заявку','Submit enquiry')}</button>${btn('home',t('Назад','Back'))}</div>
   </form>`)
-  $('#o-create').elements.brief.value=manual??text()
+  const brief=$('#o-create').elements.brief
+  brief.value=manual??text()
+  brief.oninput=()=>{manual=brief.value}
 }
 const logout=()=>btn('home',t('Выйти','Sign out'))
 const refresh=()=>btn('refresh',t('Обновить','Refresh'))
@@ -250,7 +263,17 @@ root.addEventListener('submit',e=>{
       catch(err){
         if(!err.status||err.status>=500){
           try{saved=await request('order',null,pending)}
-          catch{throw err}
+          catch{
+            if(!$('#o-uncertain')){
+              const warning=document.createElement('div')
+              warning.id='o-uncertain'
+              warning.innerHTML='<p>'+t('Сервер мог получить заявку. Сохраните ключ и повторите отправку в этой форме без изменений. Так заявка не продублируется.','The server may have received your enquiry. Save the key and retry with the same details in this form to avoid a duplicate.')+'</p>'+
+                '<details><summary>'+t('Показать ключ','Show key')+'</summary><div class="o-secret"><code>'+esc(pending)+'</code></div></details>'+
+                btn('download',t('Скачать бриф · TXT','Download brief · TXT'))
+              form.append(warning)
+            }
+            throw err
+          }
         }else throw err
       }
       key=pending;id=saved.id
