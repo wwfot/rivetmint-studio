@@ -48,6 +48,7 @@ async function request(path,data=null,secret=key,file=false){
   const response=await fetch('api/'+path,{method:data?'POST':'GET',headers,body,redirect:'error',
     cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(data instanceof File?40000:15000)})
   if(!response.ok)throw Object.assign(new Error('API'),{status:response.status})
+  if(response.status===204)return null
   return file?response.blob():response.json()
 }
 async function run(fn){
@@ -67,7 +68,7 @@ async function run(fn){
     stage.setAttribute('aria-busy','false')
   }
 }
-let manual=null
+let manual=null,estimate=null
 function manualBrief(){
   const field=$('#o-manual')
   if(!field)return
@@ -102,6 +103,7 @@ const keyField=()=>`<form id="o-login"><label>${op?t('Ключ оператор�
 function home(){
   if(id)manual=null
   key=id=pending=''
+  estimate=null
   offset=0
   if(op){paint(keyField());return}
   paint(`<div class="o-home"><div><h3>${t('Новая заявка','New enquiry')}</h3>
@@ -118,12 +120,15 @@ async function probe(){
   }catch{offline()}
 }
 function create(){
+  try{estimate=window.RM8.orderSnapshot()}
+  catch{show(t('Проверьте состав и цены сметы.','Check the estimate items and prices.'));return}
   pending=createKey()
-  const privacy=channels.length?t('Контакт и начало брифа также получит команда через ','Your contact and a brief excerpt will also reach the team via ')+esc(channels.join(', '))+'.':
+  const privacy=channels.length?t('Для уведомлений могут передаваться контакт, смета и начало брифа через ','Your contact, estimate and brief excerpt may be shared via ')+esc(channels.join(', '))+'.':
     t('Команда увидит заявку в кабинете. Уведомления в мессенджеры отключены.','The team can access this in the studio inbox. Messenger notifications are off.')
   paint(`<form id="o-create">
     <label>${t('Как с вами связаться?','How can we reach you?')}<input name="contact" maxlength="160" placeholder="Email / Discord / Telegram" required></label>
     <label>${t('Бриф','Brief')}<textarea name="brief" rows="9" maxlength="24000" required></textarea></label>
+    ${estimate.items.length?estimateView(estimate,true):''}
     <p>${privacy} ${t('Заявка, сообщения и файлы хранятся на сервере студии 180 дней после последнего изменения. Не указывайте пароли.','The studio stores your enquiry, messages and files for 180 days after the last update. Never include passwords.')}</p>
     <label class="o-check"><input name="consent" type="checkbox" required>${t('Согласен на передачу и хранение этих данных для обсуждения проекта.','I agree to share and store these details to discuss this project.')}</label>
     <div class="o-buttons"><button class="o-solid" type="submit">${t('Отправить заявку','Submit enquiry')}</button>${btn('home',t('Назад','Back'))}</div>
@@ -148,6 +153,22 @@ const codePanel=()=>`<div class="o-secret">
  <b>${t('Сохраните ключ до закрытия страницы','Save your key before leaving')}</b>
  <p>${t('Любой, у кого есть этот ключ, может открыть переписку и файлы. Ключ не сохраняется в браузере.','Anyone with this key can access your messages and files. The browser does not save it.')}</p>
  <code>${esc(key)}</code> ${btn('secret',t('Копировать ключ','Copy key'))}</div>`
+function estimateView(snapshot,review=false){
+  return `<details><summary>${t('Предварительная смета','Preliminary estimate')} · ${esc(snapshot.rub)} ₽ / ${esc(snapshot.eur)} €</summary>
+    ${review?`<p>${t('Смета отправляется вместе с брифом. Правки брифа её не меняют.','The estimate is attached separately. Editing the brief leaves it unchanged.')}</p>`:''}
+    ${snapshot.items.map(i=>`<p>${esc(i.direction)} · ${esc(i.name)} × ${esc(i.qty)} · ${esc(i.rub)} ₽ / ${esc(i.eur)} € · ${esc(i.term)}</p>`).join('')}</details>`
+}
+function deliveryPanel(delivery){
+  if(!op||!delivery)return ''
+  const {state,error}=delivery
+  const failed=['failed','error','dead'].includes(state)
+  const label=failed?t('Ошибка доставки','Delivery failed'):
+    ['pending','queued'].includes(state)?t('В очереди','Queued'):
+    ['sent','delivered'].includes(state)?t('Доставлено','Delivered'):state
+  return `<div class="o-buttons" tabindex="-1" id="o-delivery"><strong>Discord · ${esc(label)}</strong>
+    ${error?`<p>${esc(error)}</p>`:''}
+    ${failed?btn('retry',t('Повторить доставку','Retry delivery'),'o-solid'):''}</div>`
+}
 async function order(first=false){
   const data=await request('order'+query())
   id=data.id
@@ -156,8 +177,10 @@ async function order(first=false){
   paint(`<div class="o-head">${stamp(data)}${actions([op?btn('inbox',t('К списку','All orders')):'',refresh(),logout()])}</div>
    ${op?`<form id="o-status"><label>${t('Статус','Status')}<select name="value">${opts}</select></label><button type="submit">${t('Изменить статус','Change status')}</button></form>`:
        first?codePanel():`<details><summary>${t('Показать ключ','Show key')}</summary>${codePanel()}</details>`}
-   ${first&&channels.length?`<p>${t('Заявка сохранена. Доставка уведомлений при отправке','Enquiry saved. Notification delivery at submission')} — ${esc(data.sent.join(', ')||t('нет подтверждения','unconfirmed'))}.</p>`:''}
+   ${deliveryPanel(data.delivery)}
+   ${first&&channels.length?`<p>${t('Заявка сохранена. Доставка уведомлений при отправке','Enquiry saved. Notification delivery at submission')} — ${esc((data.sent||[]).join(', ')||t('нет подтверждения','unconfirmed'))}.</p>`:''}
    <details><summary>${t('Бриф и контакты','Brief and contact')}</summary><p>${esc(data.contact)}</p><p class="o-brief">${esc(data.brief)}</p></details>
+   ${data.snapshot?.items?.length?estimateView(data.snapshot):''}
    <h3>${t('Переписка','Conversation')}</h3>
    <div class="o-log">${data.events.map(event).join('')||t('Здесь появятся ответы и файлы. Нажмите «Обновить», чтобы проверить сообщения.','Replies and attachments will appear here. Press Refresh to check for messages.')}</div>
    <form id="o-message"><label>${t('Сообщение','Message')}<textarea name="value" maxlength="2500" required rows="3"></textarea></label>
@@ -185,6 +208,12 @@ async function copy(value){
 }
 const handlers={
   probe,home,new:create,inbox,download,copy:()=>copy($('#o-manual').value),secret:()=>copy(key),
+  retry:async()=>{
+    if(!op||!id)return
+    await request('retry'+query(),{})
+    await order()
+    ($('#o-delivery')||$('h2')).focus()
+  },
   refresh:()=>id?order():inbox(),
   prev:()=>{offset=Math.max(0,offset-30);return inbox()},
   next:()=>{offset+=30;return inbox()}
@@ -217,7 +246,7 @@ root.addEventListener('submit',e=>{
     }else if(form.id==='o-create'){
       if(!data.contact.trim()||!data.brief.trim())throw {status:400}
       let saved
-      try{saved=await request('orders',{...data,channels,consent:!!data.consent},pending)}
+      try{saved=await request('orders',{...data,channels,snapshot:estimate,consent:!!data.consent},pending)}
       catch(err){
         if(!err.status||err.status>=500){
           try{saved=await request('order',null,pending)}
@@ -244,6 +273,7 @@ root.addEventListener('submit',e=>{
 })
 window.addEventListener('pagehide',()=>{
   manual=null;key=id=pending=''
+  estimate=null
   stage.replaceChildren()
   show()
 })

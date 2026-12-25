@@ -19,6 +19,25 @@ const money=(n,u)=>Math.round(n).toLocaleString('ru-RU')+(u==='rub'?' ₽':' €
 const total=(list,short=false)=>[P.money,P.money==='rub'?'eur':'rub'].slice(0,short?1:2).map(u=>t('от ','from ')+money(sum(list,u),u)).join(' / ')
 const price=short=>total([...current(),...unpriced()],short)
 const text=()=>['RivetMint · '+t('Предварительная смета','Preliminary estimate'),...current().map(c=>c.title+' · '+total([c])+'\n'+c.brief),...unpriced().map(s=>labels[s.group]+' · '+s.title+' · '+total([s])+'\n'+s.scope),P.chosen().length?t('Всего ','Total ')+price():'','https://discord.gg/U5yGSvmCv'].filter(Boolean).join('\n\n')
+function orderSnapshot(){
+ const items=[]
+ const add=(line,group,term)=>items.push({
+  name:line.name,direction:labels[group],qty:line.qty,rub:line.rub,eur:line.eur,term:String(term||t('Уточняется','To be confirmed'))
+ })
+ for(const c of current()){
+  // Older saved projects only have a configured total.
+  if(Array.isArray(c.lines)&&c.lines.length&&sum(c.lines,'rub')===c.rub&&sum(c.lines,'eur')===c.eur){
+   for(const line of c.lines)add(line,c.group,c.days)
+  }else add({name:c.title,qty:1,rub:c.rub,eur:c.eur},c.group,c.days)
+ }
+ for(const s of unpriced()){
+  add({name:s.title,qty:1,rub:s.rub,eur:s.eur},s.group,s.days?s.days+t(' раб. дн.',' working days'):'')
+ }
+ const rub=sum(items,'rub'),eur=sum(items,'eur')
+ const valid=n=>Number.isFinite(n)&&n>=0
+ if(!valid(rub)||!valid(eur)||items.some(i=>!valid(i.rub)||!valid(i.eur)||!Number.isInteger(i.qty)||i.qty<1||typeof i.name!=='string'||!i.direction))throw Error('Invalid estimate')
+ return {lang:t('ru','en'),items,rub,eur}
+}
 const editURL=g=>cfg+'?area='+g+'&edit=1'
 let toastTimer
 function say(msg){
@@ -87,7 +106,7 @@ function art(p){
  }
  return `<svg viewBox="0 0 110 94" class="v8-artpack" aria-hidden="true">${cubes}</svg>`
 }
-window.RM8={accept,text,price,panel,refresh,art,configured:g=>current().some(c=>c.group===g),edit:params.get('edit')==='1'?configs[params.get('area')||'mc']:null}
+window.RM8={accept,orderSnapshot,text,price,panel,refresh,art,configured:g=>current().some(c=>c.group===g),edit:params.get('edit')==='1'?configs[params.get('area')||'mc']:null}
 const item=s=>`<div class="rm-row"><a href="${s.href}"><span><small>${labels[s.group]}</small><b>${s.title}</b></span><strong>${total([s],true)}</strong></a>${favbtn(s.key)}${addbtn(s)}</div>`
 function compare(){
  const select=(k,i)=>`<select data-cmp="${i}" aria-label="${t('Услуга','Service')} ${i+1}">${groups.map(g=>`<optgroup label="${labels[g]}">${P.items.filter(s=>s.group===g).map(s=>`<option value="${s.key}" ${k===s.key?'selected':''} ${pair[1-i]===s.key?'disabled':''}>${s.title}</option>`).join('')}</optgroup>`).join('')}</select>`

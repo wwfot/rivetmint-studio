@@ -23,8 +23,7 @@
  [t('IT-проект','Tech product'),'ux apps qa technical',t('Сначала проверьте сценарий на прототипе. Затем соберите первую рабочую версию и протестируйте её.','Validate a user flow on a prototype, then build and test your first working version.')],
  [t('Другая сфера','Another industry'),'brand landing crm audit',t('Выберите задачу, с которой хотите начать. В описании укажите, кто и как будет пользоваться продуктом.','Choose a starting point and tell us who will use your product and how.')]
  ]
- const bizDays={brand:5,ux:4,creative:1,slides:3,landing:5,web:10,shop:13,apps:14,portal:8,crm:4,dashboard:5,booking:3,bot:4,automation:4,integrations:6,audit:3,technical:3,security:4,qa:2,seo:4,support:1}
- const rates=mc?window.minecraftRates:window.businessServices.map(s=>({...s,days:bizDays[s.id],name:s[ru?'ru':'en'].name,scope:s[ru?'ru':'en'].base}))
+ const rates=mc?window.minecraftRates:window.businessServices.map(s=>({...s,name:s[ru?'ru':'en'].name,scope:s[ru?'ru':'en'].base}))
  const byId=new Map(rates.map(x=>[x.id,x]))
  const sectorNotes=[
  t('Меню выводим на сайте. Для брони уточним, как вести столики и интервалы. В CRM удобно отделить банкеты от обычных броней.','Use a landing page for the menu. Table inventory and time slots need checking before setup. A CRM keeps event inquiries separate.'),
@@ -205,6 +204,7 @@
   const q=quote()
   if(!q.list.length)return
   const obj={group:area,ids:q.list.map(s=>s.id),title:mc?'Minecraft · '+modes[state.mode]:sectors[state.sector][0],brief:brief(q),rub:q.rub,eur:q.eur,days:q.days,state:{...JSON.parse(JSON.stringify(state)),notes,custom:state.mode===4?custom:''}}
+  obj.lines=q.list.map(({name,n,rub,eur})=>({name,qty:n,rub,eur}))
   if(window.RM8?.accept)window.RM8.accept(obj)
   else {
    window.rmStore.replace(area,obj.ids,'config')

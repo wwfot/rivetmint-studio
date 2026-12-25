@@ -357,3 +357,8 @@ window.businessServices = [
     }
   }
 ];
+
+;(()=>{
+ const bizDays={brand:5,ux:4,creative:1,slides:3,landing:5,web:10,shop:13,apps:14,portal:8,crm:4,dashboard:5,booking:3,bot:4,automation:4,integrations:6,audit:3,technical:3,security:4,qa:2,seo:4,support:1}
+ for(const service of window.businessServices)service.days=bizDays[service.id]
+})()
