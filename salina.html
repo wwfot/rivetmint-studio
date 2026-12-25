@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Salina — ресторан сицилийской кухни</title><meta name="description" content="Меню островной Сицилии и выбор столика с видом на море. Интерактивный проект ресторана от RivetMint."><meta name="theme-color" content="#39261a">
+<meta property="og:title" content="Salina — ресторан сицилийской кухни"><meta property="og:description" content="Меню островной Сицилии и выбор столика с видом на море. Интерактивный проект ресторана от RivetMint."><meta property="og:image" content="https://wwfot.github.io/rivetmint-studio/salina/room.webp">
+<link rel="alternate" hreflang="en" href="salina-en.html">
+<link rel="icon" href="salina/sun.svg"><link rel="preload" href="salina/room.webp" as="image">
+<link rel="preload" as="font" type="font/woff" crossorigin href="salina/roman.woff"><link rel="preload" as="font" type="font/woff" crossorigin href="salina/italic.woff">
+<link rel="stylesheet" href="salina/style.css"><script defer src="salina/app.js"></script>
+</head>
+<body id="home">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><path id="si-bag" d="M4 8h16l1 13H3L4 8Zm4 2V6a4 4 0 1 1 8 0v4"/><path id="si-right" d="M2 12h19m-7-7 7 7-7 7"/><path id="si-left" d="M22 12H3m7-7-7 7 7 7"/><path id="si-down" d="M12 3v18m-7-7 7 7 7-7"/><path id="si-go" d="M5 5l14 14m0-14v14H5"/><path id="si-close" d="M5 5l14 14M19 5 5 19"/><path id="si-add" d="M4 12h16M12 4v16"/><path id="si-less" d="M4 12h16"/><path id="si-menu" d="M2 8h20M2 16h20"/><path id="si-check" d="m4 12 5 5L20 6"/><path id="si-download" d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/><path id="si-bin" d="M3 6h18M9 6V3h6v3m-9 0 1 15h10l1-15m-8 4v7m4-7v7"/><path id="si-calendar" d="M3 5h18v16H3ZM7 3v4m10-4v4M3 10h18M7 14h2m4 0h3m-9 3h2"/></defs></svg>
+<a class="skip" href="#menu">Перейти к меню</a>
+<header><div class="wrap bar">
+ <a class="word" href="#home" aria-label="Salina"><img width="46" height="30" src="salina/sun.svg" alt="">SALINA</a>
+ <nav id="nav" aria-label="Навигация"><a href="#menu">Меню</a><a href="#story">О ресторане</a><a href="#visit">Часы работы</a></nav>
+ <div class="actions">
+ <a id="lang" href="salina-en.html" hreflang="en" aria-label="English">EN</a>
+ <button id="bag" aria-haspopup="dialog"><svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#si-bag"/></svg><span id="count">0</span></button>
+ <button class="pill reserve" data-book aria-haspopup="dialog">Выбрать столик</button>
+ <button id="hamburger" aria-controls="nav" aria-expanded="false" aria-label="Навигация"><svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#si-menu"/></svg><svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#si-close"/></svg></button>
+ </div>
+</div></header>
+<main>
+<section class="hero" aria-labelledby="headline">
+ <div class="pictures" aria-hidden="true"><img src="salina/room.webp" alt="" fetchpriority="high" class="visible"><div class="view terrace"></div><div class="view pasta"></div></div>
+ <div class="center">
+ <div class="place">Салина, Италия</div>
+ <h1 id="headline">Вкус <em>Сицилии</em></h1>
+ <p>Свежий улов, паста ручной работы и ужины у моря.</p>
+ <div class="hero-cta"><a class="pill light" href="#menu">Смотреть меню<svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#si-go"/></svg></a><button class="pill reserve" data-book aria-haspopup="dialog">Выбрать столик</button></div>
+ </div>
+ <div class="wrap scroll">
+ <div class="current" aria-live="polite" aria-atomic="true"><span id="n">01</span><i></i><span>03</span><span id="caption">Главный зал</span></div>
+ <div class="arrows"><button id="prev" class="round" aria-label="Предыдущий кадр"><svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#si-left"/></svg></button><button id="next" class="round" aria-label="Следующий кадр"><svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#si-right"/></svg></button></div>
+ </div>
+</section>
+<section class="wrap section" id="menu">
+ <div class="label">La cucina</div><div class="heading"><h2>Меню</h2><button class="text-btn" data-cart><svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#si-bag"/></svg>Корзина <span id="subtotal"></span></button></div>
+ <div class="tabs" role="group" aria-label="Раздел меню"><button data-cat="0" aria-pressed="true">Закуски</button><button data-cat="1" aria-pressed="false">Горячее</button><button data-cat="2" aria-pressed="false">Десерты</button><button data-cat="3" aria-pressed="false">Напитки</button></div>
+ <div class="grid" id="dishes"></div>
+ <noscript>Для просмотра блюд и выбора столика включите JavaScript.</noscript>
+</section>
+<section class="wrap section" id="story">
+ <div class="view pasta" role="img" aria-label="На кухне раскатывают свежую пасту"></div>
+ <div><div class="label">La nostra storia</div>
+ <h2>Остров <em>на вкус</em></h2>
+ <p>Наш день начинается у причала. Оттуда на кухню попадают сибас и осьминог. С соседних склонов привозят лимоны, каперсы и помидоры, которые успели нагреться на солнце.</p>
+ <p>Пасту замешиваем перед обедом. К вечеру в зале зажигают свечи, а с террасы видно, как за последним паромом гаснет свет.</p>
+ <a class="text-btn" href="#visit">Время ужина <svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#si-down"/></svg></a></div>
+</section>
+<section class="visit" id="visit">
+ <div class="view terrace" aria-hidden="true"></div>
+ <div class="wrap"><div class="label">A tavola</div>
+ <h2>За столом <em>у моря</em></h2>
+ <p>Ежедневно &nbsp; 12:00 – 23:00 &nbsp; · &nbsp; Время Сицилии</p>
+ <button class="pill light" data-book aria-haspopup="dialog">Выбрать столик <svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#si-calendar"/></svg></button>
+ <p class="demo">Демонстрационный ресторан. Бронь и заказ остаются на вашем устройстве.</p>
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><a class="word" href="#home" aria-label="Salina"><img width="46" height="30" src="salina/sun.svg" alt="">SALINA</a><a href="portfolio.html#salina"><svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#si-left"/></svg>Портфолио RivetMint</a><a href="#home">Наверх ↑</a></div></footer>
+<dialog id="dish" aria-labelledby="dish-name"><button class="round close" data-close aria-label="Закрыть"><svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#si-close"/></svg></button><div id="dish-body"></div></dialog>
+<dialog id="cart" class="drawer" aria-labelledby="cart-name"><button class="round close" data-close aria-label="Закрыть"><svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#si-close"/></svg></button>
+ <div class="inside"><div class="label">Salina</div><h2 id="cart-name">Корзина</h2>
+ <div id="lines"></div><div id="bill"></div></div>
+</dialog>
+<dialog id="booking" aria-labelledby="booking-name"><button class="round close" data-close aria-label="Закрыть"><svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#si-close"/></svg></button>
+ <div class="inside">
+ <div class="label">Демонстрация · Salina</div>
+ <h2 id="booking-name">Выбор столика</h2>
+ <p class="note">Это пример бронирования. Данные не отправляются в ресторан.</p>
+ <form id="select">
+  <div class="form-row">
+   <label>Дата<input type="date" id="date" required></label>
+   <label>Время<select id="time" required></select></label>
+   <label>Гости<select id="guests"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></label>
+  </div>
+  <div id="hall"><div class="zone">Терраса у моря</div><div id="terrace" class="tables"></div>
+  <div class="zone">Главный зал</div><div id="room" class="tables"></div></div>
+  <div class="key"><span>Свободен</span><span>Выбран</span><span>Недоступен</span></div>
+  <p id="choice" role="status"></p><button class="pill dark" id="review" type="submit" disabled>Проверить детали <svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#si-right"/></svg></button>
+ </form>
+ <div id="summary" hidden></div></div>
+</dialog>
+<div id="toast" role="status"></div>
+</body></html>
