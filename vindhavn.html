@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vindhavn — карта северного архипелага</title><meta name="description" content="Исследуйте пять островов, соберите морской маршрут и поделитесь им с друзьями. Собственный проект RivetMint для Minecraft."><meta name="theme-color" content="#081b2b">
+<meta property="og:title" content="Vindhavn — карта северного архипелага"><meta property="og:description" content="Исследуйте пять островов, соберите морской маршрут и поделитесь им с друзьями. Собственный проект RivetMint для Minecraft.">
+<meta property="og:image" content="https://wwfot.github.io/rivetmint-studio/vindhavn/day.webp">
+<link rel="alternate" hreflang="en" href="vindhavn-en.html">
+<link rel="icon" href="vindhavn/ship.svg"><link rel="preload" href="vindhavn/day.webp" as="image">
+<link rel="preload" href="assets/Manrope.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="vindhavn/site.css"><script defer src="vindhavn/site.js"></script>
+</head>
+<body id="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="i-map" d="m3 5 6-2 6 3 6-2v15l-6 2-6-3-6 2z M9 3v15m6-12v15"/><path id="i-route" d="M5 13a3 3 0 1 0 .1 0M19 5a3 3 0 1 0 .1 0M5 19h12a3 3 0 1 0 0-6H8a2.5 2.5 0 0 1 0-5h8"/><path id="i-book" d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/><path id="i-world" d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2c-5 5-5 15 0 20 5-5 5-15 0-20"/><path id="i-menu" d="M3 6h18M3 12h18M3 18h18"/><path id="i-x" d="m5 5 14 14M5 19 19 5"/><path id="i-pin" d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13ZM15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/><path id="i-arrow" d="M3 12h18M14 5l7 7-7 7"/><path id="i-back" d="M21 12H3M10 5l-7 7 7 7"/><path id="i-sun" d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/><path id="i-moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/><path id="i-plus" d="M5 12h14M12 5v14"/><path id="i-check" d="m4 12 6 6L20 6"/><path id="i-share" d="M9 15l6-6M7 12l-2 2a4 4 0 1 0 5 5l2-2M12 7l2-2a4 4 0 1 1 5 5l-2 2"/><path id="i-up" d="M12 20V4m-7 7 7-7 7 7"/><path id="i-down" d="M12 4v16m-7-7 7 7 7-7"/></defs></svg>
+<a class="skip" href="#map">К карте</a>
+<header><div class="wrap bar">
+ <a class="brand" href="#home"><img src="vindhavn/ship.svg" width="46" height="44" alt="">Vindhavn</a>
+ <nav id="nav" aria-label="Разделы"><a href="#home">Главная</a><a href="#map">Карта мира</a><a href="#guide">Путеводитель</a><a href="#rules">Правила</a></nav>
+ <div class="controls">
+ <a id="language" href="vindhavn-en.html" hreflang="en" aria-label="English"><svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#i-world"/></svg>EN</a>
+ <button class="edge" id="route" aria-haspopup="dialog"><svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#i-route"/></svg><span>Мой маршрут</span><b hidden></b></button>
+ <button id="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#i-menu"/></svg><svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#i-x"/></svg></button>
+ </div>
+</div></header>
+<main>
+<section class="hero" aria-labelledby="name">
+ <div class="scenery"><img src="vindhavn/day.webp" fetchpriority="high" alt=""><img id="evening" alt=""></div>
+ <div class="wrap mast">
+  <div class="copy">
+   <div class="eyebrow"><span class="star"></span>Minecraft <i></i> Java Edition</div>
+   <h1 id="name"><img src="vindhavn/title.svg" width="685" height="130" alt="Vindhavn"></h1>
+   <p>Северный архипелаг для совместного выживания. Выберите острова и проложите свой морской путь.</p>
+   <div class="actions"><a href="#map" class="gold"><svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#i-map"/></svg>Открыть карту</a><button class="ghost" id="about" aria-haspopup="dialog"><svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#i-book"/></svg>О проекте</button></div>
+  </div>
+  <div class="horizon">
+   <a class="position" href="#map" id="beacon"><svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#i-pin"/></svg><span>Гавань маяка</span><small>X 0 &nbsp; Z 0</small></a>
+   <button id="light" aria-pressed="false" aria-label="Ночной вид"><span><svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#i-sun"/></svg>День</span><span><svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#i-moon"/></svg>Ночь</span></button>
+  </div>
+ </div>
+</section>
+<section class="wrap block" id="map">
+ <div class="cap">Атлас архипелага</div>
+ <h2>Карта мира</h2>
+ <p class="lead">Выберите метку на карте, чтобы узнать об острове и добавить его в маршрут.</p>
+ <div class="atlas">
+  <div class="map" role="group" aria-label="Острова">
+   <img src="vindhavn/chart.webp" width="1536" height="1024" loading="lazy" alt="Гавань в центре, лес и луга на западе, лёд и вулкан на востоке.">
+   <svg id="path" viewBox="0 0 1536 1024" aria-hidden="true"><polyline/></svg>
+   <button class="pin" data-island="0" style="left:49%;top:47%" aria-label="Гавань маяка" title="Гавань маяка"><span>1</span></button><button class="pin" data-island="1" style="left:19%;top:23%" aria-label="Хвойная бухта" title="Хвойная бухта"><span>2</span></button><button class="pin" data-island="2" style="left:21%;top:73%" aria-label="Медовый луг" title="Медовый луг"><span>3</span></button><button class="pin" data-island="3" style="left:80%;top:22%" aria-label="Ледяной дозор" title="Ледяной дозор"><span>4</span></button><button class="pin" data-island="4" style="left:80%;top:74%" aria-label="Пепельная кузня" title="Пепельная кузня"><span>5</span></button>
+  </div>
+  <div class="info">
+   <div aria-live="polite"><small id="biome"></small><h3 id="island"></h3><div id="coords"></div><p id="story"></p><strong id="supply"></strong></div>
+   <div class="stack"><button id="add" class="gold" aria-pressed="false"></button><button id="edit" aria-haspopup="dialog"><svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#i-route"/></svg><span></span><svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button></div>
+  </div>
+ </div>
+ <noscript>Включите JavaScript для работы с картой и маршрутами.</noscript>
+</section>
+<section class="wrap block" id="guide">
+ <div class="cap">Путеводитель</div>
+ <h2>Куда отправиться?</h2>
+ <div class="trips"><article><div class="scene scene0" role="img" aria-label="Лесопилка"></div>
+ <div><small>3 острова</small>
+ <h3>Первый рейс</h3><p>От маяка к лесопилке и фермерскому рынку. Здесь можно пополнить запасы перед большим походом.</p><button data-trip="0">Посмотреть маршрут<svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button></div></article><article><div class="scene scene1" role="img" aria-label="Ледяная башня"></div>
+ <div><small>3 острова</small>
+ <h3>За северным льдом</h3><p>Отправьтесь от кузницы за синим льдом. С вершины дозорной башни виден путь домой.</p><button data-trip="1">Посмотреть маршрут<svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button></div></article><article><div class="scene scene2" role="img" aria-label="Вулканическая кузница"></div>
+ <div><small>5 островов</small>
+ <h3>Кольцо архипелага</h3><p>Посетите все пять островов. Сначала наберите провизию на западе, затем пройдите восточные проливы.</p><button data-trip="2">Посмотреть маршрут<svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button></div></article></div>
+</section>
+<section class="wrap block" id="rules"><div><div class="cap">Кодекс островов</div><h2>Правила мира</h2></div><div><details><summary>Стройте с разрешения соседей<svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#i-plus"/></svg></summary><p>Увидели чужой дом или пристань? Спросите владельца, прежде чем строить рядом. Оставляйте свободный проход к общим причалам.</p></details><details><summary>Договаривайтесь о сражениях<svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#i-plus"/></svg></summary><p>Поединок начинается только с согласия обоих игроков. В гавани маяка и на рынке оружие остаётся в ножнах.</p></details><details><summary>Берегите общие ресурсы<svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#i-plus"/></svg></summary><p>После рубки сажайте деревья, а после сбора урожая засевайте поля. Не забирайте вещи из чужих сундуков.</p></details><details><summary>Играйте честно<svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#i-plus"/></svg></summary><p>Не используйте читы и дублирование предметов. Если нашли ошибку, не распространяйте её и сообщите о ней команде.</p></details></div></section>
+</main>
+<footer><div class="wrap">
+ <a class="brand" href="#home"><img src="vindhavn/ship.svg" width="46" height="44" alt="">Vindhavn</a><a class="return" href="portfolio.html"><svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#i-back"/></svg>Портфолио RivetMint</a>
+ <p>Vindhavn — концепт сайта Minecraft-сервера от RivetMint. Игровой сервер не запущен. Проект не связан с Mojang или Microsoft и не одобрен ими.</p>
+</div></footer>
+<dialog id="intro" aria-labelledby="intro-title"><button class="close" aria-label="Закрыть" data-close><svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#i-x"/></svg></button><div class="cap">Проект RivetMint</div><h2 id="intro-title">Vindhavn</h2>
+<p>Маяк в центре архипелага виден с четырёх островов. На западе меняют древесину на хлеб, на востоке добывают лёд и плавят железо. Между ними ходят корабли игроков.</p>
+<p>Это концепт сайта для Minecraft Java Edition. Игровой сервер не запущен, адреса для входа пока нет. Карту и планировщик можно использовать прямо здесь.</p>
+<a class="gold" href="#map" data-close><svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#i-map"/></svg>К карте</a>
+<a class="return" href="portfolio.html">О работе студии<svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a></dialog>
+<dialog id="plan" aria-labelledby="plan-title"><button class="close" aria-label="Закрыть" data-close><svg aria-hidden="true" class="i" viewBox="0 0 24 24"><use href="#i-x"/></svg></button>
+ <div class="cap">Судовой журнал</div><h2 id="plan-title"></h2>
+ <p id="summary"></p><ol></ol>
+ <p id="change" role="status"></p><div id="manage"></div>
+ <div id="output" hidden><label for="link">Ссылка на маршрут</label><input id="link" readonly><p role="status"></p></div>
+</dialog>
+</body></html>

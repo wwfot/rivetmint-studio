@@ -190,3 +190,9 @@ article:hover .v8-artpack{transform:translateY(-4px) rotate(4deg)}
  .v8-est #v8-save{grid-template-columns:1fr}
  .v8-est #v8-save button{width:100%}
 }
+/* Keep the longer studio menu on one line at laptop widths. */
+@media(min-width:1181px) and (max-width:1399px){
+ .rm-bar .rm-inside{padding-inline:3vw;gap:12px}
+ .rm-bar .rm-links{gap:14px;font-size:14px}
+ .rm-bar .rm-side{gap:2px}
+}

@@ -3,6 +3,10 @@
 const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)]
 const lang=document.documentElement.lang,ru=lang==='ru',t=(a,b)=>ru?a:b
 const suffix=t('.html','-en.html'),home=t('index.html','en.html'),paths={mc:'minecraft'+suffix,biz:'business'+suffix}
+const portfolio=t('Портфолио','Portfolio')
+const workLink='<a href="portfolio'+suffix+'">'+portfolio+'</a>'
+if(!$('.rm-links a[href^="portfolio"]'))$('.rm-links a[href^="studio"]')?.insertAdjacentHTML('beforebegin',workLink)
+$('.rm-foot a[href^="team"]')?.insertAdjacentHTML('beforebegin',workLink)
 const builder='builder'+suffix,business=t('Бизнес','Business'),names={mc:'Minecraft',biz:business}
 const store=window.rmStore,allLabel=t('Все','All'),project=t('Мой проект','My project'),guide=t('Подобрать услуги','Find services')
 const arrow='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg>'
@@ -85,7 +89,7 @@ function open(id,opener){
    <div class="rm-index">${go('search',tags)}${go('guide',guide)}${nav('packages'+suffix,packs)}${go('project',project+' · '+chosen().length)}</div>
    <div class="rm-shortcuts">${nav('config'+suffix,t('Конфигуратор','Planner'))}${nav('tools'+suffix,'RivetMint Tools')}${nav('desk'+suffix,t('Личный кабинет','Workspace'))}${nav('team'+suffix,t('Команда и условия','Team & terms'))}</div>
    <div class="rm-shortcuts">${nav(builder,t('Конструктор Minecraft','Minecraft builder'))}${nav(paths.biz+'#estimate',t('Смета для бизнеса','Business estimate'))}</div>
-   <div class="rm-index">${nav('studio'+suffix,t('Студия','Studio'))}${nav('studio'+suffix+'#process',t('Как работаем','Process'))}${go('contact',t('Контакты','Contact'))}</div>
+   <div class="rm-index">${nav('portfolio'+suffix,portfolio)}${nav('studio'+suffix,t('Студия','Studio'))}${nav('studio'+suffix+'#process',t('Как работаем','Process'))}${go('contact',t('Контакты','Contact'))}</div>
   </nav>`)
  }
  if(id==='contact')body=pane(t('Обсудить проект','Discuss a project'),`<p>${t('Опишите задачу в Discord или подготовьте бриф. Формы составят текст, который вы сможете проверить и отправить сами.','Message us in Discord or use a brief to prepare the details. Review the text and send it yourself.')}</p><div class="rm-actions">${nav("desk"+suffix+"#orders",t("Заявки и поддержка","Requests and support"))}${discord}${go('project',project)}</div>`+calcLinks())
