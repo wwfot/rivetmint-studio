@@ -1,0 +1,47 @@
+#architect{scroll-margin-top:calc(var(--rmbar) + 10px);margin-top:24px;padding:clamp(22px,3.8vw,78px);background:#edf5fb;color:#101d2a;border-radius:26px}
+.ar-start,.ar-split{display:grid;grid-template-columns: .9fr 1.1fr;gap:5vw;align-items:start}
+.ar-start h2{margin:24px 0 16px}
+#architect p,#architect small,#architect output,.ar-doc{color:#40596e;line-height:1.55;display:block;font-size:clamp(15px,1.18vw,22px)}
+#architect small{margin-top:12px;font-size:clamp(14px,1vw,20px)}
+#architect form{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}
+#architect form label{font-size:clamp(18px,1.45vw,27px);font-weight:750}
+#architect form>:nth-child(n+3){grid-column:1/-1}
+#architect :is(textarea,select){background:white;border:1px solid #c1d5e5;font:inherit;letter-spacing:inherit;border-radius:12px;padding:10px 12px;color:inherit;min-height:44px}
+#architect textarea{width:100%;padding:16px;resize:vertical;font-size:max(16px,1.2vw)}
+.ar-ex{display:flex;align-items:center;gap:12px;font-size:15px}
+#architect .ar-ex button{color:#1769ad;text-decoration:underline;text-underline-offset:4px}
+.ar-result{scroll-margin-top:calc(var(--rmbar) + 18px);border-top:1px solid #b7cde0;margin-top:30px;padding-top:28px}
+.ar-result h3{font-size:clamp(26px,2.4vw,48px);letter-spacing:-.05em;outline:none}
+.ar-options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+#architect .ar-options button{background:#fff;display:grid;justify-content:start;padding:18px;text-align:left;border-radius:14px;gap:4px}
+#architect .ar-options [aria-pressed=true]{background:#132437;color:white}
+#architect .ar-options [aria-pressed=true] small{color:#b4dbff}
+.ar-options span,.ar-total strong{font-size:clamp(20px,1.75vw,32px);font-weight:780;letter-spacing:-.045em}
+#architect .ar-limit{max-width:90ch;margin:16px 0 28px}
+.ar-split{grid-template-columns:1.1fr .9fr;gap:3vw}
+.ar-items label{display:grid;grid-template-columns:24px 1fr auto;gap:4px 10px;align-items:center;padding:16px 0;cursor:pointer;border-top:1px solid #c5d6e5}
+.ar-items input{width:20px;height:20px;margin:0;accent-color:#1769ad}
+.ar-items span{white-space:nowrap}
+#architect .ar-items small{grid-column:2/-1;margin:0}
+.ar-add{width:100%}
+.ar-total{display:grid;padding:clamp(18px,2vw,40px);gap:12px;background:white;border-radius:18px}
+#architect .ar-total summary{display:flex;justify-content:space-between;font-size:18px}
+.ar-total summary:after{content:'+'}
+.ar-total details[open] summary:after{content:'−'}
+.ar-doc{white-space:pre-line}
+#architect .ar-total small{margin:0}
+#architect :disabled{opacity:.5;cursor:default}
+#architect :focus-visible:not(h3){outline:3px solid #dc791b;outline-offset:3px}
+#architect output:empty,.ar-save:empty{display:none!important}
+#architect .rm-primary{font-size:16px;text-align:center;padding:16px}
+@media(max-width:900px){
+ .ar-start,.ar-split{grid-template-columns:100%;gap:22px}
+ #architect{padding:20px 14px}
+ .ar-start h2{margin:15px 0}
+ #architect form{font-size:15px}
+ .ar-options{grid-template-columns:100%;gap:6px}
+ #architect .ar-options button{display:flex;justify-content:space-between;padding:12px;font-size:15px}
+ #architect .ar-options small{display:none}
+ .ar-options span{font-size:16px}
+ .ar-items label{font-size:15px;column-gap:5px}
+}
