@@ -269,7 +269,8 @@ function preview(){
  $('#ms-next').disabled=!valid||rows.length===1
  $('#undo').disabled=!history.length
  $('#ms-name').textContent=$('#mt').value
- paintChest();grid.replaceChildren();drawVariants()
+ $('#ms-name').dataset.label=$('#mt').value
+ paintChest();grid.replaceChildren();drawVariants();window.refreshGameText?.()
  ;[...$('#themes').children].forEach((b,i)=>b.setAttribute('aria-pressed',theme===i))
  for(const b of $('#tools').children)b.setAttribute('aria-pressed',tool===b.dataset.tool)
  const seconds=Math.floor(Date.now()/1000),round=Math.floor(seconds/(60*(minutes||1)))+offset
@@ -340,6 +341,11 @@ function showTrader(){
  for(const el of document.querySelectorAll('.chat-sample div'))el.firstChild.textContent=(el.id==='npc-label'?'':'✦ ')+name
  $('#npc-soon').hidden=interval<=1||!alerts.value||alerts.value==='off'
  $('#npc-done').hidden=alerts.value==='off'
+ const templates=npcDefaults[ru?'ru':'en']
+ for(const [id,key,time] of [['label','label','00:00:59'],['soon','soon','00:01:00'],['done','updated',duration]]){
+  $('#npc-'+id).dataset.line=templates[key].replace('{name}',name).replace('{time}',time).replace('{accent}','&6&l')
+ }
+ window.refreshGameText?.()
 }
 $('#npc-copy').onclick=async()=>{
  const code=$('#npc-code')

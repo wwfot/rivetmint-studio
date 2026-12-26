@@ -162,3 +162,13 @@
  .ms #recipes button{padding:5px 8px;font-size:13px}
  .ms #designer .rm-primary{width:100%;justify-content:center}
 }
+.ms .chat-sample,.ms .chat-sample *{letter-spacing:normal;-webkit-text-stroke:0}
+.ms .chat-sample b,.ms .chat-sample strong{-webkit-text-stroke:0;white-space:nowrap}
+.ms .game-type{display:block;max-width:100%;height:auto;image-rendering:pixelated}
+.ms .mc-copy{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.vanilla-text #npc-label .game-type{margin:auto}
+.vanilla-text .ms .ms-screen #ms-name{top:1.7cqw}
+.vanilla-text .ms .ms-screen .bag{top:calc((17 + 18 * var(--rows)) * 100cqw / 176)}
+.vanilla-text .ms #npc .chat-sample{padding:14px 12px}
+.vanilla-text .ms #npc .chat-sample div+div{margin-top:12px}
+.vanilla-text .ms #npc-done{border-top:1px solid #ffffff20;padding-top:10px}
