@@ -18,7 +18,7 @@ function draw(focus){
  list.replaceChildren()
  rows.forEach((row,n)=>{
   const div=document.createElement('div')
-  div.className='ms-row'
+  div.className='ms-row';div.dataset.art=row.i
   div.innerHTML='<select></select><input type="number" required min="1" max="1000000"><button type="button">↑</button><button type="button">×</button>'
   const [select,input,up,remove]=div.children
   names.forEach((name,i)=>{
@@ -92,7 +92,8 @@ function sprite(id){
 }
 const texNames={I:'item/clock_00',X:'item/barrier',A:'block/orange_stained_glass',B:'block/light_blue_stained_glass',G:'block/lime_stained_glass',K:'block/black_stained_glass'}
 const blockIds=['OAK_LOG','COBBLESTONE','PUMPKIN']
-goods.forEach(([id],i)=>texNames[i]=(blockIds.includes(id)?'block/':'item/')+id.toLowerCase())
+goods.forEach(([id],i)=>texNames[i]=(blockIds.includes(id)?'block/':'item/')+id.toLowerCase()+(id==='PUMPKIN'?'_side':''))
+const topTexture=name=>name.replace(/_side$/,'')+'_top'
 const base='gui/container/generic_54'
 let images=new Map()
 const chest=$('.ms-screen'),bg=document.createElement('canvas')
@@ -123,7 +124,7 @@ function paintChest(){
 function picture(id){
  const name=texNames[id],image=images.get(name)
  if(!image)return typeof id==='string'&&id!=='I'&&id!=='X'?null:sprite(id)
- const c=document.createElement('canvas'),s=Math.min(image.width,128),g=c.getContext('2d')
+ const c=document.createElement('canvas'),s=name.startsWith('block/')&&typeof id==='number'?64:16,g=c.getContext('2d')
  c.width=c.height=s
  g.imageSmoothingEnabled=false
  if(typeof id==='number'&&name.startsWith('block/')){
@@ -131,32 +132,58 @@ function picture(id){
    g.setTransform(...map);g.drawImage(tex,0,0,s,s)
    g.fillStyle='rgba(0,0,0,'+shade+')';g.fillRect(0,0,s,s)
   }
-  face([.44,.22,-.44,.22,s*.5,0],images.get(name+'_top')||image,0)
+  face([.44,.22,-.44,.22,s*.5,0],images.get(topTexture(name))||image,0)
   face([.44,.22,0,.54,s*.06,s*.22],image,.17)
   face([.44,-.22,0,.54,s*.5,s*.44],image,.34)
  }else g.drawImage(image,0,0,s,s)
  return c
 }
-const loadStatus=$('#art-note'),picker=$('#art-file')
-function setArt(map){
- images.forEach(bitmap=>bitmap.close())
- images=map
- $('#art-reset').hidden=!images.size
- loadStatus.textContent=images.size?(images.has(base)?t('Сундук из файла. ','Chest loaded. '):t('Встроенный сундук. ','Built-in chest. '))+t('Текстуры из файла: ','Textures loaded: ')+Object.values(texNames).filter(n=>images.has(n)).length+'/'+Object.keys(texNames).length:t('Встроенные значки','Built-in icons')
- draw()
+// Use versioned, externally hosted images for browser preview only.
+// Refresh just the canvases so delayed images cannot reset edits or keyboard focus.
+const roots=[
+ 'https://assets.mcasset.cloud/1.21.4',
+ 'https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.4'
+]
+function requestImage(url){
+ return new Promise((resolve,reject)=>{
+  const img=new Image()
+  const timer=setTimeout(()=>{img.src='';reject()},5500)
+  img.crossOrigin='anonymous'
+  img.referrerPolicy='no-referrer'
+  img.onload=()=>{clearTimeout(timer);resolve(img)}
+  img.onerror=()=>{clearTimeout(timer);reject()}
+  img.src=url
+ })
 }
-picker.onchange=async()=>{
- const file=picker.files[0]
- if(!file)return
- picker.disabled=true;loadStatus.textContent=t('Чтение текстур…','Reading textures…')
- try{
-  setArt(await window.readChestArt(file,new Set([base,...Object.values(texNames),'block/oak_log_top','block/pumpkin_top'])))
- }catch{
-  loadStatus.textContent=t('Не удалось прочитать текстуры. Выберите клиентский JAR 1.21.4 или ZIP до 256 МБ.','Cannot read textures. Select a 1.21.4 client JAR or a ZIP up to 256 MB.')
- }finally{picker.value='';picker.disabled=false}
+async function loadTexture(path){
+ for(const root of roots){
+  try{
+   const img=await requestImage(root+'/assets/minecraft/textures/'+path+'.png')
+   if(img.naturalWidth!==img.naturalHeight||img.naturalWidth!==(path===base?256:16))continue
+   images.set(path,img)
+   break
+  }catch{ /* Keep the built-in illustration when both hosts are unavailable. */ }
+ }
+ if(!images.has(path))return
+ if(path===base){paintChest();return}
+ for(const node of document.querySelectorAll('[data-art]')){
+  const id=isNaN(+node.dataset.art)?node.dataset.art:+node.dataset.art
+  if(path!==texNames[id]&&path!==topTexture(texNames[id]))continue
+  const canvas=picture(id)
+  if(canvas){
+   node.querySelector('canvas')?.remove()
+   node.prepend(canvas)
+   node.dataset.texture='true'
+  }
+ }
 }
-$('#art-reset').onclick=()=>setArt(new Map())
-
+function loadVanilla(){
+ const paths=new Set([base,texNames.I,texNames.X,texNames.B,texNames.K,...Object.values(texNames),'block/oak_log_top','block/pumpkin_top'])
+ Promise.all([...paths].map(loadTexture)).then(()=>{
+  chest.dataset.vanilla=images.size===paths.size?'complete':'partial'
+  chest.dataset.loaded=images.size
+ })
+}
 const size=$('#size'),count=$('#mn'),grid=$('.ms-items'),tip=$('#slot-tip')
 const themes=[
  [t('Лёд','Ice'),'BK'],[t('Лес','Forest'),'GK'],[t('Янтарь','Amber'),'AK'],[t('Ночь','Night'),'KB'],[t('Чистый','Plain'),'..']
@@ -251,8 +278,9 @@ function preview(){
   let label=role==='.'?t('Пусто','Empty'):tools[role]
   if(role==='T'){
    const item=rows[(round+k++)%rows.length]
-   if(item){cell.append(picture(item.i));label=names[item.i]+' · +'+item.price+t(' за шт.',' each')}
+   if(item){cell.dataset.art=item.i;cell.append(picture(item.i));label=names[item.i]+' · +'+item.price+t(' за шт.',' each')}
   }else if(role!=='.'){
+   cell.dataset.art=role
    const pic=picture(role)
    if(pic){cell.append(pic);cell.dataset.texture='true'}
   }
@@ -281,5 +309,5 @@ form.onsubmit=e=>{
  a.href=URL.createObjectURL(new Blob([yaml],{type:'text/yaml;charset=utf-8'}))
  a.download='config.yml';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
 }
-rebuild();draw()
+rebuild();draw();loadVanilla()
 })()

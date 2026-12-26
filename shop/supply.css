@@ -103,17 +103,12 @@
 .ms-items button:nth-child(9n+5):hover:after,.ms-items button:nth-child(9n+6):hover:after,.ms-items button:nth-child(9n+7):hover:after,.ms-items button:nth-child(9n+8):hover:after,.ms-items button:nth-child(9n):hover:after{left:auto;right:0}
 .ms-row{grid-template-columns:32px minmax(0,1fr) 90px 42px 42px}
 .ms-row canvas{width:100%;image-rendering:pixelated}
-.art-picker{margin-top:22px}
-.art-picker input{padding:9px}
-.art-picker input::file-selector-button{border:0;background:#d6e7ff;padding:7px 10px;color:#114782;border-radius:6px;cursor:pointer;margin-right:8px}
-.art-picker details{border:none;margin:0;padding:8px 0}
-.art-picker summary,.art-picker details p,#art-note{font-size:15px}
-.art-picker code{font-size:13px;overflow-wrap:anywhere}
-#art-note{margin-top:8px;color:#405979}
-#art-reset[hidden]{display:none}
 @media(max-width:600px){
  .ms-row{grid-template-columns:22px minmax(0,1fr) 61px 36px 36px}
  .ms-row button{min-width:0}
  .ms #tools button{min-width:35px}
  .ms-items button:hover:after{display:none}
 }
+
+.ms .ms-credit{font-size:14px;max-width:none}
+.ms .ms-credit a{color:var(--blue)}
