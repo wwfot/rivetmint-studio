@@ -270,6 +270,7 @@ function preview(){
  $('#undo').disabled=!history.length
  $('#ms-name').textContent=$('#mt').value
  $('#ms-name').dataset.label=$('#mt').value
+ if(!valid)testing=false
  paintChest();grid.replaceChildren();drawVariants();showTrader()
  ;[...$('#themes').children].forEach((b,i)=>b.setAttribute('aria-pressed',theme===i))
  for(const b of $('#tools').children)b.setAttribute('aria-pressed',tool===b.dataset.tool)
@@ -277,7 +278,7 @@ function preview(){
  let k=0
  tip.textContent=t('Цена и назначение ячейки появятся здесь','Slot details and prices appear here')
  layout.forEach((role,i)=>{
-  const cell=button(grid,'',()=>edit(i))
+  const cell=button(grid,'',e=>testing?simulate(cell,role,e.shiftKey):edit(i))
   cell.className='pane-'+role
   if(moreGlass[role])cell.style.setProperty('--tile',moreGlass[role][2])
   let label=role==='.'?t('Пусто','Empty'):tools[role]
@@ -293,23 +294,40 @@ function preview(){
   cell.setAttribute('aria-label',hint);cell.dataset.detail=hint
   cell.onpointerenter=cell.onfocus=()=>{tip.textContent=hint}
   cell.setAttribute('aria-pressed',picked===i)
+  if(!'.TIX'.includes(role)&&(motion.value==='wave'||motion.value==='pulse')){
+   cell.classList.add('flash');cell.style.setProperty('--delay',(motion.value==='wave'?i%9*.25:0)+'s')
+  }
+  if(testing){
+   cell.disabled=!['T','I','X'].includes(role)
+   cell.oncontextmenu=e=>{e.preventDefault();simulate(cell,role,true)}
+   return
+  }
   cell.draggable=true
   cell.ondragstart=e=>{drag=i;e.dataTransfer.setData('text/plain',String(i))}
   cell.ondragover=e=>e.preventDefault()
   cell.ondrop=e=>{e.preventDefault();if(drag>=0)swap(drag,i);drag=-1}
   cell.ondragend=()=>{drag=-1}
  })
+ play.disabled=!valid
+ startSim();lineRefresh()
  const end=new Date((round+1)*minutes*60000)
  $('#ms-time').textContent=valid?(offset?t('Предпросмотр +','Preview +')+offset+' · ':t('Сейчас · ','Now · '))+t('до ','until ')+end.toLocaleString(t('ru-RU','en-GB'),{dateStyle:'short',timeStyle:'short'})+(n===rows.length?t('. Меняется только порядок.','. Only the order changes.'):''):''
 }
 $('#ms-next').onclick=()=>{offset=(offset+1)%rows.length;preview()}
-form.oninput=e=>{if(e.target===brief||e.target===traderName||e.target===alerts)return;offset=0;preview()}
+form.oninput=e=>{if(e.target===brief||e.target===traderName||e.target===alerts||e.target===lineKey)return;offset=0;preview()}
+// Escape YAML line separators and C1 controls in all player-editable strings.
+function yamlString(value){
+ return JSON.stringify(value).replace(/[\u007f-\u009f\u2028\u2029]/g,x=>'\\u'+x.charCodeAt(0).toString(16).padStart(4,'0'))
+}
+function shopYaml(){
+ const title=yamlString($('#mt').value.trim())
+ return ['animation: '+JSON.stringify(motion.value),...textYaml(),'language: '+$('#ml').value,'title: '+title,'rotation-minutes: '+Number($('#mi').value),
+ 'layout: "'+layout.join('')+'"','prices:',...rows.map(r=>'  '+goods[r.i][0]+': '+Number(r.price)),...npcYaml()].join('\n')+'\n'
+}
 form.onsubmit=e=>{
  e.preventDefault();preview()
  if(form.querySelector('[type=submit]').disabled)return
- const title=JSON.stringify($('#mt').value.trim()).replace(/[\u007f-\u009f\u2028\u2029]/g,x=>'\\u'+x.charCodeAt(0).toString(16).padStart(4,'0'))
- const yaml=['language: '+$('#ml').value,'title: '+title,'rotation-minutes: '+Number($('#mi').value),
- 'layout: "'+layout.join('')+'"','prices:',...rows.map(r=>'  '+goods[r.i][0]+': '+Number(r.price)),...npcYaml()].join('\n')+'\n'
+ const yaml=exportAll()
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([yaml],{type:'text/yaml;charset=utf-8'}))
  a.download='config.yml';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
@@ -317,7 +335,7 @@ form.onsubmit=e=>{
 const traderName=$('#npc-name'),alerts=$('#npc-alerts')
 // Standard Minecraft formatting codes work with MintSupply's ChatColor parser.
 const chatColors=window.mintChatColors={
- '3':'#00aaaa','6':'#ffaa00','7':'#aaaaaa','8':'#555555','9':'#5555ff',
+ '0':'#000000','1':'#0000aa','2':'#00aa00','3':'#00aaaa','4':'#aa0000','5':'#aa00aa','6':'#ffaa00','7':'#aaaaaa','8':'#555555','9':'#5555ff',
  a:'#55ff55',b:'#55ffff',c:'#ff5555',d:'#ff55ff',e:'#ffff55',f:'#ffffff'
 }
 // Pair each pane with a legible highlight for single-colour and dark menus.
@@ -337,12 +355,12 @@ function traderTemplates(){
  const first=active[0]||panes[0]
  const main=first?chatCode(first):'f',fallback=first?textPairs[first][1]:'e'
  const second=active.map(chatCode).find(code=>code!==main)||fallback
- const name='&'+main+'&l',time='&'+second+'&l{time}',command='&'+main+'/supply'
+ const name='&'+main+'&l',time='&'+second+'&l{time}',cmd='&'+main+'{command}'
  function lines(click,soon,updated,next){
   return {
    label:name+'{name} &8┃ '+time+' &8┃ '+name+click,
    soon:name+'✦ {name} &8┃ &f'+soon+' '+time,
-   updated:name+'✦ {name} &8┃ &f&l'+updated+' '+command+' &7· '+next+' '+time
+   updated:name+'✦ {name} &8┃ &f&l'+updated+' '+cmd+' &7· '+next+' '+time
   }
  }
  return {
@@ -353,9 +371,11 @@ function traderTemplates(){
 function fallbackLine(el,line){
  el.replaceChildren()
  let color=chatColors.f,bold=false
- for(const part of line.split(/(&x(?:&[0-9a-f]){6}|&[0-9a-fl])/g)){
+ for(const [index,raw] of line.split(/(&x(?:&[0-9a-f]){6}|&[0-9a-flr])/gi).entries()){
+  const part=index%2?raw.toLowerCase():raw
+  if(part==='&r'){color=chatColors.f;bold=false;continue}
   if(part==='&l'){bold=true;continue}
-  if(part.startsWith('&x')){color='#'+part.slice(2).replaceAll('&','');bold=false;continue}
+  if(index%2&&part.startsWith('&x')){color='#'+part.slice(2).replaceAll('&','');bold=false;continue}
   if(part.startsWith('&')&&chatColors[part[1]]){color=chatColors[part[1]];bold=false;continue}
   if(!part)continue
   const span=document.createElement('span')
@@ -365,26 +385,30 @@ function fallbackLine(el,line){
 }
 function npcYaml(){
  const enabled=alerts.value!=='off'
- const lines=['npc:','  chat: '+enabled,'  warnings: ['+(enabled?alerts.value:'')+']']
- for(const [lang,entries] of Object.entries(traderTemplates())){
+ const lines=['npc:','  name: '+JSON.stringify(cleanName()),'  chat: '+enabled,'  warnings: ['+(enabled?alerts.value:'')+']']
+ for(const [lang,entries] of Object.entries(activeTemplates())){
   lines.push('  '+lang+':')
-  for(const [key,value] of Object.entries(entries))lines.push('    '+key+': '+JSON.stringify(value))
+  for(const [key,value] of Object.entries(entries))lines.push('    '+key+': '+yamlString(value))
  }
  return lines
 }
+function cleanName(){
+ return traderName.value.replace(/[^\p{L}\p{N} _.-]/gu,'').trim()||(lang()==='ru'?'Скупщик':'Trader')
+}
 function showTrader(){
+ syncPicker()
  const ru=$('#ml').value==='ru'
- const name=traderName.value.replace(/[^\p{L}\p{N} _.-]/gu,'').trim()||(ru?'Скупщик':'Trader')
+ const name=cleanName()
  const interval=Math.min(10080,Math.max(1,Math.floor(+$('#mi').value||1)))
  const duration=[Math.floor(interval/60),interval%60,0].map(x=>String(x).padStart(2,'0')).join(':')
- $('#npc-code').textContent='/supply npc create '+name
+ $('#npc-code').textContent=command()+' npc create '+name
  $('#npc-copy').textContent=t('Копировать','Copy')
  $('#npc-soon').hidden=interval<=1||!alerts.value||alerts.value==='off'
  $('#npc-done').hidden=alerts.value==='off'
- const templates=traderTemplates()[ru?'ru':'en']
+ const templates=activeTemplates()[ru?'ru':'en']
  for(const [id,key,time] of [['label','label','00:00:59'],['soon','soon','00:01:00'],['done','updated',duration]]){
   const el=$('#npc-'+id)
-  el.dataset.line=templates[key].replace('{name}',name).replace('{time}',time)
+  el.dataset.line=templates[key].replaceAll('{name}',()=>name).replaceAll('{time}',time).replaceAll('{accent}','&6&l')
   if(!window.refreshGameText)fallbackLine(el,el.dataset.line)
  }
  window.refreshGameText?.()
@@ -394,7 +418,7 @@ $('#npc-copy').onclick=async()=>{
  try{await navigator.clipboard.writeText(code.textContent);$('#npc-copy').textContent=t('Скопировано','Copied')}
  catch{const range=document.createRange();range.selectNodeContents(code);getSelection().removeAllRanges();getSelection().addRange(range);$('#npc-copy').textContent=t('Выделено','Selected')}
 }
-for(const field of [traderName,alerts])field.addEventListener('input',showTrader)
+for(const field of [traderName,alerts])field.addEventListener('input',()=>{showTrader();linePreview()})
 const brief=$('#brief'),variants=$('#variants'),note=$('#design-note')
 const prompts=[
  [t('Рубин','Ruby'),t('Хочу большое меню, с красным цветом, с тёмными акцентами','I want a large red menu with dark accents')],
@@ -456,8 +480,215 @@ function generate(){
 }
 $('#make-design').onclick=generate
 brief.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();generate()}}
+// Each inactive shop keeps its validated export alongside its editable state.
+const shops=new Map([['main',null]]),picker=$('#shops'),motion=$('#motion')
+let shop='main',edits={},testing=false,selected=null,qty=1,balance=0,stock={},receipt=''
+const command=()=>'/supply'+(shop==='main'?'':' '+shop)
+const fields=['mt','ml','mi','npc-name','npc-alerts','motion','brief']
+function capture(){
+ const values=Object.fromEntries(fields.map(id=>[id,$('#'+id).value]))
+ return structuredClone({values,layout,theme,rows,edits,history,yaml:shopYaml()})
+}
+function syncPicker(){
+ const title=shop+' · '+cleanName()
+ picker.selectedOptions[0].textContent=title
+ $('#open-shop').textContent=command()
+ $('#duplicate').disabled=shops.size>=12
+ $('#remove-shop').hidden=shop==='main'
+}
+function switchShop(id){
+ shop=id
+ const state=structuredClone(shops.get(id))
+ for(const field of fields)$('#'+field).value=state.values[field]
+ rows.splice(0,rows.length,...state.rows)
+ layout=state.layout;theme=state.theme;history=state.history;edits=state.edits
+ tool='move';drag=-1;variants.replaceChildren();note.textContent=''
+ picker.value=id;testing=false;syncPicker();restore();draw()
+}
+function canLeave(){
+ if(!form.reportValidity()||$('#ms-form [type=submit]').disabled){
+  picker.value=shop
+  if(form.checkValidity())$('.ms [role=alert]').scrollIntoView({block:'center'})
+  return false
+ }
+ shops.set(shop,capture())
+ return true
+}
+picker.add(new Option('main','main'))
+picker.onchange=()=>{if(canLeave())switchShop(picker.value)}
+$('#duplicate').onclick=()=>{
+ if(!canLeave())return
+ let n=2
+ while(shops.has('shop'+n))n++
+ const id='shop'+n,copy=capture()
+ copy.values['npc-name']=copy.values['npc-name'].slice(0,27)+' '+n
+ copy.history=[]
+ shops.set(id,copy);picker.add(new Option(id,id));switchShop(id)
+}
+$('#remove-shop').onclick=()=>{
+ if(shop==='main'||!confirm(t('Удалить копию из конфига? Перед заменой конфига удалите её NPC в игре командой ','Delete this copy? Before replacing the config remove its NPC in game with ')+command()+' npc remove'))return
+ shops.delete(shop);picker.remove(picker.selectedIndex);switchShop('main')
+}
+function exportAll(){
+ shops.set(shop,capture())
+ let yaml=shops.get('main').yaml
+ if(shops.size>1)yaml+='shops:\n'
+ for(const [id,state] of shops)if(id!=='main'){
+  yaml+='  '+id+':\n'+state.yaml.trimEnd().split('\n').map(l=>'    '+l).join('\n')+'\n'
+ }
+ return yaml
+}
+
+const lineKey=$('#line-key'),lineValue=$('#line-value'),messages=window.mintMessages
+const lang=()=>$('#ml').value
+const npcKeys=['label','soon','updated']
+const sampleNames=[t('Имя над NPC','NPC label'),t('Предупреждение','Warning'),t('Смена товаров','Rotation')]
+const labelText=(s)=>s.replace(/&x(?:&[a-f0-9]){6}|&[0-9a-flr]/gi,'')
+function baseLine(key){
+ return npcKeys.includes(key)?traderTemplates()[lang()][key]:messages[key][lang()==='ru'?0:1]
+}
+function custom(key){return edits[lang()]?.[key]||baseLine(key)}
+function activeTemplates(){
+ const templates=traderTemplates()
+ for(const language of ['ru','en'])for(const key of npcKeys)
+  templates[language][key]=(edits[language]?.[key]||templates[language][key]).replaceAll('{command}',command())
+ return templates
+}
+function textYaml(){
+ const entries=Object.entries(edits[lang()]||{}).filter(([k])=>Object.hasOwn(messages,k))
+ return entries.length?['texts:',...entries.map(([key,value])=>'  '+key+': '+yamlString(value))]:[]
+}
+function linePreview(){
+ const key=lineKey.value
+ const sample=custom(key).replaceAll('{name}',cleanName()).replaceAll('{time}','00:04:59').replaceAll('{command}',command()).replaceAll('{accent}','&f&l')
+  .replaceAll('{price}','12').replaceAll('{qty}','10').replaceAll('{sum}','120').replaceAll('{balance}','320')
+ fallbackLine($('#sample-line'),sample)
+}
+function lineRefresh(){
+ const current=lineKey.value||'label'
+ lineKey.replaceChildren()
+ for(const [i,key] of [...npcKeys,...Object.keys(messages)].entries()){
+  const label=sampleNames[i]||labelText(baseLine(key))
+  lineKey.add(new Option((edits[lang()]?.[key]?'● ':'')+label,key))
+ }
+ lineKey.value=current
+ lineValue.value=custom(current);lineValue.placeholder=baseLine(current)
+ linePreview()
+}
+lineKey.onchange=lineRefresh
+lineValue.oninput=e=>{
+ e.stopPropagation()
+ const key=lineKey.value,dict=edits[lang()]??={}
+ if(!lineValue.value.trim()||lineValue.value===baseLine(key))delete dict[key]
+ else dict[key]=lineValue.value
+ linePreview();showTrader();if(testing)simView()
+}
+$('#line-reset').onclick=()=>{lineValue.value='';lineValue.dispatchEvent(new Event('input'));lineRefresh()}
+for(const code of ['f','7','c','6','e','a','b','9','d','l']){
+ const b=button($('#ink'),code==='l'?t('Жирный','Bold'):'',()=>{
+  const start=lineValue.selectionStart,end=lineValue.selectionEnd
+  const wrap=start!==end
+  if(lineValue.value.length+(wrap?4:2)>lineValue.maxLength)return
+  lineValue.setRangeText('&'+code+lineValue.value.slice(start,end)+(wrap?'&r':''),start,end,'end');lineValue.focus()
+  lineValue.dispatchEvent(new Event('input'))
+ })
+ if(code!=='l')b.style.background=chatColors[code]
+ b.title='&'+code;b.setAttribute('aria-label',b.textContent||b.title)
+}
+
+// No real currency or server calls. Model plain item counts and the plugin's quantity bounds.
+const sim=$('#sim'),play=$('#try-sale')
+function startSim(){
+ selected=null;qty=1;balance=0;receipt=''
+ stock=Object.fromEntries(goods.map((_,i)=>[i,128]))
+ simView()
+}
+function simBag(){
+ let slot=0
+ const cells=$('.ms-bag').children
+ for(const cell of cells){cell.replaceChildren();delete cell.dataset.art}
+ if(!testing)return
+ for(const b of grid.querySelectorAll('.pane-T')){
+  const id=Number(b.dataset.art)
+  for(let n=stock[id];n>0;n-=64){
+   const cell=cells[slot++]
+   cell.dataset.art=id
+   const label=document.createElement('span')
+   label.textContent=Math.min(64,n)
+   cell.append(picture(id),label)
+  }
+ }
+}
+function stepsFocus(d){sim.querySelector('[data-step="'+d+'"]:not(:disabled)')?.focus({preventScroll:true})}
+function simView(){
+ simBag()
+ sim.hidden=!testing
+ $('.ms-preview').classList.toggle('testing',testing)
+ play.textContent=testing?t('← Редактор','← Edit'):t('▶ Режим игрока','▶ Play test')
+ play.setAttribute('aria-pressed',testing)
+ if(!testing)return
+ sim.replaceChildren()
+ const row=()=>{const div=document.createElement('div');div.className='sim-row';sim.append(div);return div}
+ const say=(parent,line)=>{const el=document.createElement('p');fallbackLine(el,line);parent.append(el)}
+ const header=row()
+ const total=document.createElement('strong')
+ total.textContent=t('Демо · Баланс ','Demo · Balance ')+balance
+ header.append(total);button(header,t('Сброс','Reset'),startSim)
+ for(const cell of grid.children)cell.setAttribute('aria-pressed',!!selected&&cell.dataset.art===String(selected.i))
+ if(receipt)say(sim,receipt)
+ if(!selected){
+  say(sim,t('Выберите товар в сундуке. На старте у вас по 128 шт. каждого ресурса. Продажи учебные.','Pick an item in the chest. You start with 128 of each. No real money is exchanged.'))
+  return
+ }
+ const {i,price}=selected,available=stock[i],amount=qty*Number(price)
+ const detail=row()
+ detail.append(picture(i),document.createTextNode(names[i]+' · '+labelText(custom('available'))+available))
+ say(sim,custom('price').replaceAll('{price}',price))
+ const steps=row()
+ for(const d of [-64,-10,-1,1,10,64]){
+  const b=button(steps,(d>0?'+':'')+d,()=>{qty=Math.min(available,Math.max(1,qty+d));simView();stepsFocus(d)})
+  b.dataset.step=d
+  b.disabled=d>0?qty===available:qty===1
+ }
+ const choices=row()
+ button(choices,labelText(custom('back')),()=>{selected=null;simView()})
+ button(choices,labelText(custom('all'))+available,()=>{qty=available;simView()})
+ const pay=button(row(),labelText(custom('sell'))+qty+' · +'+amount,()=>{
+  if(!testing||!selected||selected.i!==i||qty>stock[i]||qty<1)return
+  stock[i]-=qty;balance+=amount
+  receipt=custom('prefix')+custom('sold').replaceAll('{qty}',qty).replaceAll('{sum}',amount).replaceAll('{balance}',balance)
+  selected=null;simView()
+  chest.scrollIntoView({block:'nearest'})
+ })
+ pay.className='pay'
+}
+function simulate(cell,role,all){
+ receipt='';selected=null
+ if(role==='X'){play.click();return}
+ if(role==='T'){
+  const i=+cell.dataset.art
+  if(!stock[i])receipt=custom('empty')
+  else{selected=rows.find(r=>r.i===i);qty=all?stock[i]:1}
+ }
+ if(role==='I')receipt=custom('funds')+balance
+ simView()
+ if(selected)sim.scrollIntoView({block:'nearest'})
+}
+play.onclick=()=>{
+ if(!testing&&$('#ms-form [type=submit]').disabled){form.reportValidity();return}
+ testing=!testing;preview()
+}
+
+function openDemo(){
+ if(play.disabled){form.reportValidity();$('.ms [role=alert]').scrollIntoView({block:'center'});return}
+ if(!testing)play.click()
+ play.focus({preventScroll:true})
+ $('#player').scrollIntoView({block:'start'})
+}
+$('#start-play').onclick=e=>{e.preventDefault();openDemo()}
 rebuild();draw();loadVanilla()
 if(new URLSearchParams(location.search).get('demo')==='ruby'){
  brief.value=prompts[0][1];generate()
 }
+if(location.hash==='#player')openDemo()
 })()

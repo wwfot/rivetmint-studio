@@ -172,3 +172,61 @@
 .vanilla-text .ms #npc .chat-sample{padding:14px 12px}
 .vanilla-text .ms #npc .chat-sample div+div{margin-top:12px}
 .vanilla-text .ms #npc-done{border-top:1px solid #ffffff20;padding-top:10px}
+
+/* Studio 0.5 */
+.ms .studio-bar,.ms .studio-controls,.ms .sim-row,.ms #ink{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.ms .studio-bar{margin:0 0 24px;padding:18px;border:1px solid #bdd6ed;border-radius:16px;background:#f2f8ff}
+.ms .studio-bar label,.ms .studio-controls label{flex:1;min-width:145px;margin:0;font-size:15px}
+.ms .studio-bar select,.ms .studio-controls select,#copy-editor :is(input,select){display:block;width:100%;max-width:100%;min-width:0;margin:5px 0 0;font:inherit;font-size:16px;background:white;color:#142942;border:1px solid #c1d5e8;border-radius:9px;padding:9px}
+.ms .studio-bar code{overflow-wrap:anywhere;color:#225681}
+.ms .studio-bar p,.ms #copy-editor p,.ms #sim p{flex-basis:100%;margin:4px 0;font-size:15px;line-height:1.45;letter-spacing:normal}
+.ms .studio-controls,.ms .studio-bar{align-items:flex-end}
+.ms .studio-controls{margin-bottom:12px}
+.ms .studio-bar button,.ms #try-sale,.ms #sim button,.ms #copy-editor button{margin:0;border:1px solid #c8d8ed;background:white;color:#142942;border-radius:9px;min-height:42px;padding:8px 12px;font:inherit;font-size:15px;font-weight:650;cursor:pointer}
+.ms #try-sale,.ms #sim .pay{background:#102a47;color:white}
+.ms #try-sale[aria-pressed=true]{background:#d7e8fb;color:#142942}
+.ms #sim{padding:14px;background:#10233c;color:white;border-radius:12px;margin:12px 0}
+.ms #sim p,.ms #sim strong{color:white;overflow-wrap:anywhere}
+.ms #sim .sim-row{margin-top:10px;justify-content:space-between}
+.ms #sim .pay{background:#91f5c2;color:#123426;flex:1}
+.ms #sim button{padding:6px 9px;min-width:38px}
+.ms #sim canvas{width:32px;height:32px;image-rendering:pixelated}
+.ms #copy-editor{margin:12px 0;min-width:0}
+.ms #copy-editor summary{font-size:17px;font-weight:700;cursor:pointer}
+.ms #copy-editor label{display:block;min-width:0;margin:10px 0;font-size:15px}
+.ms #copy-editor #sample-line{background:#10233c;color:white;padding:10px;border-radius:8px;margin:12px 0;overflow-wrap:anywhere}
+.ms #copy-editor #ink button{min-width:34px;min-height:34px;padding:5px;border:2px solid #fff;box-shadow:0 0 0 1px #bccddd}
+.ms :is(#sim,.studio-bar,.studio-controls,#copy-editor) button:disabled{opacity:.48;cursor:default}
+.ms #sim[hidden],.ms #remove-shop[hidden],.ms .testing :is(#tools,#slot-tip,.ms-line,#ms-time,[type=submit]){display:none}
+.ms .testing .ms-items .pane-T{cursor:pointer;background:#ffffff25}
+.ms .testing .ms-items .pane-T[aria-pressed=true]{outline:2px solid #96ffce;outline-offset:-2px}
+.ms .ms-items .flash{animation:ms-shine 3.5s steps(1) infinite;animation-delay:var(--delay,0s)}
+@keyframes ms-shine{0%{filter:brightness(2.4) grayscale(1);background:#ffffffaa}7.14%,100%{filter:none;background:transparent}}
+@media(prefers-reduced-motion:reduce){.ms .ms-items .flash{animation:none}}
+@media(max-width:600px){.ms .studio-bar label{flex-basis:100%}.ms .studio-controls>*{flex:1 1 125px}.ms .studio-controls #try-sale{font-size:14px;padding-inline:5px}}
+.ms .testing .ms-screen .ms-bag{display:grid;grid-template-columns:repeat(9,1fr);gap:0;position:absolute;left:3.97727%;width:92.04545%;top:calc((30 + 18 * var(--rows)) * 100cqw / 176);margin:0;padding:0}
+.ms .testing .ms-bag i{position:relative;display:block;width:100%;aspect-ratio:1;box-shadow:none;background:none;border:0}
+.ms .testing .ms-bag i:nth-child(n+28){transform:translateY(2.27273cqw)}
+.ms .testing .ms-bag canvas{position:absolute;inset:5.5556%;width:88.889%;height:88.889%;image-rendering:pixelated}
+.ms .testing .ms-bag span{position:absolute;right:4%;bottom:3%;font:normal 4.9cqw/1 Chest,monospace;text-shadow:1px 1px 0 #111;color:white}
+.ms #sim,.ms .ms-screen{scroll-margin-block:100px 96px}
+.ms .studio-help{margin:0 0 15px;font-size:16px}
+.ms .studio-help summary{cursor:pointer;font-size:17px}
+.ms #sim .sim-row:has([data-step]){display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.ms #sim [data-step]{min-width:0;padding-inline:0;font-size:14px}
+
+/* Give the simulator the space normally occupied by the mobile shortcut bar. */
+@media(max-width:740px){
+ html:has(.ms .ms-preview.testing){--dock:0px}
+ body:has(.ms .ms-preview.testing) nav.v8-dock{display:none}
+ .ms .testing #sim{scroll-margin-block:86px calc(18px + env(safe-area-inset-bottom,0px))}
+ .ms .testing .ms-screen{scroll-margin-block:86px 16px}
+ .ms .testing #sim .pay{scroll-margin-bottom:calc(18px + env(safe-area-inset-bottom,0px));overflow-wrap:anywhere}
+ .ms .studio-controls label{min-width:0}
+ .ms .studio-controls :is(#motion,#try-sale){height:44px;min-height:44px}
+ .ms .studio-controls #try-sale{flex:0 0 auto;max-width:54%;line-height:1.12}
+ .ms .testing #sim .sim-row button{max-width:100%;overflow-wrap:anywhere}
+ .ms .testing #sim .sim-row:first-child{margin-top:0}
+ .ms .testing #sim .sim-row{margin-top:7px}
+}
+.ms #player{scroll-margin-top:100px}
