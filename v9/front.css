@@ -39,3 +39,10 @@
 }
 .mark9 button{left:4%;right:auto;bottom:3%}
 .mark9:before{bottom:0}
+@media(max-width:720px){
+ .v9-home .rm-routes{grid-template-columns:1fr;gap:12px}
+ .v9-home .rm-routes>a{min-height:clamp(180px,55vw,280px);padding:18px}
+ .v9-home .rm-routes p{display:block;font-size:14px;min-height:0;margin-top:6px}
+ .v9-home .rm-routes small{left:16px;top:14px}
+ .v9-home .rm-routes i{right:14px;top:14px}
+}
