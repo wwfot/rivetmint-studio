@@ -1,0 +1,19 @@
+<svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<g id="coin"><path d="M0 0l20-10 20 10v12L20 22 0 12" fill="#d38325"/><path d="M0 0l20-10 20 10-20 10" fill="#ffdc72"/><path d="M0 0l20 10v12L0 12" fill="#f2ad3b"/></g>
+<g id="crystal"><path d="M0 16L26 0l26 16v35L26 68 0 51" fill="#159f80"/><path d="M0 16L26 0l26 16-26 16" fill="#8efcce"/><path d="M0 16l26 16v36L0 51" fill="#41ddb0"/><path d="M7 25l12 8v17L7 42" fill="#b9ffde"/></g>
+</defs>
+<path d="M22 170L148 105l146 71-119 60" fill="#a3bfec" opacity=".48"/>
+<path d="M54 82l99-49 99 49v93l-99 49-99-49" fill="#3764a0"/>
+<path d="M54 82l99-49 99 49-99 49" fill="#163a6a"/>
+<use href="#crystal" x="90" y="34"/><use href="#crystal" x="139" y="12"/><use href="#coin" x="182" y="67"/><use href="#coin" x="182" y="52"/><use href="#crystal" x="131" y="53"/>
+<path d="M54 82l99 49v93l-99-49" fill="#74adf6"/>
+<path d="M54 112l99 49 99-49M54 145l99 49 99-49" stroke="#1b4581" stroke-width="4" fill="none"/>
+<path d="M48 75l105 52 105-52v18l-105 52L48 93zm0 86 105 52 105-52v18l-105 52L48 179z" fill="#deedff"/>
+<path d="M153 127l105-52v18l-105 52zm0 86 105-52v18l-105 52z" fill="#96bbed"/>
+<path d="M65 89v86m73-48v86" stroke="#c4ddff" stroke-width="14"/>
+<path d="M172 125v86m68-122v86" stroke="#779ed6" stroke-width="14"/>
+<path d="M90 110l25 12v30l-25-12" fill="#ffda73"/><path d="M99 123l7 3v12l-7-3" fill="#804719"/>
+<use href="#coin" x="218" y="184"/><use href="#coin" x="218" y="170"/><use href="#coin" x="251" y="196"/>
+<path d="M58 25v25M46 37h25M249 24v24m-12-12h24" stroke="white" stroke-width="7"/>
+</svg>

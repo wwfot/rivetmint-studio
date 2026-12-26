@@ -13,7 +13,7 @@ const products=all('[data-product]').map(el=>{
  const id=el.dataset.product
  const name=el.querySelector('h2').textContent
  return {el,id,name,add:el.querySelector('[data-add]'),url:el.querySelector('a[download]').getAttribute('href'),
-  keywords:[name,el.querySelector('p').textContent,'/'+id,terms[id]].join(' ').toLowerCase()}
+  keywords:[name,"1.20.4 paper spigot",el.querySelector('p').textContent,'/'+id,terms[id]].join(' ').toLowerCase()}
 })
 let selected=new Set(),category='all',persistent=true
 function load(){
@@ -25,13 +25,17 @@ function load(){
 function announce(msg){$('#shop-status').textContent=msg}
 function filter(){
  const words=query.value.trim().toLowerCase().split(/\s+/)
- let count=0
+ const supply=$('.ms-banner')
+ const terms='mintsupply mint supply lite /supply скупщик ресурсы экономика рынок цена товары market resources economy sell 1.21.4 paper purpur'
+ supply.hidden=!['all','market'].includes(category)||!words.every(w=>terms.includes(w))
+ let count=supply.hidden?0:1
  for(const {el,keywords} of products){
   el.hidden=(category!=='all'&&category!==el.dataset.category)||!words.every(w=>keywords.includes(w))
   if(!el.hidden) count++
  }
  all('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===category)))
  $('#clear-search').hidden=!query.value
+ $('.shop-meta').hidden=!products.some(p=>!p.el.hidden)
  $('.no-match').hidden=!!count
  announce(t('Найдено ','Results ')+count)
 }
