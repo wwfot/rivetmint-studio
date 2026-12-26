@@ -1,0 +1,13 @@
+.ac13{margin-top:18px}
+.ac-tools,.ac-row,.ac-online form{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+.ac-row{border-top:1px solid var(--rmline);margin-top:14px;padding-top:12px}
+.ac-row b{flex:1 1 190px}
+#plans .ac13 button{padding:10px 15px;border-radius:12px;background:var(--rmwhite);font-size:15px}
+#plans .ac13 button:hover,#plans .ac-online button:first-of-type{background:var(--rmfg);color:var(--rmwhite)}
+#plans .ac13 small,.ac13 output{display:block;color:var(--rmmute);font-size:14px;margin-top:8px}
+.ac-online:not(:empty){border-top:1px solid var(--rmline);margin-top:24px;padding-top:24px}
+.ac-online form{align-items:end;margin-top:12px}
+.ac-online label{flex:1 1 180px}
+.ac-online input{display:block;width:100%;padding:12px;border:1px solid var(--rmline);border-radius:10px;font:inherit}
+.ac-online h3{margin:0 12px 8px 0;display:inline-block}
+.ac-online button{margin-right:5px}

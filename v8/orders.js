@@ -75,7 +75,7 @@ async function request(path,data=null,secret=key,file=false){
     body=JSON.stringify(data)
   }
   const response=await fetch(api+path,{method:data?'POST':'GET',headers,body,redirect:'error',
-    cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(path==='status.json'?4500:data instanceof File?40000:15000)})
+    cache:'no-store',credentials:path==='orders'?'same-origin':'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(path==='status.json'?4500:data instanceof File?40000:15000)})
   if(!response.ok)throw Object.assign(new Error('API'),{status:response.status})
   if(response.status===204)return null
   return file?response.blob():response.json()

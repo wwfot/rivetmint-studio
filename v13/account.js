@@ -1,0 +1,115 @@
+(()=>{
+ const root=document.querySelector('#plans')
+ if(!root||!window.rmPlans)return
+ const ru=document.documentElement.lang==='ru',t=(a,b)=>ru?a:b
+ const box=document.createElement('div')
+ box.className='ac13'
+ root.querySelector('.pl-list').before(box)
+ box.innerHTML=`<div class="ac-tools"><button data-download>${t('↓ Резервная копия','↓ Backup')}</button><button data-import>${t('↑ Импорт','↑ Import')}</button><input type="file" accept=".json" hidden></div>
+ <small>${t('Файл JSON содержит тексты черновиков. Импорт добавляет новые варианты без замены сохранённых.','The JSON file includes draft text. Import adds new versions without replacing saved ones.')}</small>
+ <div class="ac-online"></div><output role="status"></output>`
+ const find=s=>box.querySelector(s),note=find('output'),online=find('.ac-online'),file=find('input')
+ const show=s=>note.textContent=s
+ const error=t('Не удалось выполнить действие. Проверьте файл, соединение и доступ к хранилищу.','Could not complete the action. Check the file, connection and browser storage.')
+ const valid=d=>d&&typeof d.id==='string'&&/^[a-f0-9-]{36}$/.test(d.id)&&['mc','biz'].includes(d.group)&&
+ ['name','doc','text'].every((k,i)=>typeof d[k]==='string'&&d[k].length>0&&d[k].length<=[70,36000,700][i])&&
+ [d.rub,d.eur,d.date].every(n=>Number.isSafeInteger(n)&&n>=0)&&d.date<8640000000000000&&
+ Array.isArray(d.ids)&&d.ids.length>0&&d.ids.length<=43&&new Set(d.ids).size===d.ids.length&&d.ids.every(id=>RMPortal.byKey.get(id)?.group===d.group)
+ function restore(items){
+  if(!Array.isArray(items)||!items.every(valid))throw Error()
+  const drafts=rmPlans.load(),seen=new Set(drafts.map(d=>d.id))
+  for(const item of items)if(!seen.has(item.id)){
+   seen.add(item.id);drafts.push(item)
+  }
+  if(drafts.length>40)return show(t('Недостаточно места. Лимит — 40 черновиков.','Not enough space. Limit of 40 drafts.'))
+  const count=drafts.length-rmPlans.load().length
+  if(count){
+   localStorage.setItem('rm.architect.v1',JSON.stringify(drafts))
+   window.dispatchEvent(new CustomEvent('rm:drafts'))
+  }
+  show(t('Добавлено черновиков — ','Drafts added — ')+count)
+ }
+ find('[data-download]').onclick=()=>{
+  try{
+   const drafts=rmPlans.load()
+   if(!drafts.length)return show(t('Сначала сохраните вариант в Architect.','Save a plan in Architect first.'))
+   const a=document.createElement('a')
+   a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'rm13',drafts})],{type:'application/json'}))
+   a.download='RivetMint-drafts.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+   show(t('Храните файл в безопасном месте.','Keep your backup private.'))
+  }catch{show(error)}
+ }
+ find('[data-import]').onclick=()=>file.click()
+ file.onchange=async()=>{
+  try{
+   const f=file.files[0];if(!f)return
+   if(f.size>5000000)throw Error()
+   const data=JSON.parse(await f.text())
+   if(data.format!=='rm13')throw Error()
+   restore(data.drafts)
+  }catch{show(error)}finally{file.value=''}
+ }
+ let pending=false
+ async function run(fn){
+  if(pending)return
+  pending=true;show(t('Загрузка…','Loading…'))
+  try{await fn();show('')}catch(e){
+   show(({401:t('Проверьте логин и пароль или войдите заново.','Check your credentials or sign in again.'),409:t('Логин занят, черновик уже сохранён или достигнут лимит.','Username taken, duplicate draft or limit reached.'),429:t('Слишком много попыток. Попробуйте позже.','Too many attempts. Try later.')})[e.status]||error)
+  }finally{pending=false}
+ }
+ async function api(path='',data){
+  const res=await fetch('api/account'+path,{cache:'no-store',signal:AbortSignal.timeout(15000),...data&&{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}})
+  if(!res.ok)throw Object.assign(Error(),{status:res.status})
+  return res.json()
+ }
+ function action(el,text,fn){
+  const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=fn;el.append(b)
+ }
+ async function refresh(){
+  const {name,drafts,orders}=await api()
+  online.replaceChildren()
+  if(!name){
+   online.innerHTML=`<h3>${t('Вход в RivetMint','Sign in to RivetMint')}</h3>
+   <form><label>${t('Логин','Username')}<input name="user" required pattern="[a-zA-Z0-9_\\-]{3,32}" placeholder="studio_01" autocomplete="username"></label>
+   <label>${t('Пароль','Password')}<input name="pass" required type="password" minlength="12" maxlength="128" autocomplete="current-password"></label>
+   <button>${t('Войти','Sign in')}</button><button value="register">${t('Создать аккаунт','Register')}</button></form>
+   <small>${t('Логин — 3–32 латинские буквы, цифры, дефис или подчёркивание. Пароль от 12 символов. Сброс по почте не подключён.','Username — 3–32 letters, digits, hyphens or underscores. Minimum 12 password characters. No email recovery.')}</small>`
+   const form=online.querySelector('form')
+   form.onsubmit=e=>{
+    e.preventDefault()
+    const path=e.submitter?.value==='register'?'/register':'/login'
+    run(async()=>{await api(path,{name:form.elements.user.value,password:form.elements.pass.value});await refresh()})
+   }
+   return
+  }
+  const header=document.createElement('h3');header.textContent=name;online.append(header)
+  action(online,t('Обновить','Refresh'),()=>run(refresh))
+  action(online,t('Выйти','Sign out'),()=>run(async()=>{await api('/logout',{});online.replaceChildren();await refresh()}))
+  const hint=document.createElement('p')
+  hint.textContent=t('В аккаунт попадут только выбранные копии и статусы новых заявок. После выхода локальные файлы останутся в браузере.','Only selected copies and new order statuses appear in your account. Local drafts remain after sign-out.')
+  online.append(hint)
+  const row=title=>{
+   const div=document.createElement('div');div.className='ac-row'
+   const label=document.createElement('b');label.textContent=title;div.append(label);online.append(div);return div
+  }
+  for(const d of drafts.filter(valid)){
+   const r=row(d.name)
+   action(r,t('На устройство','Save locally'),()=>{try{restore([d])}catch{show(error)}})
+   action(r,t('Удалить из аккаунта','Remove from account'),()=>{
+    if(confirm(t('Удалить серверную копию?','Delete server copy?')))run(async()=>{await api('/remove',{id:d.id,owner:name});await refresh()})
+   })
+  }
+  for(const plan of rmPlans.load().filter(d=>valid(d)&&!drafts.some(p=>p.id===d.id))){
+   action(row(plan.name),t('В аккаунт','Upload'),()=>run(async()=>{await api('/save',{id:plan.id,plan,owner:name});await refresh()}))
+  }
+  const labels={new:'Получена',work:'В работе',review:'На проверке',done:'Готово',cancelled:'Отменена',discuss:'Обсуждение'}
+  for(const order of orders)row('#'+order.id+' · '+(ru?labels[order.status]:order.status))
+ }
+ fetch('api/status.json',{cache:'no-store'}).then(r=>r.json()).then(status=>{
+  if(status.workspace===true){
+   run(refresh)
+   window.addEventListener('pageshow',e=>{if(e.persisted){online.replaceChildren();run(refresh)}})
+   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&online.querySelector('h3')&&!online.querySelector('form'))run(refresh)})
+  }
+ }).catch(()=>{})
+})()
