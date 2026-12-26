@@ -90,7 +90,9 @@ function sprite(id){
  }
  return c
 }
+const moreGlass={"R": ["red", "Красное", "#d73538"], "W": ["white", "Белое", "#e6edf5"], "Y": ["yellow", "Жёлтое", "#f9d239"], "P": ["purple", "Фиолетовое", "#8b41cc"], "M": ["magenta", "Пурпурное", "#c34bc7"], "H": ["pink", "Розовое", "#ef8eba"], "D": ["blue", "Синее", "#334ad2"], "C": ["cyan", "Бирюзовое", "#158795"], "L": ["light_gray", "Светло-серое", "#adb7ba"], "S": ["gray", "Серое", "#5a6064"], "N": ["green", "Зелёное", "#527d28"], "F": ["brown", "Коричневое", "#844d2e"]}
 const texNames={I:'item/clock_00',X:'item/barrier',A:'block/orange_stained_glass',B:'block/light_blue_stained_glass',G:'block/lime_stained_glass',K:'block/black_stained_glass'}
+for(const [id,[color]] of Object.entries(moreGlass))texNames[id]='block/'+color+'_stained_glass'
 const blockIds=['OAK_LOG','COBBLESTONE','PUMPKIN']
 goods.forEach(([id],i)=>texNames[i]=(blockIds.includes(id)?'block/':'item/')+id.toLowerCase()+(id==='PUMPKIN'?'_side':''))
 const topTexture=name=>name.replace(/_side$/,'')+'_top'
@@ -181,7 +183,7 @@ function loadVanilla(){
  const paths=new Set([base,texNames.I,texNames.X,texNames.B,texNames.K,...Object.values(texNames),'block/oak_log_top','block/pumpkin_top'])
  Promise.all([...paths].map(loadTexture)).then(()=>{
   chest.dataset.vanilla=images.size===paths.size?'complete':'partial'
-  chest.dataset.loaded=images.size
+  chest.dataset.loaded=images.size;drawVariants()
  })
 }
 const size=$('#size'),count=$('#mn'),grid=$('.ms-items'),tip=$('#slot-tip')
@@ -190,6 +192,7 @@ const themes=[
 ]
 const tools={move:t('Перенос','Move'),T:t('Товар','Item'),I:t('Баланс','Balance'),X:t('Выход','Close'),
  B:t('Голубое стекло','Sky glass'),G:t('Лаймовое стекло','Lime glass'),A:t('Оранжевое стекло','Orange glass'),K:t('Чёрное стекло','Black glass'),'.':t('Стереть','Erase')}
+for(const [id,[color,ru]] of Object.entries(moreGlass))tools[id]=t(ru+' стекло',color.replaceAll('_',' ')+' glass')
 let layout=[],theme=0,tool='move',picked=-1,drag=-1,history=[]
 function button(parent,label,click){
  const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=click;parent.append(b);return b
@@ -201,7 +204,7 @@ themes.forEach(([label,colors],i)=>{
 for(const [id,label] of Object.entries(tools)){
  const b=button($('#tools'),label,()=>{tool=id;picked=-1;preview();tip.textContent=label})
  b.dataset.tool=id;b.title=label;b.setAttribute('aria-label',label)
- if('BGAK'.includes(id)){b.textContent='';b.className='pane-'+id}
+ if('BGAK'.includes(id)||moreGlass[id]){b.textContent='';b.className='pane-'+id;if(moreGlass[id])b.style.setProperty('--tile',moreGlass[id][2])}
 }
 for(let i=0;i<36;i++)$('.ms-bag').append(document.createElement('i'))
 function save(){
@@ -220,7 +223,7 @@ $('#undo').onclick=()=>{
  if(state){if(state.title!==undefined)$('#mt').value=state.title;layout=state.layout;theme=state.theme;restore()}
 }
 function rebuild(){
- const h=Number(size.value),len=h*9,[a,b]=themes[theme][1]
+ const h=Number(size.value),len=h*9,[a,b]=themes[theme]?.[1]||[...layout.filter(id=>glassColors[id]),'B','K']
  count.max=Math.min(18,len-2)
  const n=Math.max(1,Math.min(+count.value||1,+count.max))
  layout=Array.from({length:len},(_,i)=>{
@@ -266,7 +269,7 @@ function preview(){
  $('#ms-next').disabled=!valid||rows.length===1
  $('#undo').disabled=!history.length
  $('#ms-name').textContent=$('#mt').value
- paintChest();grid.replaceChildren()
+ paintChest();grid.replaceChildren();drawVariants()
  ;[...$('#themes').children].forEach((b,i)=>b.setAttribute('aria-pressed',theme===i))
  for(const b of $('#tools').children)b.setAttribute('aria-pressed',tool===b.dataset.tool)
  const seconds=Math.floor(Date.now()/1000),round=Math.floor(seconds/(60*(minutes||1)))+offset
@@ -275,6 +278,7 @@ function preview(){
  layout.forEach((role,i)=>{
   const cell=button(grid,'',()=>edit(i))
   cell.className='pane-'+role
+  if(moreGlass[role])cell.style.setProperty('--tile',moreGlass[role][2])
   let label=role==='.'?t('Пусто','Empty'):tools[role]
   if(role==='T'){
    const item=rows[(round+k++)%rows.length]
@@ -346,39 +350,67 @@ for(const field of [traderName,alerts,$('#ml'),$('#mi')])field.addEventListener(
 showTrader()
 const brief=$('#brief'),variants=$('#variants'),note=$('#design-note')
 const prompts=[
- [t('Лёд','Ice'),t('Большой сундук «Ледяной рынок», голубая рамка, 7 товаров в центре, баланс сверху, выход справа внизу','Large chest “Ice Market”, blue border, 7 items in the center, balance at top, close bottom right')],
+ [t('Рубин','Ruby'),t('Хочу большое меню, с красным цветом, с тёмными акцентами','I want a large red menu with dark accents')],
+ [t('Лёд','Ice'),t('Большой сундук «Ледяной рынок», голубая рамка, 7 товаров в центре, баланс сверху, выход справа внизу','Large chest “Ice Market”, sky blue border, 7 items in the center, balance at top, close bottom right')],
  [t('Лес','Forest'),t('27 слотов, зелёная шахматная сетка, 5 товаров в линию, выход снизу','27 slots, green checkerboard, 5 items in a line, exit bottom')],
- [t('Лава','Lava'),t('45 слотов, чёрная рамка, оранжевые углы, 5 товаров крестом, баланс слева сверху','45 slots, black border, orange corners, 5 items in a cross, balance top left')]
+ [t('Аметист','Amethyst'),t('Фиолетовый магазин с розовыми акцентами, 45 слотов, 5 товаров крестом','Purple shop with pink accents, 45 slots, 5 items in a cross')]
 ]
 for(const [name,text] of prompts)button($('#recipes'),name,()=>{brief.value=text;generate()})
+const glassColors={B:'#65baff',G:'#9bd143',A:'#ed9537',K:'#283347'}
+for(const [id,[,,color]] of Object.entries(moreGlass))glassColors[id]=color
+function drawVariants(){
+ const icons=new Map()
+ for(const b of variants.children){
+  const cells=b.dataset.grid,canvas=b.querySelector('canvas'),g=canvas.getContext('2d')
+  g.imageSmoothingEnabled=false
+  g.fillStyle='#c6c6c6';g.fillRect(0,0,canvas.width,canvas.height)
+  let k=0
+  const round=Math.floor(Date.now()/60000/(+$('#mi').value||1))+offset
+  for(let i=0;i<cells.length;i++){
+   const x=4+i%9*18,y=4+Math.floor(i/9)*18,role=cells[i]
+   g.fillStyle='#393939';g.fillRect(x,y,18,18)
+   g.fillStyle='#fff';g.fillRect(x+1,y+1,17,17)
+   g.fillStyle='#8b8b8b';g.fillRect(x+1,y+1,16,16)
+   if(role==='.')continue
+   const id=role==='T'?rows[(round+k++)%rows.length]?.i:role
+   if(id==null)continue
+   if(!icons.has(id))icons.set(id,picture(id))
+   const pic=icons.get(id)
+   if(pic)g.drawImage(pic,x+1,y+1,16,16)
+   else {g.fillStyle=glassColors[id];g.fillRect(x+1,y+1,16,16)}
+  }
+  b.setAttribute('aria-pressed',String(cells===layout.join('')))
+ }
+}
 function generate(){
  variants.replaceChildren()
  let design
  try{design=window.mintDesign(brief.value,{height:+size.value,count:+count.value,available:rows.length},t)}
  catch(err){note.textContent=err.message;return}
- const {options,n,h,title}=design
+ const {options,n,h,title,labels,palette}=design
  function apply(cells){
   if(n>rows.length){note.textContent=t('Добавьте товары для этой раскладки.','Add items for this layout.');return}
   save()
   if(title){history.at(-1).title=$('#mt').value;$('#mt').value=title}
   theme=design.theme;tool='move';layout=[...cells];restore()
-  note.textContent=h*9+t(' слотов · ',' slots · ')+n+(options.length>1?t(' товаров. Выберите вариант.',' items. Select a layout.'):t(' товаров. Меню готово.',' items. Layout applied.'))
+  const summary=[h*9+t(' слотов',' slots'),n+t(' поз.',' offers'),...palette.map(id=>tools[id])]
+  note.textContent=summary.join(' · ')
+  if(options.length<3)note.textContent+=t('. Ограничения оставили меньше трёх разных раскладок.','. Fewer than three distinct layouts fit these constraints.')
  }
  for(const [i,cells] of options.entries()){
   const b=button(variants,'',()=>apply(cells))
-  b.setAttribute('aria-label',t('Вариант ','Layout ')+(i+1));b.dataset.grid=cells.join('')
-  const canvas=document.createElement('canvas');canvas.width=90;canvas.height=10*h
-  const g=canvas.getContext('2d')
-  cells.forEach((v,j)=>{
-   g.fillStyle=({T:'#d79314',B:'#59a9fd',K:'#253952',G:'#68bc60',A:'#ff8b38',I:'#08c1aa',X:'#eb525e','.':'#e4edf9'})[v]
-   g.fillRect(j%9*10,Math.floor(j/9)*10,9,9)
-  })
-  b.append(canvas)
+  b.dataset.grid=cells.join('')
+  const canvas=document.createElement('canvas');canvas.width=170;canvas.height=18*h+8
+  const label=document.createElement('span')
+  label.textContent='0'+(i+1)+' / '+labels[i]
+  b.append(canvas,label)
  }
  apply(options[0])
 }
 $('#make-design').onclick=generate
 brief.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();generate()}}
-
 rebuild();draw();loadVanilla()
+if(new URLSearchParams(location.search).get('demo')==='ruby'){
+ brief.value=prompts[0][1];generate()
+}
 })()

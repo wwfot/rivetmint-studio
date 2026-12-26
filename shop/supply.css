@@ -138,3 +138,27 @@
  .ms .ms-preview{order:-1;scroll-margin-top:90px}
  .ms .ms-options .hint{margin-top:0}
 }
+.ms #designer{grid-column:1/-1;grid-row:1;margin:0 0 15px;padding:clamp(16px,2.4vw,48px)}
+.ms .ms-preview{grid-row:2/4}
+.ms .composer label{font-size:clamp(22px,2vw,36px);font-weight:760;letter-spacing:-.05em;margin-bottom:12px}
+.ms #brief{font-size:clamp(16px,1.35vw,22px);min-height:74px;height:4.7em;padding:14px 16px}
+.ms .prompt-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ms #recipes button{border:1px solid #c6d9ef;background:white;border-radius:20px;padding:7px 14px;min-height:36px}
+.ms #designer .hint{max-width:none;margin:12px 0 0}
+.ms #variants:not(:empty){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.2vw,25px)}
+.ms #variants button{display:flex;flex-direction:column;justify-content:space-between;gap:12px;background:#fff;padding:clamp(8px,1vw,18px);font-size:16px;line-height:1.2;min-width:0;color:#173554;border-radius:14px}
+.ms #variants button:hover{border-color:#a6c4ee}
+.ms #variants button[aria-pressed=true]{border-color:#1769c9;color:#1252a2}
+.ms #variants button[aria-pressed=true] span::after{content:' ✓'}
+.ms #variants canvas{border:2px solid #162334;box-sizing:border-box;border-radius:6px;max-width:415px;min-width:0}
+.ms #tools button[style*="--tile"]{background:var(--tile);width:35px;min-width:35px;min-height:35px;box-shadow:inset 0 0 0 4px white}
+@media(max-width:850px){.ms .ms-preview{grid-row:auto}.ms #designer{grid-row:auto}}
+@media(max-width:620px){
+ .ms #designer #variants{grid-template-columns:1fr;gap:0}
+ .ms #variants button{flex-direction:row;gap:8px;text-align:left;font-size:14px}
+ .ms #variants canvas{width:58%}
+ .ms #variants span{flex:1}
+ .ms #recipes{gap:4px}
+ .ms #recipes button{padding:5px 8px;font-size:13px}
+ .ms #designer .rm-primary{width:100%;justify-content:center}
+}
