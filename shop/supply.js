@@ -217,7 +217,7 @@ function restore(){
 }
 $('#undo').onclick=()=>{
  const state=history.pop()
- if(state){layout=state.layout;theme=state.theme;restore()}
+ if(state){if(state.title!==undefined)$('#mt').value=state.title;layout=state.layout;theme=state.theme;restore()}
 }
 function rebuild(){
  const h=Number(size.value),len=h*9,[a,b]=themes[theme][1]
@@ -298,16 +298,87 @@ function preview(){
  $('#ms-time').textContent=valid?(offset?t('Предпросмотр +','Preview +')+offset+' · ':t('Сейчас · ','Now · '))+t('до ','until ')+end.toLocaleString(t('ru-RU','en-GB'),{dateStyle:'short',timeStyle:'short'})+(n===rows.length?t('. Меняется только порядок.','. Only the order changes.'):''):''
 }
 $('#ms-next').onclick=()=>{offset=(offset+1)%rows.length;preview()}
-form.oninput=()=>{offset=0;preview()}
+form.oninput=e=>{if(e.target===brief||e.target===traderName||e.target===alerts)return;offset=0;preview()}
 form.onsubmit=e=>{
  e.preventDefault();preview()
  if(form.querySelector('[type=submit]').disabled)return
  const title=JSON.stringify($('#mt').value.trim()).replace(/[\u007f-\u009f\u2028\u2029]/g,x=>'\\u'+x.charCodeAt(0).toString(16).padStart(4,'0'))
  const yaml=['language: '+$('#ml').value,'title: '+title,'rotation-minutes: '+Number($('#mi').value),
- 'layout: "'+layout.join('')+'"','prices:',...rows.map(r=>'  '+goods[r.i][0]+': '+Number(r.price))].join('\n')+'\n'
+ 'layout: "'+layout.join('')+'"','prices:',...rows.map(r=>'  '+goods[r.i][0]+': '+Number(r.price)),...npcYaml()].join('\n')+'\n'
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([yaml],{type:'text/yaml;charset=utf-8'}))
  a.download='config.yml';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
 }
+const traderName=$('#npc-name'),alerts=$('#npc-alerts')
+const npcDefaults={
+ ru:{label:'&b&l{name} &8┃ {accent}{time} &8┃ &b&lПКМ',soon:'&b&l✦ {name} &8┃ &fНовые товары через {accent}{time}',updated:'&b&l✦ {name} &8┃ &f&lТовары обновлены! &b/supply &7· Следующая смена через &f&l{time}'},
+ en:{label:'&b&l{name} &8┃ {accent}{time} &8┃ &b&lRMB',soon:'&b&l✦ {name} &8┃ &fNew stock in {accent}{time}',updated:'&b&l✦ {name} &8┃ &f&lStock refreshed! &b/supply &7· Next rotation in &f&l{time}'}
+}
+function npcYaml(){
+ const enabled=alerts.value!=='off'
+ const lines=['npc:','  chat: '+enabled,'  warnings: ['+(enabled?alerts.value:'')+']']
+ for(const [lang,entries] of Object.entries(npcDefaults)){
+  lines.push('  '+lang+':')
+  for(const [key,value] of Object.entries(entries))lines.push('    '+key+': '+JSON.stringify(value))
+ }
+ return lines
+}
+function showTrader(){
+ const ru=$('#ml').value==='ru'
+ const name=traderName.value.replace(/[^\p{L}\p{N} _.-]/gu,'').trim()||(ru?'Скупщик':'Trader')
+ const interval=Math.min(10080,Math.max(1,Math.floor(+$('#mi').value||1)))
+ const duration=[Math.floor(interval/60),interval%60,0].map(x=>String(x).padStart(2,'0')).join(':')
+ $('#npc-code').textContent='/supply npc create '+name
+ $('#npc-copy').textContent=t('Копировать','Copy')
+ $('#npc-label').innerHTML='<b></b> ┃ <strong style="color:#ffbd55">00:00:59</strong> ┃ <b>'+(ru?'ПКМ':'RMB')+'</b>'
+ $('#npc-soon').innerHTML='<b></b> ┃ '+(ru?'Новые товары через ':'New stock in ')+'<strong style="color:#ffbd55">00:01:00</strong>'
+ $('#npc-done').innerHTML='<b></b> ┃ <strong>'+(ru?'Товары обновлены!':'Stock refreshed!')+'</strong> /supply · '+(ru?'Следующая смена через ':'Next rotation in ')+'<strong>'+duration+'</strong>'
+ for(const el of document.querySelectorAll('.chat-sample div'))el.firstChild.textContent=(el.id==='npc-label'?'':'✦ ')+name
+ $('#npc-soon').hidden=interval<=1||!alerts.value||alerts.value==='off'
+ $('#npc-done').hidden=alerts.value==='off'
+}
+$('#npc-copy').onclick=async()=>{
+ const code=$('#npc-code')
+ try{await navigator.clipboard.writeText(code.textContent);$('#npc-copy').textContent=t('Скопировано','Copied')}
+ catch{const range=document.createRange();range.selectNodeContents(code);getSelection().removeAllRanges();getSelection().addRange(range);$('#npc-copy').textContent=t('Выделено','Selected')}
+}
+for(const field of [traderName,alerts,$('#ml'),$('#mi')])field.addEventListener('input',showTrader)
+showTrader()
+const brief=$('#brief'),variants=$('#variants'),note=$('#design-note')
+const prompts=[
+ [t('Лёд','Ice'),t('Большой сундук «Ледяной рынок», голубая рамка, 7 товаров в центре, баланс сверху, выход справа внизу','Large chest “Ice Market”, blue border, 7 items in the center, balance at top, close bottom right')],
+ [t('Лес','Forest'),t('27 слотов, зелёная шахматная сетка, 5 товаров в линию, выход снизу','27 slots, green checkerboard, 5 items in a line, exit bottom')],
+ [t('Лава','Lava'),t('45 слотов, чёрная рамка, оранжевые углы, 5 товаров крестом, баланс слева сверху','45 slots, black border, orange corners, 5 items in a cross, balance top left')]
+]
+for(const [name,text] of prompts)button($('#recipes'),name,()=>{brief.value=text;generate()})
+function generate(){
+ variants.replaceChildren()
+ let design
+ try{design=window.mintDesign(brief.value,{height:+size.value,count:+count.value,available:rows.length},t)}
+ catch(err){note.textContent=err.message;return}
+ const {options,n,h,title}=design
+ function apply(cells){
+  if(n>rows.length){note.textContent=t('Добавьте товары для этой раскладки.','Add items for this layout.');return}
+  save()
+  if(title){history.at(-1).title=$('#mt').value;$('#mt').value=title}
+  theme=design.theme;tool='move';layout=[...cells];restore()
+  note.textContent=h*9+t(' слотов · ',' slots · ')+n+(options.length>1?t(' товаров. Выберите вариант.',' items. Select a layout.'):t(' товаров. Меню готово.',' items. Layout applied.'))
+ }
+ for(const [i,cells] of options.entries()){
+  const b=button(variants,'',()=>apply(cells))
+  b.setAttribute('aria-label',t('Вариант ','Layout ')+(i+1));b.dataset.grid=cells.join('')
+  const canvas=document.createElement('canvas');canvas.width=90;canvas.height=10*h
+  const g=canvas.getContext('2d')
+  cells.forEach((v,j)=>{
+   g.fillStyle=({T:'#d79314',B:'#59a9fd',K:'#253952',G:'#68bc60',A:'#ff8b38',I:'#08c1aa',X:'#eb525e','.':'#e4edf9'})[v]
+   g.fillRect(j%9*10,Math.floor(j/9)*10,9,9)
+  })
+  b.append(canvas)
+ }
+ apply(options[0])
+}
+$('#make-design').onclick=generate
+brief.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();generate()}}
+
 rebuild();draw();loadVanilla()
 })()
