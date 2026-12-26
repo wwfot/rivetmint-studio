@@ -294,9 +294,6 @@ function preview(){
   cell.setAttribute('aria-label',hint);cell.dataset.detail=hint
   cell.onpointerenter=cell.onfocus=()=>{tip.textContent=hint}
   cell.setAttribute('aria-pressed',picked===i)
-  if(!'.TIX'.includes(role)&&(motion.value==='wave'||motion.value==='pulse')){
-   cell.classList.add('flash');cell.style.setProperty('--delay',(motion.value==='wave'?i%9*.25:0)+'s')
-  }
   if(testing){
    cell.disabled=!['T','I','X'].includes(role)
    cell.oncontextmenu=e=>{e.preventDefault();simulate(cell,role,true)}
@@ -309,7 +306,7 @@ function preview(){
   cell.ondragend=()=>{drag=-1}
  })
  play.disabled=!valid
- startSim();lineRefresh()
+ startSim();lineRefresh();syncMotion()
  const end=new Date((round+1)*minutes*60000)
  $('#ms-time').textContent=valid?(offset?t('Предпросмотр +','Preview +')+offset+' · ':t('Сейчас · ','Now · '))+t('до ','until ')+end.toLocaleString(t('ru-RU','en-GB'),{dateStyle:'short',timeStyle:'short'})+(n===rows.length?t('. Меняется только порядок.','. Only the order changes.'):''):''
 }
@@ -321,7 +318,9 @@ function yamlString(value){
 }
 function shopYaml(){
  const title=yamlString($('#mt').value.trim())
- return ['animation: '+JSON.stringify(motion.value),...textYaml(),'language: '+$('#ml').value,'title: '+title,'rotation-minutes: '+Number($('#mi').value),
+ return ['animation: '+JSON.stringify(motion.value),
+ 'animation-speed: '+speed.value,'animation-palette: '+JSON.stringify(palette.value),
+ 'animation-reverse: '+reverse.checked,...textYaml(),'language: '+$('#ml').value,'title: '+title,'rotation-minutes: '+Number($('#mi').value),
  'layout: "'+layout.join('')+'"','prices:',...rows.map(r=>'  '+goods[r.i][0]+': '+Number(r.price)),...npcYaml()].join('\n')+'\n'
 }
 form.onsubmit=e=>{
@@ -484,10 +483,10 @@ brief.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault
 const shops=new Map([['main',null]]),picker=$('#shops'),motion=$('#motion')
 let shop='main',edits={},testing=false,selected=null,qty=1,balance=0,stock={},receipt=''
 const command=()=>'/supply'+(shop==='main'?'':' '+shop)
-const fields=['mt','ml','mi','npc-name','npc-alerts','motion','brief']
+const fields=['mt','ml','mi','npc-name','npc-alerts','motion','motion-speed','motion-palette','brief']
 function capture(){
  const values=Object.fromEntries(fields.map(id=>[id,$('#'+id).value]))
- return structuredClone({values,layout,theme,rows,edits,history,yaml:shopYaml()})
+ return structuredClone({values,layout,theme,rows,edits,history,reversed:reverse.checked,yaml:shopYaml()})
 }
 function syncPicker(){
  const title=shop+' · '+cleanName()
@@ -500,6 +499,7 @@ function switchShop(id){
  shop=id
  const state=structuredClone(shops.get(id))
  for(const field of fields)$('#'+field).value=state.values[field]
+ reverse.checked=state.reversed
  rows.splice(0,rows.length,...state.rows)
  layout=state.layout;theme=state.theme;history=state.history;edits=state.edits
  tool='move';drag=-1;variants.replaceChildren();note.textContent=''
@@ -679,6 +679,162 @@ play.onclick=()=>{
  testing=!testing;preview()
 }
 
+// The modal previews a draft; only Apply changes the current trader.
+const panel=$('#motion-panel'),motionOpen=$('#motion-open'),speed=$('#motion-speed'),
+ palette=$('#motion-palette'),reverse=$('#motion-reverse'),seek=$('#motion-seek'),
+ transport=$('#motion-play'),sample=$('#motion-chest')
+const modes={
+ orbit:[t('Орбита','Orbit'),t('Один световой след огибает рамку и уходит внутрь.','One trail circles the border and spirals inward.')],
+ duet:[t('Дуэт','Duet'),t('Два огонька движутся по контуру на равном расстоянии.','Two trails chase each other around the rim.')],
+ wave:[t('Прибой','Surf'),t('Гребень волны пересекает меню по диагонали.','A rolling crest sweeps diagonally across the menu.')],
+ pulse:[t('Эхо','Echo'),t('Цвет расходится от центра к углам.','A ring of colour travels from the centre to the corners.')],
+ rain:[t('Ливень','Rain'),t('Короткие струи стекают по стеклу вразнобой.','Staggered streaks run down the glass.')],
+ aurora:[t('Сияние','Aurora'),t('Цветные полосы непрерывно переливаются по всей рамке.','Bands of colour drift across every pane.')],
+ off:[t('Статика','Static'),t('Стекло сохранит исходный цвет.','The original glass stays in place.')]
+}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const mini='BBBBIBBBBK.TTTTT.KBBBBXBBBB'.split('')
+let paused=reduced.matches,draft='orbit',clock=0,timer,active,thumb,previews={},visible=true
+const icons=new Map()
+function art(id){
+ const tex=images.get(texNames[id])
+ if(tex)return tex
+ if(!icons.has(id))icons.set(id,picture(id))
+ return icons.get(id)
+}
+function miniGrid(canvas,track,index){
+ const ctx=canvas.getContext('2d'),cells=track.frames[index%track.frames.length]
+ ctx.clearRect(0,0,99,33)
+ for(let i=0;i<27;i++){
+  const id=cells[i],x=i%9*11,y=Math.floor(i/9)*11
+  if(glassColors[id]){
+   ctx.fillStyle=glassColors[id];ctx.fillRect(x,y,10,10)
+   ctx.fillStyle='#ffffff42';ctx.fillRect(x,y,10,1)
+  }else if(id!=='.'){
+   ctx.fillStyle='#54708e';ctx.fillRect(x+3,y+3,4,4)
+  }
+ }
+}
+function drawMotion(){
+ const track=previews[draft],frame=clock%track.frames.length
+ const g=sample.getContext('2d')
+ g.imageSmoothingEnabled=false
+ const scale=bg.width/176,cut=sample.height-4
+ g.clearRect(0,0,176,sample.height)
+ g.drawImage(bg,0,0,bg.width,cut*scale,0,0,176,cut)
+ g.drawImage(bg,0,bg.height-4*scale,bg.width,4*scale,0,cut,176,4)
+ const title=$('#ms-name canvas')
+ if(title)g.drawImage(title,8,2,Math.min(title.width,160),13)
+ else{g.fillStyle='#404040';g.font='9px monospace';g.fillText($('#mt').value,8,12,160)}
+ track.frames[frame].forEach((role,i)=>{
+  if(role==='.')return
+  const x=8+i%9*18,y=18+Math.floor(i/9)*18
+  const pic=role==='T'?grid.children[i].querySelector('canvas'):art(role)
+  if(pic)g.drawImage(pic,x,y,16,16)
+  else {g.fillStyle=glassColors[role];g.fillRect(x,y,16,16)}
+ })
+ seek.value=frame
+ $('#motion-frame').textContent=(frame+1)+' / '+track.frames.length
+ for(const c of panel.querySelectorAll('[data-mode] canvas')){
+  const mode=c.parentNode.dataset.mode
+  miniGrid(c,previews[mode].mini,clock)
+ }
+}
+function renderGlass(){
+ const frame=active.frames[clock%active.frames.length]
+ for(const i of active.slots){
+  const cell=grid.children[i],id=frame[i]
+  if(cell.dataset.art===id)continue
+  cell.dataset.art=id
+  cell.style.setProperty('--tile',glassColors[id])
+  const pic=art(id)
+  let c=cell.querySelector('canvas')
+  if(!pic){c?.remove();delete cell.dataset.texture;continue}
+  if(!c){c=document.createElement('canvas');c.width=c.height=16;cell.append(c)}
+  const g=c.getContext('2d')
+  g.clearRect(0,0,16,16);g.drawImage(pic,0,0,16,16)
+  cell.dataset.texture='true'
+ }
+ miniGrid(motionOpen.firstChild,thumb,clock)
+}
+function schedule(){
+ clearTimeout(timer)
+ if(document.hidden||paused||(!panel.open&&(!visible||motion.value==='off'||!active.slots.length)))return
+ timer=setTimeout(()=>{
+  clock++
+  if(panel.open)drawMotion()
+  else renderGlass()
+  schedule()
+ },50*Number(speed.value))
+}
+function compileTrack(cells,mode){
+ return MintMotion.compile(cells,mode,palette.value,reverse.checked)
+}
+function syncMotion(){
+ clock=0
+ active=compileTrack(layout,motion.value)
+ thumb=MintMotion.compile(mini,motion.value,Object.keys(MintMotion.palettes).find(k=>MintMotion.palettes[k]===active.colors),reverse.checked)
+ motionOpen.querySelector('b').textContent=modes[motion.value][0]
+ renderGlass();schedule()
+}
+function transportState(){
+ transport.textContent=paused?'▶':'Ⅱ'
+ transport.setAttribute('aria-label',paused?t('Воспроизвести','Play'):t('Пауза','Pause'))
+ schedule()
+}
+function selectMode(id){
+ draft=id;clock=0
+ const track=previews[id]
+ for(const b of panel.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',b.dataset.mode===id)
+ $('#motion-name').textContent=modes[id][0]
+ const still=track.frames.every(f=>f.join('')===track.frames[0].join(''))
+ $('#motion-caption').textContent=id!=='off'&&still?
+  t('Добавьте больше стекла в меню, чтобы увидеть движение.','Add more glass panes to see motion.'):modes[id][1]
+ $('#motion-swatches').replaceChildren(...Array.from(track.colors,c=>{
+  const swatch=document.createElement('i');swatch.style.background=glassColors[c];return swatch
+ }))
+ seek.max=track.frames.length-1;seek.disabled=still
+ drawMotion();transportState()
+}
+function createTracks(){
+ for(const id of Object.keys(modes)){
+  const track=compileTrack(layout,id)
+  // Miniatures use a consistent 3-row sample in the actual menu palette.
+  const pal=Object.keys(MintMotion.palettes).find(k=>MintMotion.palettes[k]===track.colors)
+  track.mini=MintMotion.compile(mini,id,pal,reverse.checked)
+  previews[id]=track
+ }
+ selectMode(draft)
+}
+for(const [id,[name]] of Object.entries(modes)){
+ const b=id==='off'?panel.querySelector('[data-mode=off]'):button($('#motion-choices'),name,()=>selectMode(id))
+ b.dataset.mode=id
+ if(id==='off'){b.onclick=()=>selectMode(id);continue}
+ const c=document.createElement('canvas');c.width=99;c.height=33;c.setAttribute('aria-hidden','true');b.prepend(c)
+}
+let originalMotion
+motionOpen.onclick=()=>{
+ originalMotion=[speed.value,palette.value,reverse.checked]
+ draft=motion.value;sample.width=176;sample.height=24+layout.length/9*18
+ panel.showModal();panel.scrollTop=0;$('.motion-body').scrollTop=0
+ createTracks()
+}
+function finishMotion(apply){
+ if(apply)motion.value=draft
+ else [speed.value,palette.value,reverse.checked]=originalMotion
+ paused=reduced.matches;panel.close();syncMotion();motionOpen.focus({preventScroll:true})
+}
+$('#motion-cancel').onclick=()=>finishMotion(false)
+panel.oncancel=e=>{e.preventDefault();finishMotion(false)}
+$('#motion-done').onclick=()=>finishMotion(true)
+palette.onchange=reverse.onchange=createTracks
+speed.onchange=schedule
+seek.oninput=()=>{paused=true;clock=Number(seek.value);drawMotion();transportState()}
+transport.onclick=()=>{paused=!paused;transportState()}
+reduced.onchange=()=>{paused=reduced.matches;transportState()}
+document.addEventListener('visibilitychange',schedule)
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe(chest)
+
 function openDemo(){
  if(play.disabled){form.reportValidity();$('.ms [role=alert]').scrollIntoView({block:'center'});return}
  if(!testing)play.click()
@@ -691,4 +847,8 @@ if(new URLSearchParams(location.search).get('demo')==='ruby'){
  brief.value=prompts[0][1];generate()
 }
 if(location.hash==='#player')openDemo()
+if(location.hash==='#animations'){
+ $('#player').scrollIntoView({block:'start'})
+ motionOpen.click()
+}
 })()

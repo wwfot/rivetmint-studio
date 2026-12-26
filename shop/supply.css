@@ -200,9 +200,6 @@
 .ms #sim[hidden],.ms #remove-shop[hidden],.ms .testing :is(#tools,#slot-tip,.ms-line,#ms-time,[type=submit]){display:none}
 .ms .testing .ms-items .pane-T{cursor:pointer;background:#ffffff25}
 .ms .testing .ms-items .pane-T[aria-pressed=true]{outline:2px solid #96ffce;outline-offset:-2px}
-.ms .ms-items .flash{animation:ms-shine 3.5s steps(1) infinite;animation-delay:var(--delay,0s)}
-@keyframes ms-shine{0%{filter:brightness(2.4) grayscale(1);background:#ffffffaa}7.14%,100%{filter:none;background:transparent}}
-@media(prefers-reduced-motion:reduce){.ms .ms-items .flash{animation:none}}
 @media(max-width:600px){.ms .studio-bar label{flex-basis:100%}.ms .studio-controls>*{flex:1 1 125px}.ms .studio-controls #try-sale{font-size:14px;padding-inline:5px}}
 .ms .testing .ms-screen .ms-bag{display:grid;grid-template-columns:repeat(9,1fr);gap:0;position:absolute;left:3.97727%;width:92.04545%;top:calc((30 + 18 * var(--rows)) * 100cqw / 176);margin:0;padding:0}
 .ms .testing .ms-bag i{position:relative;display:block;width:100%;aspect-ratio:1;box-shadow:none;background:none;border:0}
@@ -230,3 +227,59 @@
  .ms .testing #sim .sim-row{margin-top:7px}
 }
 .ms #player{scroll-margin-top:100px}
+
+/* Motion studio */
+.ms #motion-open{display:flex;align-items:center;gap:10px;justify-content:center;text-align:left;background:#142941;border:0;color:#ccdef4;border-radius:10px;flex:1;padding:8px 12px;min-height:50px;margin:0;font:inherit;font-size:12px;line-height:1.15;cursor:pointer}
+.ms #motion-open canvas{width:clamp(38px,6vw,82px);image-rendering:pixelated}
+.ms #motion-open b{display:block;color:white;font-size:15px;letter-spacing:normal}
+.ms .studio-controls{align-items:stretch}
+.ms .studio-controls #try-sale{background:white;color:#142941}
+html:has(#motion-panel[open]){overflow:hidden}
+.ms #motion-panel{box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:0;width:min(864px,95vw);max-width:100%;max-height:92dvh;border:0;border-radius:20px;box-shadow:0 24px 80px #06183255;background:#f6f9fd;color:#132338;font:inherit;letter-spacing:normal;overflow:hidden}
+.ms #motion-panel[open]{display:flex;flex-direction:column}
+#motion-panel::backdrop{background:#071527ad}
+#motion-panel :is(header,footer){position:static;display:flex;align-items:center;justify-content:space-between;flex:none;gap:6px;padding:14px 22px;background:#fff;border:0;margin:0;min-height:0;height:auto}
+#motion-panel h2{margin:0;padding:0;border:0;font:inherit;font-size:23px;font-weight:800;letter-spacing:-.04em}
+#motion-panel button{cursor:pointer;padding:9px 13px;border:1px solid #c9daeb;border-radius:10px;background:white;color:#12243c;font:inherit;font-size:15px;font-weight:700;line-height:1.25;min-height:42px;margin:0}
+#motion-panel #motion-cancel{border:0;font-size:25px;padding:2px 10px}
+#motion-panel .motion-body{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;padding:20px;overflow:auto;overscroll-behavior:contain}
+#motion-panel .motion-stage{display:flex;flex-direction:column;justify-content:space-between;background:#102239;color:white;border-radius:14px;padding:18px;gap:12px;min-width:0}
+.motion-titlebar,.motion-transport,#motion-swatches{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#motion-swatches{gap:3px}
+#motion-swatches i{width:15px;height:15px;border:1px solid #ffffff24}
+#motion-panel #motion-name{font-size:20px;color:white;font-weight:760}
+#motion-chest{width:100%;max-width:352px;image-rendering:pixelated;margin:auto;display:block}
+#motion-panel #motion-caption{font-size:15px;line-height:1.35;color:#d4e5f7;letter-spacing:normal;margin:0;min-height:2.7em}
+#motion-panel #motion-play{padding:0;min-width:40px;min-height:38px;background:#243e5c;border:none;color:white}
+#motion-panel #motion-seek{flex:1;min-width:0;width:auto;padding:0;margin:0;accent-color:#8dd3ff;cursor:pointer;height:34px}
+#motion-frame{font:13px monospace;white-space:nowrap;min-width:55px;text-align:right}
+#motion-panel .motion-design{display:flex;flex-direction:column;gap:14px;min-width:0;justify-content:center}
+#motion-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#motion-choices canvas{width:100%;max-width:99px;display:block;image-rendering:pixelated;margin:0 auto 9px}
+#motion-panel #motion-choices button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:0;white-space:nowrap;line-height:1.2;padding:14px 9px 9px;min-width:0;background:#20374f;color:#fff;border:2px solid transparent;letter-spacing:normal}
+#motion-panel #motion-choices [aria-pressed=true]{border-color:#b4e4ff;box-shadow:0 0 0 2px #3874af;background:#0b1c31}
+#motion-panel [data-mode=off][aria-pressed=true]{background:#e2f1ff;border-color:#457aaa}
+#motion-panel button:focus-visible,#motion-open:focus-visible{outline:3px solid #4596d4;outline-offset:2px}
+#motion-panel button:hover{filter:brightness(.93)}
+.motion-settings{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#motion-panel label{font:inherit;font-size:14px;line-height:1.4;margin:0;font-weight:600;min-width:0}
+#motion-panel select{box-sizing:border-box;display:block;width:100%;min-width:0;margin:4px 0 0;padding:7px;color:#16263b;background:white;font:inherit;font-size:16px;border:1px solid #c9daeb;border-radius:8px;min-height:42px}
+#motion-panel .motion-check{display:flex;align-items:center;gap:10px;min-height:38px;cursor:pointer}
+#motion-panel #motion-reverse{width:20px;height:20px;margin:0;accent-color:#23496b}
+#motion-panel #motion-done{background:#102239;color:white;padding-inline:24px}
+@media(max-width:740px){
+ .ms #motion-panel{width:min(96vw,450px);max-height:96dvh;border-radius:16px}
+ #motion-panel :is(header,footer){padding:6px 12px}
+ #motion-panel footer{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+ #motion-panel h2{font-size:19px}
+ #motion-panel .motion-body{display:block;padding:10px}
+ #motion-panel .motion-stage{padding:11px;gap:7px;margin-bottom:12px}
+ #motion-chest{max-width:min(100%,32vh);max-height:22vh;object-fit:contain}
+ #motion-panel #motion-caption{font-size:13px;min-height:0}
+ #motion-panel #motion-choices button{font-size:14px;padding:8px 6px}
+ #motion-choices canvas{margin-bottom:5px}
+ #motion-panel .motion-design{gap:8px}
+ #motion-panel footer button,#motion-panel #motion-done{font-size:14px;padding:8px 10px}
+ .ms .studio-controls #try-sale{height:auto;font-size:13px;padding:6px}
+ .ms #motion-open{padding:6px;gap:6px}
+}
