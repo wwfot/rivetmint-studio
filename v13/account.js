@@ -8,6 +8,16 @@
  box.innerHTML=`<div class="ac-tools"><button data-download>${t('↓ Резервная копия','↓ Backup')}</button><button data-import>${t('↑ Импорт','↑ Import')}</button><input type="file" accept=".json" hidden></div>
  <small>${t('Файл JSON содержит тексты черновиков. Импорт добавляет новые варианты без замены сохранённых.','The JSON file includes draft text. Import adds new versions without replacing saved ones.')}</small>
  <div class="ac-online"></div><output role="status"></output>`
+ if(location.hostname==='wwfot.github.io'){
+  const link=document.createElement('a')
+  link.className='rm-primary'
+  link.href='https://rivetmint-production.up.railway.app/'+(ru?'desk':'desk-en')+'.html#plans'
+  link.textContent=t('Войти или зарегистрироваться →','Sign in or register →')
+  link.referrerPolicy='no-referrer'
+  const info=document.createElement('p')
+  info.textContent=t('Аккаунты и заявки работают на сервере RivetMint. Чтобы перенести местные черновики, скачайте резервную копию здесь и импортируйте её после перехода.','Accounts and requests are hosted on the RivetMint server. Download a backup here and import it there to move your local drafts.')
+  box.prepend(link,info)
+ }
  const find=s=>box.querySelector(s),note=find('output'),online=find('.ac-online'),file=find('input')
  const show=s=>note.textContent=s
  const error=t('Не удалось выполнить действие. Проверьте файл, соединение и доступ к хранилищу.','Could not complete the action. Check the file, connection and browser storage.')
