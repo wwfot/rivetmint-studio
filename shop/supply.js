@@ -270,7 +270,7 @@ function preview(){
  $('#undo').disabled=!history.length
  $('#ms-name').textContent=$('#mt').value
  $('#ms-name').dataset.label=$('#mt').value
- paintChest();grid.replaceChildren();drawVariants();window.refreshGameText?.()
+ paintChest();grid.replaceChildren();drawVariants();showTrader()
  ;[...$('#themes').children].forEach((b,i)=>b.setAttribute('aria-pressed',theme===i))
  for(const b of $('#tools').children)b.setAttribute('aria-pressed',tool===b.dataset.tool)
  const seconds=Math.floor(Date.now()/1000),round=Math.floor(seconds/(60*(minutes||1)))+offset
@@ -315,14 +315,58 @@ form.onsubmit=e=>{
  a.download='config.yml';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
 }
 const traderName=$('#npc-name'),alerts=$('#npc-alerts')
-const npcDefaults={
- ru:{label:'&b&l{name} &8┃ {accent}{time} &8┃ &b&lПКМ',soon:'&b&l✦ {name} &8┃ &fНовые товары через {accent}{time}',updated:'&b&l✦ {name} &8┃ &f&lТовары обновлены! &b/supply &7· Следующая смена через &f&l{time}'},
- en:{label:'&b&l{name} &8┃ {accent}{time} &8┃ &b&lRMB',soon:'&b&l✦ {name} &8┃ &fNew stock in {accent}{time}',updated:'&b&l✦ {name} &8┃ &f&lStock refreshed! &b/supply &7· Next rotation in &f&l{time}'}
+// Standard Minecraft formatting codes work with MintSupply's ChatColor parser.
+const chatColors=window.mintChatColors={
+ '3':'#00aaaa','6':'#ffaa00','7':'#aaaaaa','8':'#555555','9':'#5555ff',
+ a:'#55ff55',b:'#55ffff',c:'#ff5555',d:'#ff55ff',e:'#ffff55',f:'#ffffff'
+}
+// Pair each pane with a legible highlight for single-colour and dark menus.
+const shades={P:'bd8aff',H:'ffaccf',D:'819dff',C:'46ded3',N:'72d78a',F:'edb788'}
+function chatCode(id){
+ return shades[id]?'x&'+shades[id].split('').join('&'):textPairs[id][0]
+}
+const textPairs={B:'bf',G:'ae',A:'6e',K:'7b',R:'c6',W:'f7',Y:'e6',P:'db',
+ M:'dc',H:'df',D:'9b',C:'3b',L:'7f',S:'7e',N:'a6',F:'6f'}
+function traderTemplates(){
+ const counts=new Map()
+ for(const id of layout)if(textPairs[id])counts.set(id,(counts.get(id)||0)+1)
+ const panes=[...counts.keys()].sort((a,b)=>counts.get(b)-counts.get(a))
+ // Keep dark filler in the background. Night intentionally uses silver on blue.
+ const night=theme===3&&counts.has('K')&&panes.every(id=>'KB'.includes(id))
+ const active=night?panes:panes.filter(id=>!'KSL'.includes(id))
+ const first=active[0]||panes[0]
+ const main=first?chatCode(first):'f',fallback=first?textPairs[first][1]:'e'
+ const second=active.map(chatCode).find(code=>code!==main)||fallback
+ const name='&'+main+'&l',time='&'+second+'&l{time}',command='&'+main+'/supply'
+ function lines(click,soon,updated,next){
+  return {
+   label:name+'{name} &8┃ '+time+' &8┃ '+name+click,
+   soon:name+'✦ {name} &8┃ &f'+soon+' '+time,
+   updated:name+'✦ {name} &8┃ &f&l'+updated+' '+command+' &7· '+next+' '+time
+  }
+ }
+ return {
+  ru:lines('ПКМ','Новые товары через','Товары обновлены!','Следующая смена через'),
+  en:lines('RMB','New stock in','Stock refreshed!','Next rotation in')
+ }
+}
+function fallbackLine(el,line){
+ el.replaceChildren()
+ let color=chatColors.f,bold=false
+ for(const part of line.split(/(&x(?:&[0-9a-f]){6}|&[0-9a-fl])/g)){
+  if(part==='&l'){bold=true;continue}
+  if(part.startsWith('&x')){color='#'+part.slice(2).replaceAll('&','');bold=false;continue}
+  if(part.startsWith('&')&&chatColors[part[1]]){color=chatColors[part[1]];bold=false;continue}
+  if(!part)continue
+  const span=document.createElement('span')
+  span.style.color=color;span.style.fontWeight=bold?'bold':'normal'
+  span.textContent=part;el.append(span)
+ }
 }
 function npcYaml(){
  const enabled=alerts.value!=='off'
  const lines=['npc:','  chat: '+enabled,'  warnings: ['+(enabled?alerts.value:'')+']']
- for(const [lang,entries] of Object.entries(npcDefaults)){
+ for(const [lang,entries] of Object.entries(traderTemplates())){
   lines.push('  '+lang+':')
   for(const [key,value] of Object.entries(entries))lines.push('    '+key+': '+JSON.stringify(value))
  }
@@ -335,15 +379,13 @@ function showTrader(){
  const duration=[Math.floor(interval/60),interval%60,0].map(x=>String(x).padStart(2,'0')).join(':')
  $('#npc-code').textContent='/supply npc create '+name
  $('#npc-copy').textContent=t('Копировать','Copy')
- $('#npc-label').innerHTML='<b></b> ┃ <strong style="color:#ffbd55">00:00:59</strong> ┃ <b>'+(ru?'ПКМ':'RMB')+'</b>'
- $('#npc-soon').innerHTML='<b></b> ┃ '+(ru?'Новые товары через ':'New stock in ')+'<strong style="color:#ffbd55">00:01:00</strong>'
- $('#npc-done').innerHTML='<b></b> ┃ <strong>'+(ru?'Товары обновлены!':'Stock refreshed!')+'</strong> /supply · '+(ru?'Следующая смена через ':'Next rotation in ')+'<strong>'+duration+'</strong>'
- for(const el of document.querySelectorAll('.chat-sample div'))el.firstChild.textContent=(el.id==='npc-label'?'':'✦ ')+name
  $('#npc-soon').hidden=interval<=1||!alerts.value||alerts.value==='off'
  $('#npc-done').hidden=alerts.value==='off'
- const templates=npcDefaults[ru?'ru':'en']
+ const templates=traderTemplates()[ru?'ru':'en']
  for(const [id,key,time] of [['label','label','00:00:59'],['soon','soon','00:01:00'],['done','updated',duration]]){
-  $('#npc-'+id).dataset.line=templates[key].replace('{name}',name).replace('{time}',time).replace('{accent}','&6&l')
+  const el=$('#npc-'+id)
+  el.dataset.line=templates[key].replace('{name}',name).replace('{time}',time)
+  if(!window.refreshGameText)fallbackLine(el,el.dataset.line)
  }
  window.refreshGameText?.()
 }
@@ -352,8 +394,7 @@ $('#npc-copy').onclick=async()=>{
  try{await navigator.clipboard.writeText(code.textContent);$('#npc-copy').textContent=t('Скопировано','Copied')}
  catch{const range=document.createRange();range.selectNodeContents(code);getSelection().removeAllRanges();getSelection().addRange(range);$('#npc-copy').textContent=t('Выделено','Selected')}
 }
-for(const field of [traderName,alerts,$('#ml'),$('#mi')])field.addEventListener('input',showTrader)
-showTrader()
+for(const field of [traderName,alerts])field.addEventListener('input',showTrader)
 const brief=$('#brief'),variants=$('#variants'),note=$('#design-note')
 const prompts=[
  [t('Рубин','Ruby'),t('Хочу большое меню, с красным цветом, с тёмными акцентами','I want a large red menu with dark accents')],

@@ -70,10 +70,11 @@ function character(ch,bold,color){
 function draw(el,text,{shadow=true,limit=Infinity,scale=2,wrap=false}={}){
  const lines=[[]],words=[]
  let word=[],color=shadow?'#ffffff':'#404040',bold=false
- const colors={'8':'#727272','7':'#aaaaaa','6':'#ffaa00','b':'#55ffff','f':'#ffffff'}
- const plain=text.replace(/&[bfl678]/g,'')
- for(const token of text.match(/&[bfl678]|./gu)||[]){
-  if(token.length===2&&token[0]==='&'){
+ const colors=window.mintChatColors
+ const plain=text.replace(/&x(?:&[0-9a-f]){6}|&[0-9a-fl]/g,'')
+ for(const token of text.match(/&x(?:&[0-9a-f]){6}|&[0-9a-fl]|./gu)||[]){
+  if(token.startsWith('&x')){color='#'+token.slice(2).replaceAll('&','');bold=false}
+  else if(token.length===2&&token[0]==='&'){
    if(token==='&l')bold=true
    else{bold=false;color=colors[token[1]]}
   }else if(token===' '){if(word.length)words.push(word);word=[]}
