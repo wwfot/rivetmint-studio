@@ -1,0 +1,70 @@
+.shop .market-sky{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;background:linear-gradient(100deg,#eff8ff 12%,#d4ecff 58%,#a6d6fb);padding:clamp(24px,3vw,60px);color:#112334}
+.market-island{position:absolute;pointer-events:none;right:1%;top:0;width:40%;height:100%;object-fit:contain;z-index:-1}
+.market-copy{width:63%}
+.rm-root .market-sky .shop-heading{margin:14px 0}
+.rm-root .market-sky .shop-heading h1{font-size:clamp(36px,5vw,110px);letter-spacing:-.064em;line-height:1.04}
+.market-desc{font-size:clamp(16px,1.35vw,25px);line-height:1.45;max-width:43ch;color:#344f65;margin:0 0 22px}
+.market-actions{display:flex;gap:10px;flex-wrap:wrap}
+.market-actions :is(select,#open-pack){font:700 16px/1.2 RM,sans-serif;cursor:pointer;min-height:50px;border-radius:10px;letter-spacing:-.025em}
+.market-actions select{padding:10px 16px;border:1px solid #bbd5e8;color:#112334;background:white}
+.market-actions #open-pack{position:static;display:inline-flex;align-items:center;justify-content:center;padding:10px 18px}
+.shop .rm9-shelf:not(:has(.ms-banner:not([hidden]))),.shop .shop-meta[hidden],.shop .edition-tools[hidden],.shop .products:not(:has(article:not([hidden]))){display:none}
+.shop .rm9-shelf:has(.ms-banner[hidden]) .ms-banner:not([hidden]){grid-column:1/-1}
+.shop .rm9-shelf:has(.ms-banner[hidden]) :is(svg,img){max-width:180px}
+.edition-tools{display:flex;align-items:flex-start;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;margin:12px 0}
+.edition-tools details{flex:1 1 270px;min-width:0}
+.edition-tools summary,.edition-tools button,.release-link,.edition-body a{font:700 clamp(15px,1.1vw,20px)/1.35 RM,sans-serif;color:#225c88;cursor:pointer;padding:11px 0;min-height:44px;letter-spacing:-.015em}
+.edition-tools summary{text-align:right}
+.edition-tools details[open]{flex-basis:100%}
+.edition-tools details[open] summary{text-align:left}
+.edition-body{background:#edf6fd;padding:clamp(14px,2vw,34px);border-radius:16px;line-height:1.5;font-size:clamp(15px,1.2vw,21px)}
+.edition-body table{width:100%;margin:16px 0;border-collapse:collapse}
+.edition-body :is(td,th){border-bottom:1px solid #c8dce9;text-align:center;padding:10px 4px}
+.edition-body th:first-child{text-align:left;font-weight:600}
+.edition-body a{display:inline-flex}
+.release-link{align-self:flex-start;text-align:left}
+.edition-tools :is(summary,button):hover,.release-link:hover{text-decoration:underline}
+.shop .product-foot{margin-bottom:4px}
+.shop .edit-plugin{margin-top:0;min-height:42px}
+#access .pro-enquiry{background:#c9e8ff;color:#102334;border-radius:10px;min-height:50px;padding:12px 18px;font:750 17px RM,sans-serif}
+@media(min-width:901px) and (prefers-reduced-motion:no-preference){
+ .market-island{transition:transform .65s cubic-bezier(.2,.8,.2,1)}
+ .market-sky:hover .market-island{transform:translateY(-2%) scale(1.04)}
+}
+@media(max-width:740px){
+ .rm-root .shop .rm9-editions{margin-bottom:14px;border:0;padding:0}
+ .rm-root .shop .rm9-links{display:none}
+ .rm-root .shop .rm9-picker{width:100%}
+ .shop .market-sky{padding:19px 16px;border-radius:17px}
+ .market-copy{width:100%}
+ .market-island{right:-2%;height:140px;top:2px;width:43%}
+ .market-sky .rm-kicker{font-size:12px}
+ .rm-root .market-sky .shop-heading h1{max-width:7.7ch;font-size:clamp(29px,8.6vw,48px)}
+ .market-desc{font-size:15px;line-height:1.42;margin:16px 0;max-width:none}
+ .market-actions{display:grid;grid-template-columns:1fr 1.05fr;gap:6px}
+ .market-actions :is(select,#open-pack){width:100%;min-width:0;padding:6px;font-size:15px;gap:5px}
+ .market-actions #open-pack svg{display:none}
+ .market-actions #pack-size{min-width:23px;height:23px}
+ .shop.rm9-market .shop-tools{margin:15px 0;gap:8px}
+ .edition-tools{gap:0}
+ .edition-tools summary{text-align:left}
+ .rm-root .shop .ms-banner .rm9-badge{display:block;width:calc(100% - 55px)}
+ .rm-root .shop .ms-banner b{padding-right:56px}
+}
+@media(max-width:740px){
+ .shop .market-sky .rm-kicker{min-height:20px;letter-spacing:-.03em;font-size:12px}
+ .market-island{top:14px;right:-2%;height:105px;width:40%}
+ .market-actions #open-pack{padding:8px 4px;gap:6px;font-size:14px}
+ .market-actions select{font-size:16px}
+ .market-sky .market-copy .shop-heading{margin:12px 0}
+ .shop .market-desc{min-height:3em}
+}
+.shop .market-copy .market-desc{margin:0 0 20px;line-height:1.45}
+.edition-body thead th:not(:first-child){white-space:nowrap;overflow-wrap:normal;width:18%}
+@media(max-width:390px){
+ .edition-body{font-size:14px;padding:12px}
+ .edition-body :is(td,th){padding:10px 3px}
+ .edition-body thead th:first-child{font-size:13px}
+}
+.rm-root .shop .release-link[data-update]{color:#05664f}
+:is(.edition-tools button,.release-link)[data-update]::after{content:attr(data-update);display:block;text-align:left;color:#046b54;font-size:14px;margin-top:3px}

@@ -3,6 +3,9 @@
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
 const t=(ru,en)=>document.documentElement.lang==='ru'?ru:en
 const query=$('#shop-q'),pack=$('#pack'),info=$('#details')
+const version=$('#mc-version')
+const utilityVersion='1.20.4',supplyVersion='1.21.4'
+const matchVersion=v=>!version||version.value==='all'||version.value===v
 const key='rm.plugins.v1'
 const terms={
  welcome:'приветствие вход игрок join greeting',
@@ -13,8 +16,8 @@ const products=all('[data-product]').map(el=>{
  const id=el.dataset.product
  const name=el.querySelector('h2').textContent
  return {el,id,name,add:el.querySelector('[data-add]'),url:el.querySelector('a[download]').getAttribute('href'),
-  keywords:[name,"1.20.4 paper spigot",el.querySelector('p').textContent,'/'+id,terms[id]].join(' ').toLowerCase()}
-})
+  keywords:[name,utilityVersion,'paper spigot java 17 java17 1.0.0 бесплатно free',el.querySelector('p').textContent,'/'+id,terms[id]].join(' ').toLowerCase()}
+}).sort((a,b)=>Object.keys(terms).indexOf(a.id)-Object.keys(terms).indexOf(b.id))
 let selected=new Set(),category='all',persistent=true
 function load(){
  try{
@@ -25,14 +28,15 @@ function load(){
 function announce(msg){$('#shop-status').textContent=msg}
 function filter(){
  const words=query.value.trim().toLowerCase().split(/\s+/)
- const supply=$('.ms-banner')
- const terms='mintsupply mint supply lite /supply скупщик ресурсы экономика рынок цена товары market resources economy sell 1.21.4 paper purpur'
- supply.hidden=!['all','market'].includes(category)||!words.every(w=>terms.includes(w))
+ const supply=$('.ms-banner:not(.mp-store)')
+ const terms='mintsupply mint supply /supply скупщик ресурсы экономика рынок цена товары продажа лавки магазин меню market resources economy sell shops npc нпс menu paper purpur java 21 java21 vault бета beta '+supplyVersion
+ const market=matchVersion(supplyVersion)&&['all','market'].includes(category)
+ supply.hidden=!market||!words.every(w=>(terms+' studio lite бесплатно free 0.6.0 фиксированные цены fixed prices').includes(w))
  let count=supply.hidden?0:1
  const pro=$(".mp-store")
- if(pro){pro.hidden=!["all","market"].includes(category)||!words.every(w=>(terms+" pro premium премиум лимиты спрос репутация demand limits reputation").includes(w));if(!pro.hidden)count++}
+ if(pro){pro.hidden=!market||!words.every(w=>(terms+' pro premium платная paid премиум лимиты спрос репутация динамические цены журнал выплат demand limits quotas reputation dynamic pricing ledger').includes(w));if(!pro.hidden)count++}
  for(const {el,keywords} of products){
-  el.hidden=(category!=='all'&&category!==el.dataset.category)||!words.every(w=>keywords.includes(w))
+  el.hidden=!matchVersion(utilityVersion)||(category!=='all'&&category!==el.dataset.category)||!words.every(w=>keywords.includes(w))
   if(!el.hidden) count++
  }
  all('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===category)))
@@ -42,11 +46,20 @@ function filter(){
  announce(t('Найдено ','Results ')+count)
 }
 all('[data-filter]').forEach(b=>b.onclick=()=>{category=b.dataset.filter;filter()})
+version?.addEventListener('change',filter)
 query.oninput=filter
 $('#clear-search').onclick=()=>{query.value='';filter();query.focus()}
-$('#reset-shop').onclick=()=>{category='all';$('#clear-search').click()}
+function resetFilters(){
+ category='all'
+ if(version)version.value='all'
+ query.value=''
+ filter()
+}
+$('#reset-shop').onclick=()=>{resetFilters();query.focus()}
 const addLabel=t('Добавить в набор','Add to pack'),removeLabel=t('Убрать из набора','Remove from pack')
 function badge(){
+ const toggleButton=info.querySelector('#toggle-plugin')
+ if(toggleButton)toggleButton.textContent=selected.has(toggleButton.dataset.plugin)?removeLabel:addLabel
  $('#review-pack').hidden=!selected.size
  $('#review-pack span').textContent='('+selected.size+')'
  $('#pack-size').textContent=selected.size
@@ -66,6 +79,8 @@ function toggle(p){
  announce(t('В наборе ','In pack ')+selected.size)
 }
 function renderPack(){
+ const focused=document.activeElement
+ const activeId=focused?.dataset.remove
  const items=products.filter(p=>selected.has(p.id))
  $('#pack-list').innerHTML=items.map(p=>'<div class="pack-item" data-product-icon="'+p.id+'"><img width="60" height="60" alt="" src="shop/'+p.id+'.webp"><b>'+p.name+'</b><button data-remove="'+p.id+'" aria-label="'+removeLabel+' · '+p.name+'">×</button></div>').join('')
  const a=$('#pack-download')
@@ -74,14 +89,19 @@ function renderPack(){
  else a.removeAttribute('href')
  $('#pack-note').textContent=(items.length?t('Бесплатно · Плагины и инструкция в одном ZIP.','Free · Plugins and installation guide in one ZIP.'):t('Нажмите плюс на карточке плагина, чтобы добавить его в набор.','Use the plus button on a plugin to add it to your pack.'))+
   (persistent?'':t(' Набор доступен до закрытия страницы.',' The pack is available until you leave the page.'))
+ if(activeId||(focused===a&&!items.length)){
+  const next=all('#pack-list [data-remove]').find(b=>b.dataset.remove===activeId)
+  ;(next||$('#continue')).focus()
+ }
 }
+$('#pack-note').setAttribute('role','status')
 $('#pack-list').onclick=e=>{
  const b=e.target.closest('[data-remove]')
  if(!b)return
- const i=all('[data-remove]').indexOf(b)
+ const i=all('#pack-list [data-remove]').indexOf(b)
  toggle(products.find(p=>p.id===b.dataset.remove))
  renderPack()
- const left=all('[data-remove]')
+ const left=all('#pack-list [data-remove]')
  ;(left[i]||left[i-1]||$('#continue')).focus()
 }
 let trigger=null,linked=false
@@ -111,10 +131,10 @@ function details(p,b,fromLink=false){
  }
  $('.info-controls').append(customize)
  const add=$('#toggle-plugin')
- const label=()=>add.textContent=selected.has(p.id)?removeLabel:addLabel
- label()
- add.onclick=()=>{toggle(p);label()}
- $('.copy').onclick=async e=>{
+ add.dataset.plugin=p.id
+ add.textContent=selected.has(p.id)?removeLabel:addLabel
+ add.onclick=()=>toggle(p)
+ $('#info .copy').onclick=async e=>{
   const button=e.currentTarget
   const url=new URL(location.pathname,location.href)
   url.hash=p.id
@@ -152,12 +172,17 @@ for(const d of [info,pack]){
 function openLink(){
  const p=products.find(p=>'#'+p.id===location.hash)
  if(p){
-  if(p.el.hidden){query.value='';category='all';filter()}
+  if(p.el.hidden)resetFilters()
   details(p,p.el.querySelector('[data-info]'),true)
  }else if(info.open)info.close()
 }
 addEventListener('hashchange',openLink)
-addEventListener('storage',e=>{if(!e.key||e.key===key){load();badge();if(pack.open)renderPack()}})
-addEventListener('pageshow',e=>{if(e.persisted&&persistent){load();badge();filter()}})
+function syncPack(){
+ load()
+ badge()
+ if(pack.open)renderPack()
+}
+addEventListener('storage',e=>{if(!e.key||e.key===key)syncPack()})
+addEventListener('pageshow',e=>{if(e.persisted&&persistent){syncPack();filter()}})
 load();badge();filter();openLink()
 })()

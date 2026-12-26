@@ -1,0 +1,82 @@
+{
+  "welcome": [
+    {
+      "version": "1.0.0",
+      "file": "MintWelcome-1.0.0.zip",
+      "bytes": 3420,
+      "sha256": "7115e1a5f81d277d15d4ec9c6f7682400e9c527f82c06c5c65a671e21cc93ece",
+      "jar": "MintWelcome-1.0.0.jar",
+      "license": "unspecified"
+    }
+  ],
+  "links": [
+    {
+      "version": "1.0.0",
+      "file": "MintLinks-1.0.0.zip",
+      "bytes": 3796,
+      "sha256": "c7332f586594e54fb3d053734396d469392dafb6d863ad406b2db305fad5c733",
+      "jar": "MintLinks-1.0.0.jar",
+      "license": "unspecified"
+    }
+  ],
+  "coords": [
+    {
+      "version": "1.0.0",
+      "file": "MintCoords-1.0.0.zip",
+      "bytes": 3215,
+      "sha256": "8a8a472f43bea6e10db7ce5e94f45b553dc87e4e46b9e6162a863643200c805c",
+      "jar": "MintCoords-1.0.0.jar",
+      "license": "unspecified"
+    }
+  ],
+  "supply": [
+    {
+      "version": "0.6.0-beta",
+      "file": "MintSupply-0.6.0-beta.zip",
+      "bytes": 40704,
+      "sha256": "a945376949d67fe61c98919f5e9f37ecbc81c770e8b76c46df2848be1775805c",
+      "jar": "MintSupply-0.6.0-beta.jar",
+      "license": "unspecified"
+    },
+    {
+      "version": "0.5.0-beta",
+      "file": "MintSupply-0.5.0-beta.zip",
+      "bytes": 37347,
+      "sha256": "62a482e287cb9289b2ee02a4e2d1632ef1c36761cf141b73dd138ebb2c3377f1",
+      "jar": "MintSupply-0.5.0-beta.jar",
+      "license": "unspecified"
+    },
+    {
+      "version": "0.4.0-beta",
+      "file": "MintSupply-0.4.0-beta.zip",
+      "bytes": 30480,
+      "sha256": "bb531101a106a5c435dd63eb93997dd27fe04b2718fcd41936d444b6662c868d",
+      "jar": "MintSupply-0.4.0-beta.jar",
+      "license": "unspecified"
+    },
+    {
+      "version": "0.3.0-beta",
+      "file": "MintSupply-0.3.0-beta.zip",
+      "bytes": 29977,
+      "sha256": "b4e3cd208f38b53e3bf4cd513125faa5419c21518c83810d99279f962f720122",
+      "jar": "MintSupply-0.3.0-beta.jar",
+      "license": "unspecified"
+    },
+    {
+      "version": "0.2.0-beta",
+      "file": "MintSupply-0.2.0-beta.zip",
+      "bytes": 16289,
+      "sha256": "21ac5825e8e64d37d4fc2f5ef8b0aa2be74de8d58e04a4266ac0a45baed19cd8",
+      "jar": "MintSupply-0.2.0-beta.jar",
+      "license": "unspecified"
+    },
+    {
+      "version": "0.1.0-beta",
+      "file": "MintSupply-0.1.0-beta.zip",
+      "bytes": 14842,
+      "sha256": "e0f7d203469be15e650ab41d2178229b77db88026220abd7ca86f9e1a172a8e1",
+      "jar": "MintSupply-0.1.0-beta.jar",
+      "license": "unspecified"
+    }
+  ]
+}

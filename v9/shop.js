@@ -76,7 +76,7 @@ function init(){
   editions.append(free,paid)
   const switches=[
    [free,t('Бесплатно','Free'),t('Фиксированные цены, до 12 лавок, NPC и визуальный редактор меню.','Fixed prices, up to 12 shops, NPCs and a visual menu editor.'),t('Открыть Studio','Open Studio')],
-   [paid,t('Платная бета','Paid beta'),t('Всё из Studio, плюс динамические цены, лимиты, репутация и журнал выплат.','Everything in Studio plus dynamic pricing, quotas, reputation and a payment ledger.'),t('Попробовать Pro','Try Pro')]
+   [paid,t('Бета · ориентир 990 ₽','Beta · est. €14.90'),t('Всё из Studio, плюс динамические цены, лимиты, репутация и журнал выплат.','Everything in Studio plus dynamic pricing, quotas, reputation and a payment ledger.'),t('Попробовать Pro','Try Pro')]
   ]
   for(const [a,tag,description,cta] of switches){
    const info=a.querySelector('div')
@@ -99,8 +99,6 @@ function init(){
   meta.prepend(el('b','',t('Серверные утилиты','Server utilities')))
   const search=main.querySelector('#shop-q')
   search.placeholder=t('Название или команда','Name or command')
-  const lead=el('p','rm9-shop-lead',t('Настройте экономику сервера или соберите набор для чата и навигации. Перед загрузкой проверьте версию Minecraft.','Configure your server economy or build a pack for chat and navigation. Check the Minecraft version before downloading.'))
-  main.querySelector('.shop-heading').after(lead)
  }else if(!pro){
   const form=main.querySelector('#ms-form')
   const shortcuts=el('nav','rm9-editor-links')
