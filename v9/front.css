@@ -1,0 +1,41 @@
+.v9-home .intro9{display:grid;grid-template-columns:55% 45%;align-items:center;position:relative;background:linear-gradient(110deg,#f3f9ff 9%,#dcefff 80%,#cce8ff);border-radius:26px;margin:1.6vw 0;isolation:isolate;color:#101d2a}
+.copy9{padding:7% 0 7% 7%;position:relative;z-index:1}
+.label9{display:flex;align-items:center;gap:12px;font-size:clamp(14px,1.14vw,23px);font-weight:680;letter-spacing:-.025em}
+.label9 i{width:1em;height:1em;background:repeating-linear-gradient(90deg,#3487cd 0 21%,transparent 21% 39%);transform:skewX(-19deg);margin-left:3px}
+.v9-home .intro9 h1{margin:.33em 0 .28em;font-size:min(6.12vw,128px);letter-spacing:-.079em;font-weight:780;line-height:1.02}
+.v9-home .copy9 p{font-size:clamp(16px,1.36vw,30px);max-width:25em;letter-spacing:-.027em;line-height:1.45;color:#354f66;text-wrap:pretty}
+.go9{display:flex;gap:12px;margin-top:clamp(22px,2.4vw,52px)}
+.go9 a{font-size:clamp(15px,1.2vw,24px);font-weight:740;background:#101d2a;color:white;padding:1em 1.4em;gap:1.5em;border-radius:14px}
+.go9 a+a{color:#101d2a;background:#fff}
+.go9 a svg{transition:transform .3s var(--curve)}
+.go9 a:hover svg{transform:translate(2px,-2px)}
+.go9 a:hover{transform:translateY(-3px);box-shadow:0 10px 24px #0633521a}
+.mark9{aspect-ratio:1;position:relative;width:100%}
+.mark9:before{content:'';position:absolute;bottom:1%;width:73%;left:14%;height:13%;background:radial-gradient(closest-side,#25528751,transparent);filter:blur(7px)}
+.mark9 canvas,.mark9 img{position:absolute;width:100%;height:100%;inset:0;object-fit:contain}
+.mark9.live img,.mark9 button[hidden]{display:none}
+.mark9 button{position:absolute;bottom:5%;right:5%;font-size:14px;font-weight:700;color:#214c74;padding:0 14px;border:1px solid #6186a952;border-radius:30px;background:#eff8ffb3}
+.mark9 button:hover,.mark9 button[aria-pressed=true]{background:white}
+.v9-home .rm-routes a{border-radius:22px}
+.v9-home .rm-routes h2{font-size:clamp(34px,4vw,88px)}
+.v9-home .rm-routes small{border-radius:9px}
+.v9-home .rm-area,.v9-home .rm-end{margin-top:clamp(54px,6vw,128px)}
+.v9-home .rm-area h2{font-size:clamp(32px,4vw,92px);letter-spacing:-.06em}
+.v9-home .rm-end{background:#dcefff;color:#101d2a;padding:clamp(26px,4vw,84px);border-radius:24px}
+.v9-home .rm-end h2{font-size:clamp(37px,5.75vw,128px);line-height:1.05}
+.v9-home .rm-primary{background:#101d2a;color:#fff;border-radius:14px}
+@media(max-width:780px){
+.v9-home .intro9{grid-template-columns:1fr;margin:14px 0;overflow:hidden;border-radius:20px}
+.copy9{padding:7% 5.3% 0}
+.v9-home .intro9 h1{font-size:10.45vw;margin:.43em 0 .37em;letter-spacing:-.074em}
+.v9-home .copy9 p{font-size:clamp(15px,3.98vw,20px)}
+.label9{font-size:clamp(12px,3.4vw,17px)}
+.go9{gap:8px}
+.go9 a{flex:1;padding:14px 1px;gap:6px;font-size:clamp(13px,3.75vw,20px);border-radius:11px}
+.go9 a svg{width:16px}
+.mark9{width:min(100%,360px);margin:auto}
+.mark9 button{bottom:3%;right:3%;font-size:12px;min-height:44px}
+.v9-home .rm-routes a{border-radius:18px}
+}
+.mark9 button{left:4%;right:auto;bottom:3%}
+.mark9:before{bottom:0}

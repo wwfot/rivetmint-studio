@@ -1,0 +1,99 @@
+/* Catalogue and paired MintSupply editions. */
+.rm-root main.rm9-market{
+ --ink9:#101d2a;--frost9:#edf5fb;--edge9:#d3e2ef;--sea9:#255e8a;
+ --blue:#255e8a;--accent:#255e8a;--rmfg:#101d2a;
+ color:var(--ink9);padding-top:clamp(18px,2.4vw,36px);
+ scroll-margin-top:calc(var(--rmbar,90px) + 10px)
+}
+.rm9-market :is(#ms-list,#plugin-catalog,#themes,#designer,#npc,#studio,#player,#editor,#install,#access,#exchange){scroll-margin-block:calc(var(--rmbar,90px) + 20px) 110px}
+.rm9-market .rm9-editions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--edge9);padding-bottom:12px;margin-bottom:clamp(21px,2.6vw,42px)}
+.rm9-market .rm9-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rm9-market .rm9-links :is(a,span),.rm9-market .rm9-picker,.rm9-market .rm9-editor-links a{font:700 clamp(14px,1.1vw,18px)/1.2 RM,sans-serif;letter-spacing:-.02em;color:var(--sea9);display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:9px;text-decoration:none}
+.rm9-market .rm9-links [aria-current=page]{color:var(--ink9);background:#d6ecfc}
+.rm9-market .rm9-picker{display:block;border:1px solid var(--edge9);background:white;cursor:pointer;font-size:16px;max-width:100%;padding-right:7px}
+.rm9-market .rm9-editor-links{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.rm9-market .rm9-editor-links a{border:1px solid var(--edge9);padding-inline:11px}
+.rm9-market .rm9-editor-links a:hover,.rm9-market .rm9-links a:hover{background:#d6ecfc;color:var(--ink9)}
+.rm9-market .rm9-picker:focus-visible,.rm9-market .rm9-links a:focus-visible,.rm9-market .rm9-shelf a:focus-visible,.rm9-market .rm9-editor-links a:focus-visible{outline:3px solid #4991c6;outline-offset:3px}
+.rm9-market.shop h1,.rm9-market .ms-hero h1{letter-spacing:-.068em;line-height:1.04;font-size:clamp(44px,5.9vw,114px);color:var(--ink9)}
+.rm9-market .rm9-shop-lead{font:550 clamp(17px,1.32vw,23px)/1.47 RM,sans-serif;color:#465e75;max-width:65ch;letter-spacing:-.023em}
+.rm9-market .shop-tools{margin:clamp(22px,2.5vw,36px) 0}
+.rm9-market .shop-tools :is(.rm-tabs,.shop-find){background:var(--frost9);border-radius:11px}
+.rm9-market .shop-tools .rm-tabs button{border-radius:8px}
+.rm9-market .shop-find{width:clamp(352px,27vw,470px);font-size:16px}
+.rm9-market .shop-find:focus-within{box-shadow:0 0 0 2px #5296ce}
+.rm9-market .rm9-shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,28px)}
+.rm9-market .rm9-shelf .ms-banner{display:grid;grid-template-columns:minmax(0,1fr) 30%;grid-template-rows:1fr auto;align-content:space-between;align-items:start;gap:24px 12px;padding:clamp(20px,2.15vw,45px);margin:0;border-radius:18px;background:#dcedfb;color:var(--ink9);letter-spacing:-.02em;text-decoration:none}
+.rm9-market .rm9-shelf .mp-store{background:#152b40;color:#f3f9ff}
+.rm9-market .rm9-shelf .ms-banner[hidden]{display:none}
+.rm9-market .ms-banner :is(img,svg){grid-row:1/3;grid-column:2;align-self:center;justify-self:center;width:113%;height:auto;max-width:none;transform-origin:center}
+.rm9-market .ms-banner b{display:block;font:800 clamp(24px,2.28vw,46px)/1.11 RM,sans-serif;margin:12px 0 10px;letter-spacing:-.055em}
+.rm9-market .ms-banner span{font-size:clamp(16px,1.14vw,20px);line-height:1.46;color:#38536c}
+.rm9-market .mp-store span{color:#c5dded}
+.rm9-market .ms-banner .rm9-badge{font:700 clamp(12px,.9vw,16px)/1.4 RM,sans-serif;color:#245176}
+.rm9-market .mp-store .rm9-badge{color:#ffe3a0}
+.rm9-market .ms-banner strong{display:block;align-self:end;color:inherit;font-size:clamp(16px,1.13vw,20px);width:auto;text-align:left;letter-spacing:-.018em}
+.rm9-market .shop-meta{margin-top:clamp(26px,3.8vw,60px);padding-top:18px;border-top:1px solid var(--edge9);font-size:clamp(15px,1.14vw,19px);gap:10px 24px}
+.rm9-market .shop-meta b{font-size:clamp(24px,2.1vw,36px);color:var(--ink9);letter-spacing:-.04em;margin-right:auto}
+.rm9-market .product-art{border-radius:14px}
+.rm9-market .product-art span{border-radius:7px;background:#ffffffdf}
+.rm9-market .product-art .add-pack{width:44px;height:44px;display:grid;place-items:center}
+.rm9-market.shop :is(.rm-primary,#open-pack),.rm9-market.ms :is(.ms-hero,.ms-preview,#designer) .rm-primary,.rm9-market.mp .mp-links a:first-child{border-radius:10px;background:var(--ink9);color:white}
+.rm9-market .ms-hero{margin:0 0 26px;background:#dcedfb;border-radius:18px;gap:16px;padding:clamp(22px,3.6vw,66px)}
+.rm9-market .ms-hero p{color:#2e4960}
+.rm9-market .ms-hero .rm-actions{display:flex;flex-wrap:wrap;gap:6px 18px}
+.rm9-market .ms-hero .rm-actions a:not(.rm-primary){font-size:16px;font-weight:720;color:#164f78}
+.rm9-market.ms :is(#designer,#npc,.studio-bar,.ms-preview){background:var(--frost9);border:1px solid var(--edge9);border-radius:14px}
+.rm9-market.ms .pro-link{font-size:clamp(16px,1.3vw,20px);letter-spacing:-.02em}
+.rm9-market.ms .ms-preview{top:calc(var(--rmbar,90px) + 12px)}
+.rm9-market.ms .ms-fields :is(input,select),.rm9-market.ms .ms-row :is(input,select){background:white;border-color:#bdd3e4}
+.rm9-market.mp .mp-launch{padding-top:8px}
+.rm9-market.mp .mp-intro h1{margin-top:20px;margin-bottom:30px}
+.rm9-market.mp .exchange{background:#152b40;box-shadow:none;border-radius:18px}
+.rm9-market.mp #access{padding:clamp(18px,3.8vw,64px);background:var(--frost9);border:0;border-radius:18px}
+.rm9-market.mp .rm9-sale-demo{display:none}
+.rm9-market.mp .mp-links a#configure{color:white;background:var(--ink9);border-radius:10px;text-decoration:none;padding:14px 18px}
+@media(min-width:901px){
+ .rm9-market .rm9-shelf .ms-banner:only-child,.rm9-market .rm9-shelf .ms-banner:has(+[hidden]),.rm9-market .rm9-shelf [hidden]+.ms-banner{grid-column:1/-1;grid-template-columns:minmax(0,1fr) clamp(140px,14vw,230px)}
+}
+@media(max-width:900px){
+ .rm9-market .rm9-shelf{grid-template-columns:1fr}
+ .rm9-market .rm9-shelf .ms-banner{grid-template-columns:1fr clamp(100px,23vw,166px);gap:15px 10px}
+ .rm9-market.mp .rm9-sale-demo{display:inline-flex}
+ .rm9-market.mp .mp-links a#configure{color:inherit;background:transparent;padding:0;text-decoration:underline}
+ .rm9-market .shop-find{width:100%}
+ .rm9-market .shop-meta b{width:100%}
+ .rm9-market .shop-meta{gap:4px 14px}
+ .rm9-market .shop-heading{align-items:flex-start;flex-wrap:wrap;gap:14px}
+}
+@media(max-width:600px){
+ .rm9-market .rm9-editions{gap:6px}
+ .rm9-market .rm9-links{justify-content:space-between;width:100%;gap:2px}
+ .rm9-market .rm9-links :is(a,span){min-height:42px;padding:8px 9px;justify-content:center;flex:1}
+ .rm9-market .rm9-picker{width:100%;font-size:16px}
+ .rm9-market .rm9-shelf .ms-banner{grid-template-columns:minmax(0,1fr) 23%;padding:18px 15px;position:relative;gap:12px}
+ .rm9-market .rm9-shelf .ms-banner div{grid-column:1/-1}
+ .rm9-market .ms-banner :is(img,svg){position:absolute;top:6px;right:4px;width:75px}
+ .rm9-market .ms-banner b{font-size:clamp(20px,5.9vw,28px);margin:9px 0;padding-right:42px}
+ .rm9-market .ms-banner span{font-size:15px}
+ .rm9-market .rm9-shelf .ms-banner strong{grid-column:1/-1}
+ .rm9-market .shop-meta{font-size:14px}
+ .rm9-market .shop-tools .rm-tabs{width:100%;display:grid;grid-template-columns:auto auto;gap:4px}
+ .rm9-market .shop-tools .rm-tabs button{display:flex;justify-content:center}
+ .rm9-market .shop-heading #open-pack{font-size:15px}
+ .rm9-market .ms-hero h1{font-size:clamp(37px,11vw,57px)}
+ .rm9-market .ms-hero .rm-actions{gap:3px 14px}
+ .rm9-market .ms-hero .rm-actions a:not(.rm-primary){font-size:15px}
+ .rm9-market .rm9-editor-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rm9-market .rm9-editor-links a{font-size:14px}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+ .rm9-market .ms-banner :is(img,svg),.rm9-market .product-art img{transition:transform .35s cubic-bezier(.2,.7,.25,1)}
+ .rm9-market .ms-banner:hover :is(img,svg){transform:translateY(-5px) rotate(3deg)}
+ .rm9-market .products article:has(.product-row button:hover) img{transform:translateY(-3%) scale(1.05)}
+}
+@media(max-width:720px){
+ .rm9-market .shop-heading{position:relative;margin-top:12px}
+ .rm9-market .shop-heading #open-pack{top:-57px;right:0;font-size:14px}
+ .rm9-market .shop-heading h1{font-size:clamp(34px,9vw,54px)}
+}

@@ -1,0 +1,77 @@
+/* Catalogue and service routes only */
+#main:has(.catalog-bar,.service-page),#main.lp{--ice:#edf5fb;--catalog-ink:#101d2a;--sky:#2476b8}
+body #main :is(#catalog,#services) .panorama.panorama{
+  background:var(--ice);color:var(--catalog-ink);padding:clamp(24px,3.3vw,72px);border-radius:24px;
+  min-height:clamp(390px,33vw,700px);overflow:hidden
+}
+body #main :is(#catalog,#services) .panorama.panorama::before{display:none}
+body #main :is(#catalog,#services) .panorama .key-art{
+  inset:10px 10px 10px auto;width:49%;height:calc(100% - 20px);border-radius:16px;object-fit:cover;object-position:55% center
+}
+body #main .panorama.panorama .catalog-copy{width:53%;padding:0 3% 0 0;color:var(--catalog-ink)}
+body #main .panorama.panorama .catalog-copy h1{font-size:clamp(56px,5.25vw,115px);margin:.29em 0;letter-spacing:-.061em;color:inherit}
+body #main .panorama.panorama .catalog-copy p{color:#394f63;font-size:clamp(16px,1.22vw,24px);max-width:43ch;line-height:1.48}
+body #main .panorama.panorama .catalog-label{color:inherit;gap:12px}
+body #main .panorama.panorama .catalog-label [aria-current]{background:white;border:1px solid #c7dcea;color:#185e99}
+body #main .panorama.panorama .catalog-copy .store-entry{color:#185e99}
+body #main .panorama.panorama .catalog-actions{gap:8px 18px;font-size:15px;margin-top:24px}
+body #main .panorama.panorama .catalog-actions a{color:var(--catalog-ink);display:inline-flex;align-items:center;min-height:44px}
+body #main .panorama.panorama .catalog-actions a:first-child{background:var(--catalog-ink);color:white;padding:15px 20px}
+body #main .panorama.panorama .catalog-actions a:first-child:hover{background:#216da9}
+#main .v9-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:50px 0 20px;scroll-margin-top:125px}
+#main .v9-tools h2{margin:0 auto 0 0;font-size:clamp(32px,3vw,70px);letter-spacing:-.052em;line-height:1.2}
+#main .v9-tools sup{font-size:.42em;color:var(--sky);letter-spacing:0;vertical-align:super}
+#main .v9-tools :is(.find,select){
+  display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #ccdae6;border-radius:12px;
+  padding:0 14px;min-height:48px;color:var(--catalog-ink);font:500 16px RM,sans-serif;width:auto;margin:0
+}
+#main .v9-tools .find:focus-within{outline:2px solid var(--sky)}
+#main .v9-tools .find input{font:inherit;color:inherit;background:transparent;border:none;min-width:0;width:100%}
+body #main :is(#catalog,#services) .catalog-bar{display:block;margin:0 0 16px;padding:0;position:relative;top:auto}
+body #main .catalog-bar :is(.filters,#b-groups){display:flex;gap:6px;max-width:100%;flex-wrap:wrap;padding:0;border:none}
+body #main .catalog-bar :is(.filters,#b-groups) button{
+  background:var(--ice);color:var(--catalog-ink);border:none;border-radius:28px;min-height:44px;padding:9px 16px;
+  font-size:15px;transition:background .22s,color .22s
+}
+body #main .catalog-bar :is(.filters,#b-groups) button[aria-pressed=true]{background:var(--catalog-ink);color:white}
+body #main :is(#cards,#b-catalog) article:is(.card,[id]){border-color:#d6e2eb}
+body #main :is(#cards,#b-catalog) article:is(.card,[id])>a{padding-right:105px;grid-template-columns:clamp(64px,6.8vw,130px) 1fr}
+body #main :is(#cards,#b-catalog) article:is(.card,[id]) :is(.sprite,.b-art){transition:transform .35s cubic-bezier(.17,.8,.24,1)}
+body #main .service-page #detail .detail-cover,body #main.lp .lp-hero{background:var(--ice);border-radius:22px;padding:clamp(20px,3.3vw,72px);color:var(--catalog-ink)}
+body #main.lp .lp-hero{margin-block:24px 48px;gap:4%}
+body #main .service-page #detail .detail-cover .v9-cost{display:block;font:650 clamp(17px,1.35vw,24px)/1.4 RM,sans-serif;letter-spacing:-.02em;color:#195987;margin:14px 0}
+body #main .service-page #detail .detail-cover .btn,body #main.lp .lp-hero .rm-actions a:first-child{background:var(--catalog-ink);color:white}
+@media (hover:hover){
+  body #main .catalog-bar :is(.filters,#b-groups) button:hover{background:#c9e6fa}
+  body #main :is(#cards,#b-catalog) article>a:hover h3{color:#1866a6}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  body #main :is(#cards,#b-catalog) article:is(.card,[id])>a:hover :is(.sprite,.b-art){transform:translateY(-4px) scale(1.09)}
+}
+@media(max-width:1050px){
+  body #main :is(#cards,#b-catalog) article:is(.card,[id])>a{grid-template-columns:58px 1fr;gap:6px 12px}
+}
+@media(max-width:780px){
+  body #main :is(#catalog,#services) .panorama.panorama{display:flex;flex-direction:column;align-items:stretch;padding:8px;min-height:0;margin:14px 0}
+  body #main :is(#catalog,#services) .panorama .key-art{position:relative;inset:auto;width:100%;height:clamp(128px,38vw,230px)}
+  body #main .panorama.panorama .catalog-copy{width:100%;padding:16px 10px 8px}
+  body #main .panorama.panorama .catalog-copy h1{font-size:clamp(38px,11vw,60px)}
+  body #main .panorama.panorama .catalog-actions{font-size:14px;gap:0 12px;margin-top:14px}
+  body #main .panorama.panorama .catalog-actions a:first-child{padding:10px 14px}
+  #main .v9-tools{margin:28px 0 12px;gap:8px;scroll-margin-top:94px}
+  #main .v9-tools h2{width:100%;margin-bottom:6px}
+  #main .v9-tools .find{min-width:0;flex:1;padding:0 8px}
+  #main .v9-tools select{font-size:14px;padding:0 5px;max-width:47%}
+  body #main .catalog-bar :is(.filters,#b-groups){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:6px}
+  body #main .catalog-bar :is(.filters,#b-groups) button{flex:none;padding:8px 12px;font-size:14px}
+  body #main.lp .lp-hero{gap:24px}
+}
+body #main .catalog-bar :is(.filters,#b-groups) button::after{display:none}
+body #main .panorama.panorama .catalog-actions a+a{background:transparent}
+#main .v9-tools select{min-width:132px}
+@media(max-width:780px){
+  #main .v9-tools select{min-width:0;width:124px}
+}
+[data-theme=dark] #main .v9-tools sup{color:#92d2ff}
+[data-theme=dark] #main:is(.lp,:has(.catalog-bar,.service-page)) :is(.panorama,.detail-cover,.lp-hero){--ink:#101d2a}
+[data-theme=dark] #main:is(.lp,:has(.catalog-bar,.service-page)) :is(.panorama,.detail-cover,.lp-hero) :is(h1,p,.catalog-label a,.lp-rate){color:var(--catalog-ink)}
