@@ -260,6 +260,26 @@ function deliveryPanel(delivery){
     ${error?`<p>${esc(error)}</p>`:''}
     ${failed?btn('retry',t('Повторить доставку','Retry delivery'),'o-solid'):''}</div>`
 }
+function salePanel(sale){
+ if(!sale)return ''
+ if(!op){
+  if(sale.issued)return '<div class="sale19"><a href="#purchases">'+t('MintSupply Pro · Открыть покупки','MintSupply Pro · View purchases')+' →</a></div>'
+  if(!sale.linked)return '<a href="#purchases">'+t('Привязать заявку к аккаунту по ключу','Link request to account with key')+' →</a>'
+  return ''
+ }
+ if(!sale.owner)return '<p>'+t('Для выдачи Pro попросите клиента привязать ключ заявки в разделе «Покупки».','For Pro delivery, ask the client to link their request key in Purchases.')+'</p>'
+ const p=sale.purchase
+ return `<details class="sale19"><summary>MintSupply Pro · ${esc(sale.owner)} · ${p?p.revoked?t('Отозвана','Revoked'):t('Выдана','Issued'):t('Выдать лицензию','Issue license')}</summary>
+ <form id="o-sale">
+ <input type="hidden" name="owner" value="${esc(sale.owner)}">
+ ${p?`<code>${esc(p.license)}</code><p>${p.amount/100} ${p.currency} · ${date(p.issued)}</p><p>${esc(p.terms)}</p>
+ ${p.revoked?date(p.revoked):`<input type="hidden" name="license" value="${esc(p.license)}"><button>${t('Отозвать доступ','Revoke access')}</button>`}`:
+ `<label>${t('Полученная сумма','Amount received')}<input name="amount" required type="number" step="0.01" min="0.01" max="10000000"></label>
+ <select name="currency" aria-label="${t('Валюта','Currency')}"><option>RUB</option><option>EUR</option></select>
+ <label>${t('Согласованные условия лицензии','Agreed license terms')}<textarea required name="terms" maxlength="500"></textarea></label>
+ <button>${t('Подтвердить оплату и выдать Pro','Confirm payment and issue Pro')}</button>`}
+ </form></details>`
+}
 async function order(first=false){
   const data=await request('order'+query())
   id=data.id
@@ -269,6 +289,7 @@ async function order(first=false){
    ${op?`<form id="o-status"><label>${t('Статус','Status')}<select name="value">${opts}</select></label><button type="submit">${t('Изменить статус','Change status')}</button></form>`:
        !key?'':first?codePanel():`<details><summary>${t('Показать ключ','Show key')}</summary>${codePanel()}</details>`}
    ${deliveryPanel(data.delivery)}
+   ${salePanel(data.sale)}
    ${first&&channels.length?`<p>${t('Заявка сохранена. Доставка уведомлений при отправке','Enquiry saved. Notification delivery at submission')} — ${esc((data.sent||[]).join(', ')||t('нет подтверждения','unconfirmed'))}.</p>`:''}
    <details><summary>${t('Бриф и контакты','Brief and contact')}</summary><p>${esc(data.contact)}</p><p class="o-brief">${esc(data.brief)}</p></details>
    ${data.snapshot?.items?.length?estimateView(data.snapshot):''}
@@ -336,7 +357,17 @@ root.addEventListener('submit',e=>{
   const form=e.target
   const data=Object.fromEntries(new FormData(form))
   run(async()=>{
-    if(form.id==='o-login'){
+    if(form.id==='o-sale'){
+      const revoke=!!data.license
+      const msg=revoke?t('Отозвать доступ к скачиванию? Уже скачанные файлы останутся у клиента.','Revoke downloads? Files already downloaded remain with the client.'):
+       t('Оплата действительно получена? Выдать MintSupply Pro','Payment received? Issue MintSupply Pro')+' · '+data.amount+' '+data.currency
+      if(!confirm(msg+' · '+data.owner))return
+      await request('admin/sale'+query(),revoke?{...data,action:'revoke'}:
+       {...data,amount:Math.round(Number(data.amount)*100),action:'issue',paid:true})
+      await order()
+      $('.sale19').open=true
+      return
+    }else if(form.id==='o-login'){
       id=''
       key=data.key.trim()
       if(op)await inbox();else await order()
