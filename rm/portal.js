@@ -90,7 +90,7 @@ function open(id,opener){
    <div class="rm-index">${nav('studio'+suffix,t('Студия','Studio'))}${nav('studio'+suffix+'#process',t('Как работаем','Process'))}${go('contact',t('Контакты','Contact'))}</div>
   </nav>`)
  }
- if(id==='contact')body=pane(t('Обсудить проект','Discuss a project'),`<p>${t('Опишите задачу в Discord или подготовьте бриф. Формы составят текст, который вы сможете проверить и отправить сами.','Message us in Discord or use a brief to prepare the details. Review the text and send it yourself.')}</p><div class="rm-actions">${nav("desk"+suffix+"#orders",t("Заявки и поддержка","Requests and support"))}${discord}${go('project',project)}</div>`+calcLinks())
+ if(id==='contact')body=pane(t('Обсудить проект','Discuss a project'),`<p>${t('Оставьте заявку на сайте или напишите в Discord. Для заявки достаточно описания задачи и контакта.','Leave an enquiry here or message us on Discord. All we need is your brief and contact details.')}</p><div class="rm-actions">${nav("desk"+suffix+"#orders",t("Заявки и поддержка","Requests and support"))}${discord}${go('project',project)}</div>`+calcLinks())
  if(id==='search'){
   body=pane(tags,`<input id="rm-q" type="text" inputmode="search" aria-label="${tags}" placeholder="${t('Например, плагины или CRM','Try plugins or CRM')}">
   <div class="rm-tabs">${[['',allLabel],['mc','Minecraft'],['biz',business]].map(([k,name])=>`<button data-branch="${k}" aria-pressed="${branch===k}">${name}</button>`).join('')}</div>

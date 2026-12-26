@@ -16,7 +16,7 @@
     :serverExample
  }
  document.addEventListener('rm:direction',example)
- const local=t('Текст остаётся в браузере. Отправьте его вручную.','Your text stays in this browser. Send it manually.')
+ const local=t('Форма откроется в новой вкладке. Перед отправкой можно всё изменить.','Review and edit in a new tab before submitting.')
  function reset(){
   manual.hidden=true
   manual.value=''
@@ -34,6 +34,10 @@
    return ''
   }
   return [t('Привет, RivetMint! Хочу обсудить проект.','Hello RivetMint! I’d like to discuss a project.'),job,estimate?RM8.text():''].filter(Boolean).join('\n\n')
+ }
+ find('[data-review]').onclick=()=>{
+  const text=message().replace(/\n+https:\/\/discord\.gg\/\w+$/,'')
+  if(text)rmReview(text,s=>status.textContent=s)
  }
  find('[data-copybrief]').onclick=async()=>{
   const text=message()

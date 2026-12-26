@@ -104,7 +104,7 @@
       </section>
       <section class="rb-page" hidden>
         <h2 tabindex="-1">${t('Техническое задание','Your project brief')}</h2>
-        <p>${t('Проверьте текст, скопируйте его и отправьте команде в Discord. Автоматической отправки нет.','Check your draft, copy it and send it to the team on Discord. Nothing is sent automatically.')}</p>
+        <p>${t('Проверьте задание. На следующем шаге можно уточнить детали и оставить контакт.','Review your brief, then add any details and a way to reach you.')}</p>
         <textarea id="rb-result" readonly rows="13" aria-label="${t('Черновик ТЗ','Draft project brief')}"></textarea>
         <div class="rb-share">
           <button type="button" id="rb-copy" class="btn">${icon('copy')}${t('Скопировать','Copy brief')}</button>

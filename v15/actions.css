@@ -1,0 +1,19 @@
+:is(#b-result,#preview,#builder) :is(.actions,.rb-share):has([data-review]){
+ display:flex;flex-flow:row wrap;gap:8px;align-items:stretch;margin-top:16px
+}
+:is(#b-result,#preview,#builder) :is(.actions,.rb-share):has([data-review])>:is(button,a){
+ display:inline-flex;justify-content:center;align-items:center;gap:6px;min-height:44px;width:auto;min-width:0;
+ flex:1 1 98px;background:var(--rmsoft,#edf5fb);color:var(--rmfg,#102132);border-radius:12px;
+ border:0;padding:10px 8px;font-size:clamp(14px,1vw,17px);font-weight:650;line-height:1.35;text-align:center
+}
+:is(#b-result,#preview,#builder) :is(.actions,.rb-share):has([data-review])>[data-review]{
+ flex-basis:100%;background:var(--rmfg,#102132);color:var(--rmwhite,#fff);min-height:50px;font-size:17px
+}
+:is(#b-result,#preview,#builder) :is(.actions,.rb-share):has([data-review])>:is(button,a):hover{
+ background:#245d86;color:#fff
+}
+:is(#b-result,#preview,#builder) :is(.actions,.rb-share)+[role=status]:not(:empty){margin-top:12px;font-size:15px}
+@media(max-width:500px){
+ :is(#b-result,#preview,#builder) :is(.actions,.rb-share):has([data-review])>:is(button,a):not([data-review]){flex:1 1 24%;padding:8px 3px;font-size:14px}
+ :is(#b-result,#preview,#builder) :is(.actions,.rb-share):has([data-review]) svg{display:none}
+}

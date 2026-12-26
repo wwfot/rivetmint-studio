@@ -183,7 +183,7 @@ document.addEventListener('click',async e=>{
   const r=saved[d.load];if(!r)return
   if(choices().length)snapshot(t('До восстановления','Previous selection'))
   configs=structuredClone(r.configs);put('configs',configs);S.save(r.keys,'restore')
-  $('#estimate').scrollIntoView();say(t('Вариант восстановлен','Version restored'))
+  location.hash='estimate';say(t('Вариант восстановлен','Version restored'))
  }
  if('delete' in d){
   b.textContent=t('Удалить?','Delete?');b.dataset.erase=d.delete;delete d.delete
@@ -220,7 +220,6 @@ document.body.append(dock)
 function route(){
  const current=location.pathname.split('/').pop()||home
  all('.v8-dock a,.rm-links a').forEach(a=>a.toggleAttribute('data-current',a.getAttribute('href')===current+(current===desk&&location.hash==='#saved'?'#saved':'')))
- if(dash&&['#estimate','#history','#saved','#compare','#orders'].includes(location.hash))requestAnimationFrame(()=>$(location.hash)?.scrollIntoView())
 }
 addEventListener('hashchange',route)
 addEventListener('load',route,{once:true})

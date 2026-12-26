@@ -1,0 +1,40 @@
+#dashboard>[hidden],#main>#orders[hidden]{display:none!important}
+#dashboard .v8-head{padding:clamp(22px,3vw,44px) 0 22px}
+#dashboard .v8-head h1{font-size:clamp(34px,4vw,70px);margin:8px 0 24px}
+#dashboard .v8-head nav{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:5px;border-radius:18px;background:var(--t9-soft)}
+#dashboard .v8-head nav a{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 0;line-height:1.2;border-radius:13px;font-size:clamp(14px,1.1vw,22px);background:transparent;color:var(--t9-ink)}
+#dashboard .v8-head nav a:is([aria-current],:hover){background:var(--t9-ink);color:var(--t9-paper)}
+#dashboard .v8-head nav a[aria-current] svg{color:#7ac4ff}
+#dashboard #plans,#dashboard .v8-block,#main #orders{margin-top:0;scroll-margin-top:calc(var(--rmbar,80px) + 18px)}
+#main #orders h2{font-size:clamp(28px,3vw,60px)}
+#orders .o-transfer{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,90px);align-items:start}
+#orders .o-transfer aside{padding:clamp(20px,2.4vw,46px);background:var(--t9-soft);border-radius:18px}
+#orders .o-transfer .o-buttons{margin-top:15px}
+#orders .o-transfer aside a{color:var(--t9-accent);font-weight:700}
+#orders .o-transfer textarea{font-size:16px;line-height:1.5;resize:vertical}
+#orders .o-transfer p{margin:10px 0 18px}
+#orders .o-transfer aside p:nth-of-type(2){border-top:1px solid var(--t9-line);padding-top:15px;margin-top:24px}
+#orders :is(input,textarea){font-size:max(16px,1em)}
+.draft10 .send10 button{min-height:44px}
+.draft10 .send10{gap:4px 16px}
+@media(max-width:940px){
+ #dashboard .v8-head nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #dashboard .v8-head nav a{flex-direction:column;gap:5px;padding:9px 0;font-size:clamp(12px,3.3vw,15px)}
+ #dashboard .v8-head h1{margin-bottom:16px}
+ #orders .o-transfer{grid-template-columns:minmax(0,1fr)}
+ #orders .o-transfer .o-solid{width:100%;justify-content:center}
+ .draft10 .send10 button:not(.rm-primary){width:auto}
+}
+@media(prefers-reduced-motion:no-preference){
+ #dashboard>div[id]:not([hidden]),#dashboard>#plans:not([hidden]),#orders .o-stage>form{animation:rmReveal .24s ease-out}
+ @keyframes rmReveal{from{opacity:.45;transform:translateY(6px)}}
+}
+html:has(#dashboard){scroll-behavior:auto!important}
+#orders .o-transfer textarea{margin-block:8px}
+#orders .o-transfer .o-solid,#orders #o-create .o-solid{background:var(--t9-ink);color:var(--t9-paper);border-radius:12px}
+#orders .o-transfer .o-solid:hover,#orders #o-create .o-solid:hover{background:#245d86;color:white}
+#orders .o-transfer .o-buttons button:disabled{cursor:default;opacity:.5}
+#orders .o-transfer aside a{border:0;padding:0;min-height:44px}
+#orders #o-create{grid-template-columns:minmax(0,1fr);width:100%}
+/* Keep the section switcher in view when following an in-page link. */
+#main #dashboard>[id],#main>#orders{scroll-margin-top:100vh}

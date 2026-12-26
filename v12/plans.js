@@ -99,5 +99,4 @@
  new MutationObserver(attach).observe(dash,{childList:true})
  window.addEventListener('storage',e=>{if(!e.key||e.key===key)render()})
  window.addEventListener('pageshow',e=>{if(e.persisted)render()})
- if(location.hash==='#plans')requestAnimationFrame(()=>panel.scrollIntoView())
 })()

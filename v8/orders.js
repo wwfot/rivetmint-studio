@@ -15,7 +15,7 @@ const btn=(action,title,cls='')=>`<button type="button" class="${cls}" data-orde
 const actions=items=>'<div class="o-buttons">'+items.join('')+'</div>'
 let api='api/',portal=''
 function accountLink(){
- if(op)return ''
+ if(op||(!portal&&!window.rmStore?.all().length))return ''
  const local=portal&&new URL(portal).origin===location.origin
  const copy=local?t('Откройте все свои заявки и переписку в одном месте. Текущую смету можно проверить перед отправкой.','View all enquiries and conversations together. Review your current estimate before submitting.'):
  portal?t('Для переноса сметы скачайте JSON и добавьте его к новой заявке в кабинете.','To transfer your estimate, download the JSON file and attach it to a new enquiry in the portal.'):
@@ -103,17 +103,31 @@ function manualBrief(){
   if(!field)return
   if(manual===null)field.value=text()
   const long=field.value.length>2000
+  const transfer=$('[data-order=review]')
   for(const action of ['copy','download']){
    const button=stage.querySelector('[data-order="'+action+'"]')
    button.disabled=!field.value.trim()
-   button.classList.toggle('o-solid',long===(action==='download'))
+   button.classList.toggle('o-solid',!transfer&&long===(action==='download'))
   }
   const msg=$('#o-length')
-  msg.textContent=long?t('Текст длиннее 2 000 символов. Скачайте его и прикрепите в Discord.','Over 2,000 characters. Download the file and attach it on Discord.'):''
+  msg.textContent=transfer?t('Откроется кабинет RivetMint в новой вкладке. Регистрация не нужна.','Opens RivetMint in a new tab. No sign-up needed.'):long?t('Текст длиннее 2 000 символов. Скачайте его и прикрепите в Discord.','Over 2,000 characters. Download the file and attach it on Discord.'):''
 }
 function offline(){
   api='api/';portal=''
-  paint(`<div class="o-invite"><div><h3>${t('Отправить через Discord','Send via Discord')}</h3>
+  const pages=location.origin==='https://wwfot.github.io'&&!op
+  if(pages){
+   paint(`<div class="o-transfer">
+    <div><h3>${t('Новая заявка','New enquiry')}</h3>
+    <p>${t('Проверьте услуги и добавьте детали. На следующем шаге укажите контакт и подтвердите отправку.','Review the services and add details. Enter your contact and confirm on the next screen.')}</p>
+    <label for="o-manual">${t('Описание проекта','Project brief')}</label>
+    <textarea id="o-manual" maxlength="24000" rows="7"></textarea>
+    <small id="o-length" role="status"></small>
+    ${actions([btn('review',t('Перейти к заявке →','Review enquiry →'),'o-solid'),btn('copy',t('Копировать','Copy')),btn('download','↓ TXT')])}</div>
+    <aside><h3>${t('Уже есть заявка?','Existing enquiry?')}</h3>
+    <p>${t('По ключу можно проверить статус, написать команде и приложить файлы.','Use your key to check progress, message the team and attach files.')}</p>
+    <a class="o-cta" href="https://rivetmint-production.up.railway.app/${ru?'desk':'desk-en'}.html#orders">${t('Открыть по ключу','Open with key')} ↗</a>
+    <p>${t('Можно также отправить текст вручную в Discord.','You can also send the text manually on Discord.')}</p>${discord}</aside></div>`)
+  }else paint(`<div class="o-invite"><div><h3>${t('Отправить через Discord','Send via Discord')}</h3>
    <p>${t('Проверьте текст, скопируйте его и отправьте команде в Discord. Автоматическая отправка сейчас недоступна.','Review the draft, copy it and send it to the team on Discord. Automatic submission is currently unavailable.')}</p>
    <label for="o-manual">${t('Текст сообщения','Your message')}</label>
    <textarea rows="6" id="o-manual" maxlength="24000" placeholder="${t('Расскажите о задаче, сроках и бюджете','Describe your project, timeline and budget')}"></textarea>
@@ -164,10 +178,15 @@ async function probe(){
     portal=!op&&status.accounts===true?new URL('account.html?lang='+t('ru','en'),new URL(api,location.href).origin).href:''
     channels=status.channels
     home()
+    if(!op)rmReceive(value=>{
+      manual=value
+      create(true)
+      window.scrollTo({top:0,behavior:'instant'})
+    })
   }catch{offline()}
 }
-function create(){
-  try{estimate=window.RM8.orderSnapshot()}
+function create(imported=false){
+  try{estimate=imported?{items:[]}:window.RM8.orderSnapshot()}
   catch{show(t('Проверьте состав и цены сметы.','Check the estimate items and prices.'));return}
   pending=createKey()
   const privacy=channels.length?t('Для уведомлений могут передаваться контакт, смета и начало брифа через ','Your contact, estimate and brief excerpt may be shared via ')+esc(channels.join(', '))+'.':
@@ -256,6 +275,7 @@ async function copy(value){
   }
 }
 const handlers={
+  review:()=>rmReview($('#o-manual').value,show),
   exportEstimate,probe,home,new:create,inbox,download,copy:()=>copy($('#o-manual').value),secret:()=>copy(key),
   retry:async()=>{
     if(!op||!id)return

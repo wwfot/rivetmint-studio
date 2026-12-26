@@ -26,9 +26,9 @@ if(['#expertise','#approach','#process'].includes(hash))location.replace('studio
 <link rel="stylesheet" href="v10/explore.css"><script defer src="v10/explore.js"></script>
 <link rel="stylesheet" href="v10/intro.css"><link rel="stylesheet" href="v10/quote.css">
 <script defer src="v10/quote.js"></script><script defer src="v10/intro.js"></script>
-<script defer src="v10/brief.js"></script>
+<script defer src="v15/request.js"></script><script defer src="v10/brief.js?v=15"></script>
 <link rel="stylesheet" href="v11/architect.css"><script defer src="v11/match.js"></script><link rel="stylesheet" href="v12/plans.css"><script defer src="v12/plans.js"></script><script defer src="v11/architect.js?v=12"></script>
-</head><body class="rm-root v9-home"><a href="#main" class="rm-skip">Skip to content</a><div class="rm-bar" role="banner"><div class="rm-inside">
+<link rel="stylesheet" href="v15/flow.css"></head><body class="rm-root v9-home"><a href="#main" class="rm-skip">Skip to content</a><div class="rm-bar" role="banner"><div class="rm-inside">
 <a class="rm-logo" href="en.html"><img width="39" height="39" src="assets/icon.svg" alt=""><span>RivetMint</span></a>
 <div class="rm-links" role="navigation"><button data-panel="explore">Services<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><a href="shop-en.html">Shop</a><a href="config-en.html">Planner</a><a href="packages-en.html">Packages</a><a href="tools-en.html">Tools</a><a href="studio-en.html">Studio</a><button data-panel="contact">Contact</button></div>
 <div class="rm-side"><a class="v8-user" href="desk-en.html" aria-label="Workspace"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg></a><button class="rm-icon" aria-label="Search services" data-panel="search"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l4 4M18 10.5A7.5 7.5 0 1 1 3 10.5a7.5 7.5 0 1 1 15 0"/></svg></button><a class="rm-lang" aria-label="Русский" href="index.html">RU</a><button class="rm-project" data-panel="project" aria-label="My project"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l2 14H3L5 7ZM9 9V6a3 3 0 1 1 6 0v3"/></svg><span>My project</span><b hidden>0</b></button><button class="rm-icon rm-menu" data-panel="map" aria-label="Menu"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg></button></div></div></div><main id="main"><section class="intro9" data-world="studio">
@@ -66,7 +66,7 @@ if(['#expertise','#approach','#process'].includes(hash))location.replace('studio
 <section id="contact" class="rm-end">
  <div class="invite10"><div class="label10"><i></i>RivetMint</div>
   <h2>Let’s talk <br>about your idea</h2>
-  <p>Describe what you’d like to build, copy the brief and send it to us on Discord.</p>
+  <p>Describe your project, review your estimate and send an enquiry here. No account needed.</p>
   <a href="https://discord.gg/U5yGSvmCv" target="_blank" rel="noopener">Open Discord <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
   <a href="desk-en.html#orders">Requests & support <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
  </div>
@@ -74,7 +74,7 @@ if(['#expertise','#approach','#process'].includes(hash))location.replace('studio
   <label for="note10">What do you need?</label>
   <textarea id="note10" rows="4" maxlength="1800" placeholder="For example, we’re launching a Paper server. We need a website with a store and player accounts."></textarea>
   <div class="att10" hidden><label><input type="checkbox" checked>Include estimate</label><button data-panel="project"></button></div>
-  <div class="send10"><button class="rm-primary" data-copybrief>Copy brief</button><button data-getfile>↓ Download TXT</button></div>
+  <div class="send10"><button class="rm-primary" data-review>Review enquiry →</button><button data-copybrief>Copy brief</button><button data-getfile>↓ Download TXT</button></div>
   <output role="status">Your text stays in this browser until you send it yourself.</output>
   <textarea readonly rows="4" aria-label="Your brief" hidden></textarea>
  </div>
