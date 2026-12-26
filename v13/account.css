@@ -11,3 +11,11 @@
 .ac-online input{display:block;width:100%;padding:12px;border:1px solid var(--rmline);border-radius:10px;font:inherit}
 .ac-online h3{margin:0 12px 8px 0;display:inline-block}
 .ac-online button{margin-right:5px}
+.ac-recovery{border-block:1px solid var(--rmline);margin:18px 0;padding:14px 0}
+.ac-recovery summary{cursor:pointer;font-weight:650;min-height:32px;line-height:32px}
+.ac-recovery label{display:block;min-width:0;font-size:15px}
+.ac-recovery label[hidden]{display:none}
+.ac-recovery input[readonly]{font-family:monospace;font-size:16px;margin:10px 0;max-width:52ch}
+.ac-online input{font-size:16px;box-sizing:border-box;min-width:0}
+.ac-online label{min-width:0}
+@media(max-width:540px){.ac-online label{flex-basis:100%}.ac-online button{min-height:44px}}

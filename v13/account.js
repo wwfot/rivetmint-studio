@@ -64,7 +64,7 @@
   if(pending)return
   pending=true;show(t('Загрузка…','Loading…'))
   try{await fn();show('')}catch(e){
-   show(({401:t('Проверьте логин и пароль или войдите заново.','Check your credentials or sign in again.'),409:t('Логин занят, черновик уже сохранён или достигнут лимит.','Username taken, duplicate draft or limit reached.'),429:t('Слишком много попыток. Попробуйте позже.','Too many attempts. Try later.')})[e.status]||error)
+   show(({invalidCode:t('Проверьте логин и одноразовый код.','Check your username and recovery code.'),401:t('Проверьте логин и пароль или войдите заново.','Check your credentials or sign in again.'),409:t('Логин занят, черновик уже сохранён или достигнут лимит.','Username taken, duplicate draft or limit reached.'),429:t('Слишком много попыток. Попробуйте позже.','Too many attempts. Try later.')})[e.status]||error)
   }finally{pending=false}
  }
  async function api(path='',data){
@@ -75,21 +75,71 @@
  function action(el,text,fn){
   const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=fn;el.append(b)
  }
+  function recovery(name,exists){
+  const panel=document.createElement('details')
+  panel.className='ac-recovery'
+  const title=name?(exists?t('Заменить код восстановления','Replace recovery code'):t('Создать код восстановления','Create a recovery code')):t('Забыли пароль?','Forgot your password?')
+  panel.innerHTML=`<summary>${title}</summary><small>${name?t('Сохраните одноразовый код в менеджере паролей. Новый код отменит предыдущий.','Keep the single-use code in a password manager. A new code replaces the old one.'):t('Введите код, который вы сохранили в аккаунте. После смены пароля все устройства выйдут из аккаунта.','Use the code you saved in your account. Resetting signs you out on all devices.')}</small>
+  <form>
+  <label ${name?'hidden':''}>${t('Логин','Username')}<input name="login" required autocomplete="username" autocapitalize="none" maxlength="32"></label>
+  ${name?'':`<label>${t('Код восстановления','Recovery code')}<input name="code" required autocomplete="off" autocapitalize="none" spellcheck="false"></label>`}
+  <label>${name?t('Текущий пароль','Current password'):t('Новый пароль от 12 символов','New password, 12+ characters')}<input name="password" required type="password" minlength="12" maxlength="128" autocomplete="${name?'current':'new'}-password"></label>
+  <button>${name?t('Получить код','Generate code'):t('Сменить пароль','Reset password')}</button></form>`
+  online.append(panel)
+  const form=panel.querySelector('form'),fields=form.elements
+  fields.login.value=name||''
+  form.onsubmit=e=>{
+   e.preventDefault()
+   run(async()=>{
+    let result
+    try{
+     result=await api(name?'/recovery':'/reset',{name:fields.login.value,password:fields.password.value,code:fields.code?.value.trim()})
+    }catch(err){
+     if(!name&&err.status===401)err.status='invalidCode'
+     throw err
+    }
+    fields.password.value=''
+    if(!name){
+     const login=fields.login.value
+     panel.open=false;form.reset()
+     const main=online.querySelector('form')
+     main.elements.user.value=login;main.elements.pass.value=''
+     const success=document.createElement('p')
+     success.role='status'
+     success.textContent=t('Пароль изменён. Войдите и создайте новый код восстановления.','Password changed. Sign in and generate a new recovery code.')
+     main.before(success);main.elements.pass.focus()
+     return
+    }
+    panel.open=true
+    panel.innerHTML=`<summary>${t('Код готов','Code ready')}</summary><label>${t('Сохраните сейчас. Код показывается один раз.','Save now. This code is shown only once.')}<input readonly autocomplete="off" spellcheck="false"></label>`
+    const input=panel.querySelector('input')
+    input.value=result.code
+    input.onclick=()=>input.select()
+    action(panel,t('Скопировать','Copy'),async()=>{
+     input.select()
+     try{await navigator.clipboard.writeText(input.value);show(t('Скопировано','Copied'))}
+     catch{show(t('Скопируйте выделенный код вручную.','Copy the selected code manually.'))}
+    })
+    action(panel,t('Я сохранил код','I saved the code'),()=>{input.value='';panel.remove();run(refresh)})
+   })
+  }
+ }
  async function refresh(){
-  const {name,drafts,orders}=await api()
+  const {name,drafts,orders,hasRecovery}=await api()
   online.replaceChildren()
   if(!name){
    online.innerHTML=`<h3>${t('Вход в RivetMint','Sign in to RivetMint')}</h3>
-   <form><label>${t('Логин','Username')}<input name="user" required pattern="[a-zA-Z0-9_\\-]{3,32}" placeholder="studio_01" autocomplete="username"></label>
+   <form><label>${t('Логин','Username')}<input name="user" autocapitalize="none" required pattern="[a-zA-Z0-9_\\-]{3,32}" placeholder="studio_01" autocomplete="username"></label>
    <label>${t('Пароль','Password')}<input name="pass" required type="password" minlength="12" maxlength="128" autocomplete="current-password"></label>
    <button>${t('Войти','Sign in')}</button><button value="register">${t('Создать аккаунт','Register')}</button></form>
-   <small>${t('Логин — 3–32 латинские буквы, цифры, дефис или подчёркивание. Пароль от 12 символов. Сброс по почте не подключён.','Username — 3–32 letters, digits, hyphens or underscores. Minimum 12 password characters. No email recovery.')}</small>`
+   <small>${t('Логин — 3–32 латинские буквы, цифры, дефис или подчёркивание. Пароль от 12 символов. После входа создайте код восстановления.','Username — 3–32 letters, digits, hyphens or underscores. Minimum 12 password characters. Create a recovery code after signing in.')}</small>`
    const form=online.querySelector('form')
    form.onsubmit=e=>{
     e.preventDefault()
     const path=e.submitter?.value==='register'?'/register':'/login'
     run(async()=>{await api(path,{name:form.elements.user.value,password:form.elements.pass.value});await refresh()})
    }
+   recovery()
    return
   }
   const header=document.createElement('h3');header.textContent=name;online.append(header)
@@ -97,6 +147,7 @@
   action(online,t('Выйти','Sign out'),()=>run(async()=>{await api('/logout',{});online.replaceChildren();await refresh()}))
   const hint=document.createElement('p')
   hint.textContent=t('В аккаунт попадут только выбранные копии и статусы новых заявок. После выхода локальные файлы останутся в браузере.','Only selected copies and new order statuses appear in your account. Local drafts remain after sign-out.')
+  recovery(name,hasRecovery)
   online.append(hint)
   const row=title=>{
    const div=document.createElement('div');div.className='ac-row'
@@ -119,7 +170,7 @@
   if(status.workspace===true){
    run(refresh)
    window.addEventListener('pageshow',e=>{if(e.persisted){online.replaceChildren();run(refresh)}})
-   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&online.querySelector('h3')&&!online.querySelector('form'))run(refresh)})
+   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&online.querySelector('h3')&&!online.querySelector('form:not(details form)')&&!online.querySelector('details[open],input[readonly]'))run(refresh)})
   }
  }).catch(()=>{})
 })()
