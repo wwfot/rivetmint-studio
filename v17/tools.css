@@ -1,0 +1,112 @@
+/* Workshop. Shared sheets, focus and selected states for the interactive routes. */
+:is(#config-app,#tools-app,#dashboard,#rm-packages,#builder,#orders,main.rm9-market){
+  --t9-soft:#eff7fe;
+  --t9-ink:#102337;
+  --t9-line:#c8dcec;
+  --t9-accent:#155b8a;
+  --t9-sky:#71bdf4;
+  --ink9:#102337;
+  --edge9:#c8dcec;
+  --sea9:#155b8a;
+  --sheet:linear-gradient(112deg,#eef8ff 12%,#d6eeff 65%,#b4ddfa);
+  --lift:0 12px 30px -20px #16436f4a;
+}
+:is(#tools-app,#dashboard,#rm-packages,#config-app,main.rm9-market,main:has(#builder)) h1{
+  color:#102337;line-height:1.04;letter-spacing:-.055em;font-weight:800;
+}
+:is(#tools-app,#dashboard,#rm-packages,#config-app,main:has(#builder)) h1{
+  font-size:clamp(34px,4.85vw,88px);
+}
+:is(#tools-app,#dashboard,#rm-packages,#builder,#config-app,main.rm9-market)
+:is(a,button,select,input:not([type=hidden]),textarea):focus-visible{
+  outline:3px solid #1979b8;outline-offset:3px;
+}
+#config-app .cx-row button[aria-pressed=true],
+#builder .rb-choice:has(:checked),#tools-app .t9-toolbar button[aria-pressed=true]{
+  background:#e2f3ff;color:#113956;border-color:#509bd0;
+  box-shadow:inset 0 0 0 1px #509bd0;
+}
+#builder .rb-choice small{font-size:.875rem;color:#425b72}
+#builder .rb-kind b{font-size:1.075rem}
+#builder .rb-steps,#dashboard .v8-head nav,#rm-packs .rm-pair{background:#edf6fd}
+#dashboard .v8-head nav a[aria-current],#tools-app .rt-layout nav a[aria-current]{
+  background:#102337;color:white;box-shadow:0 3px 7px #14426e20;
+}
+#dashboard .v8-head{padding-block:clamp(20px,2.4vw,48px)}
+#dashboard .v8-head small{color:#295d81}
+#dashboard .v8-est aside,#builder .rb-bill,#config-app .cx-scene,#builder .rb-form{
+  border-radius:18px;box-shadow:var(--lift);
+}
+#dashboard .v8-est aside{background:var(--sheet)}
+#tools-app .rt-heading,main:has(#builder) .page-intro{
+  flex-direction:column;align-items:flex-start;gap:12px;
+  padding-block:clamp(20px,2vw,36px);
+}
+main:has(#builder) .page-intro h1:before{display:none}
+main:has(#builder) .page-intro p,#tools-app .rt-heading p,#rm-packages>p{
+  font-size:clamp(16px,1.3vw,24px);max-width:55ch;line-height:1.45;color:#395872;
+}
+#tools-app .rt-heading h1,#rm-packages h1{margin:0}
+#rm-packages h1{margin-block:18px}
+#tools-app .rt-heading p br{display:initial}
+#tools-app .rt-layout nav a,#dashboard .v8-head nav a{min-height:44px}
+#tools-app .rt-compact select{font-size:16px;min-height:46px}
+#rm-packs article{padding-block:clamp(22px,2vw,36px)}
+#rm-packs article :is(button,a){min-height:42px}
+#rm-packs .rm-pair{gap:8px}
+#rm-packs .rm-pair button:disabled{background:#c9ddec;color:#34546e;opacity:1}
+#rm-packs .rm-pair button:not(:disabled){background:#102337;color:white}
+
+/* A vector exploded assembly shared with the configurator's isometric art. */
+@media(min-width:900px){
+  main:has(#builder) .page-intro,#tools-app .rt-heading,#rm-packages{
+    position:relative;isolation:isolate;
+  }
+  main:has(#builder) .page-intro:after,#tools-app .rt-heading:after,#rm-packages:before{
+    content:'';position:absolute;z-index:-1;pointer-events:none;
+    top:0;right:0;width:28%;height:100%;max-height:235px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200'%3E%3Cdefs%3E%3Cpattern id='grid' width='48' height='26' patternUnits='userSpaceOnUse'%3E%3Cpath d='M0 0L48 26M0 26L48 0' stroke='%23afd6f0' stroke-width='.7'/%3E%3C/pattern%3E%3Cg id='tile' stroke='%233979a8' stroke-width='1.25' stroke-linejoin='round'%3E%3Cpath d='M83 51L160 92L237 51V61L160 102L83 61Z' fill='%234b91c5'/%3E%3Cpath d='M83 51L160 92V102L83 61Z' fill='%238fc9f3'/%3E%3Cpath d='M83 51L160 10L237 51L160 92Z' fill='currentColor'/%3E%3C/g%3E%3C/defs%3E%3Cellipse cx='160' cy='120' rx='159' ry='79' fill='url(%23grid)'/%3E%3Cuse href='%23tile' y='78' color='%2385c7f5'/%3E%3Cuse href='%23tile' y='44' color='%23c9e8ff'/%3E%3Cuse href='%23tile' y='10' color='%23eef9ff'/%3E%3Cpath d='M160 28L222 61L160 94L98 61Z' fill='none' stroke='%236ca9d5' stroke-dasharray='3 3'/%3E%3Cpath d='M160 43L194 61L160 79L126 61Z' fill='%233c87c2'/%3E%3Cpath d='M171 50L148 72M145 58L138 61L145 64M175 58L182 61L175 64' fill='none' stroke='white' stroke-width='2.5'/%3E%3C/svg%3E") right center/contain no-repeat;
+  }
+  #rm-packages:before{top:12px;height:clamp(152px,14vw,230px)}
+  main:has(#builder) .page-intro h1{font-size:clamp(36px,4.1vw,76px)}
+  main:has(#builder) .page-intro p,#tools-app .rt-heading p,#rm-packages>p{max-width:min(60ch,68%)}
+  main.rm9-market .rm9-picker{width:clamp(235px,22vw,360px)}
+}
+main.rm9-market .rm9-editions{margin-bottom:clamp(16px,1.5vw,32px);border:0;padding:0}
+main.rm9-market .rm9-links{padding:4px;background:#edf5fc;border-radius:13px}
+main.rm9-market .rm9-links [aria-current=page]{background:#102337;color:white;box-shadow:0 2px 6px #25476626}
+main.rm9-market .rm9-picker{min-width:0;text-overflow:ellipsis}
+main.rm9-market .ms-hero{background:var(--sheet)}
+main.rm9-market :is(.market-sky,.ms-hero,.exchange,.ms-banner){border-radius:18px;box-shadow:var(--lift)}
+main.rm9-market .ms-banner{border:1px solid #c5dff2}
+main.rm9-market .mg-title{min-height:54px}
+@media(min-width:701px){
+  main.mp .mp-intro h1{font-size:clamp(44px,4.85vw,104px);max-width:none}
+}
+@media(max-width:700px){
+  #tools-app .rt-heading{padding-top:0}
+  main:has(#builder) .page-intro h1{font-size:clamp(27px,7.8vw,40px)}
+  #dashboard .v8-head nav a{padding:8px 4px;min-height:54px}
+  #config-app .cx-path button,#config-app .cx-row button,#rm-packs .rm-pair button{min-height:44px}
+  main.rm9-market .rm9-links :is(a,span){padding-inline:6px;min-height:44px}
+  main.rm9-market .rm9-editions{gap:8px}
+  main.rm9-market .rm-tabs button{min-height:44px}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  main.rm9-market :is(.ms-banner,.rm9-links a),#builder .rb-choice,#config-app .cx-row button{
+    transition:background-color .2s,border-color .2s,box-shadow .2s,transform .2s;
+  }
+  main.rm9-market .ms-banner:hover,#builder .rb-choice:hover,#config-app .cx-row button:hover{
+    transform:translateY(-2px);box-shadow:0 7px 17px -9px #0e4b7f55;
+  }
+}
+@media(max-width:700px){
+  main.rm9-market.mp .mp-intro .mp-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px}
+  main.rm9-market.mp .mp-intro .mp-links a{
+    display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;
+  }
+  main.rm9-market.mp .mp-links a#configure{
+    grid-column:1/-1;background:#e1f1ff;color:#113956;text-decoration:none;padding:10px 12px;
+  }
+}
+@media(max-width:700px){main.rm9-market.mp .mp-intro .rm9-sale-demo{grid-column:1/-1}}

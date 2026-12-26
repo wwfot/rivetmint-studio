@@ -1,0 +1,92 @@
+/* A tilted orbital plane around the existing floating diorama. */
+.v9-home .intro9 {
+  --track:#3683bd;
+  --atmosphere:#b1dcff;
+  --light:#f5fbff;
+  color:#102337;
+}
+.v9-home .intro9[data-world=mc] {
+  --track:#197669;
+  --atmosphere:#a3e6dc;
+  --light:#f0fff9;
+}
+.v9-home .intro9[data-world=biz] {
+  --track:#b45e27;
+  --atmosphere:#ffcea4;
+  --light:#fff7ef;
+}
+.intro9 .plane17 {position:absolute;inset:-4%;overflow:clip;pointer-events:none;z-index:-2}
+.intro9 .orbit17 {
+  position:absolute;
+  inset:1.5%;
+  z-index:-2;
+  pointer-events:none;
+  color:var(--track);
+  transform:rotate(-17deg) scaleY(.48);
+}
+.orbit17 i {
+  position:absolute;
+  inset:0;
+  border:1.5px solid color-mix(in srgb,currentColor 34%,transparent);
+  border-radius:50%;
+  transform:rotate(162deg);
+}
+.orbit17 i+i {
+  inset:5%;
+  transform:rotate(15deg);
+  border-style:dashed;
+}
+.orbit17 i::after {
+  content:"";
+  position:absolute;
+  height:1.3%;
+  aspect-ratio:1;
+  top:50%;
+  left:100%;
+  border-radius:50%;
+  transform:translate(-50%,-50%) scaleY(2);
+  background:currentColor;
+  box-shadow:0 0 0 2px white;
+}
+.orbit17 i+i::after {background:white;box-shadow:0 0 0 2px currentColor}
+.v9-home .intro9 .label10 {color:color-mix(in srgb,var(--track),#102337 53%)}
+.v9-home .intro9 .label10 i {background:repeating-linear-gradient(90deg,var(--track) 0 21%,transparent 21% 39%)}
+.v9-home .intro9 h1 {letter-spacing:-.069em;line-height:1.055}
+.v9-home .go10 a:first-child {background:#102337;box-shadow:0 6px 14px #10233721}
+.v9-home .go10 a:first-child svg {color:var(--atmosphere)}
+.v9-home .switch10 button[aria-pressed=true] {background:#102337}
+.v9-home .switch10 button:focus-visible {outline:3px solid var(--track);outline-offset:2px}
+.v9-home .down10 svg {color:var(--track)}
+.v9-home #architect {
+  background:linear-gradient(112deg,#e1f1ff,#f1f8fe 67%);
+  border:1px solid #cfe4f4;
+}
+.v9-home .rm-area h2,.v9-home .rm-end h2 {color:#102337;line-height:1.07}
+.v9-home .kit-list a {
+  background:linear-gradient(160deg,#f6fbff,#e6f3ff);
+  border:1px solid #d5e7f6;
+}
+.v9-home .kit-list a:hover {border-color:#72addc}
+.v9-home .rm-end {
+  background:radial-gradient(ellipse at 32% 115%,#a7d8ff,transparent 58%),#e4f3ff;
+}
+.v9-home .draft10 {box-shadow:0 12px 32px #183e6810}
+@media(min-width:801px) {
+  .v9-home .copy9 p {max-width:25em}
+  .v9-home .down10 {gap:.75em}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .orbit17 i {animation:orbit17 34s linear infinite}
+  .orbit17 i+i {animation:orbit17 51s linear infinite reverse}
+  .intro9 .orbit17 {transition:transform .75s cubic-bezier(.2,.8,.2,1),color .4s}
+  .intro9[data-world=mc] .orbit17 {transform:rotate(12deg) scaleY(.55)}
+  .intro9[data-world=biz] .orbit17 {transform:rotate(-32deg) scaleY(.55)}
+  .world:has(.layers10[aria-pressed=true]) .orbit17 {transform:rotate(-6deg) scaleY(.87)}
+  @keyframes orbit17 {to{rotate:1turn}}
+}
+@media(min-width:801px) and (max-width:1024px) {
+  .v9-home .intro9 h1 {font-size:6.25vw}
+}
+@media(max-width:630px) {
+  .v9-home .kit-list a {border:0;border-radius:12px;padding:10px}
+}

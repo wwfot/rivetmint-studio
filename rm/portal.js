@@ -72,7 +72,11 @@ const nav=(href,title)=>`<a href="${href}">${title}${arrow}</a>`
 const discord=nav('https://discord.gg/U5yGSvmCv','Discord')
 const routeBtns=()=>`<div class="rm-options">${nav(paths.mc,'Minecraft')}${nav(paths.biz,business)}</div>`
 const calcLinks=()=>`<div class="rm-options">${nav('desk'+suffix+'#saved',t('Избранное','Saved'))}${nav(builder,t('Конструктор Minecraft','Minecraft builder'))}${nav(paths.biz+'#estimate',t('Смета для бизнеса','Business estimate'))}</div>`
-function open(id,opener){
+const trail=[]
+function open(id,opener,back=false){
+ if(!panel.open)trail.length=0
+ else if(!back&&page!==id)trail.push({page,top:$('.rm-body').scrollTop,target:opener?.dataset.panel})
+
  if(!panel.open)returnTo=opener||document.activeElement
  page=id
  let body=''
@@ -82,17 +86,17 @@ function open(id,opener){
  if(id==='map'){
   syncLang()
   body=pane(t('Меню','Menu'),`<nav class="rm-map">
-   <div class="rm-toolbar">${nav(home,t('Главная','Home'))}${$('#theme')?'<button data-theme-switch>'+t('Сменить тему','Switch theme')+'</button>':''}${nav($('.rm-lang').href,t('English','Русский'))}</div>
+   <div class="rm-toolbar">${nav(home,t('Главная','Home'))}${$('#theme')?'<button data-theme-switch>'+t('Сменить тему','Switch theme')+'</button>':''}<a id="alt17" href="#">${t('English','Русский')}</a></div>
    ${routeBtns()}
-   <div class="rm-index">${go('search',tags)}${go('guide',guide)}${nav('packages'+suffix,packs)}${go('project',project+' · '+chosen().length)}</div>
-   <div class="rm-shortcuts">${nav('config'+suffix,t('Конфигуратор','Planner'))}${nav('tools'+suffix,'RivetMint Tools')}${nav('desk'+suffix,t('Личный кабинет','Workspace'))}${nav('team'+suffix,t('Команда и условия','Team & terms'))}</div>
-   <div class="rm-shortcuts">${nav(shopURL,shopLabel)}${nav('desk'+suffix+'#saved',t('Избранное','Saved'))}${nav(builder,t('Конструктор Minecraft','Minecraft builder'))}${nav(paths.biz+'#estimate',t('Смета для бизнеса','Business estimate'))}</div>
-   <div class="rm-index">${nav('studio'+suffix,t('Студия','Studio'))}${nav('studio'+suffix+'#process',t('Как работаем','Process'))}${go('contact',t('Контакты','Contact'))}</div>
+   <div class="menu17">${go('search',t('Поиск по сайту','Search the site'))}${nav(shopURL,shopLabel)}${nav('packages'+suffix,packs)}${go('guide',guide)}${nav('config'+suffix,t('Конфигуратор','Planner'))}${nav('tools'+suffix,t('Инструменты','Tools'))}</div>
+   <div class="user17">${nav('desk'+suffix,t('Личный кабинет','Workspace'))}${go('project',project+' · '+chosen().length)}${nav('desk'+suffix+'#saved',t('Избранное','Saved'))}${nav('desk'+suffix+'#orders',t('Мои заявки','Requests'))}</div>
+   <div class="menu17">${nav('studio'+suffix,t('Студия','Studio'))}${nav('team'+suffix,t('Команда и условия','Team & terms'))}</div>
+   <div class="talk17">${go('contact',t('Обсудить проект','Discuss a project'))}</div>
   </nav>`)
  }
  if(id==='contact')body=pane(t('Обсудить проект','Discuss a project'),`<p>${t('Оставьте заявку на сайте или напишите в Discord. Для заявки достаточно описания задачи и контакта.','Leave an enquiry here or message us on Discord. All we need is your brief and contact details.')}</p><div class="rm-actions">${nav("desk"+suffix+"#orders",t("Заявки и поддержка","Requests and support"))}${discord}${go('project',project)}</div>`+calcLinks())
  if(id==='search'){
-  body=pane(tags,`<input id="rm-q" type="text" inputmode="search" aria-label="${tags}" placeholder="${t('Например, плагины или CRM','Try plugins or CRM')}">
+  body=pane(t('Поиск по сайту','Site search'),`<input id="rm-q" type="search" inputmode="search" aria-label="${t('Поиск по сайту','Site search')}" placeholder="${t('Плагины, MintSupply, заявки…','Plugins, MintSupply, requests…')}">
   <div class="rm-tabs">${[['',allLabel],['mc','Minecraft'],['biz',business]].map(([k,name])=>`<button data-branch="${k}" aria-pressed="${branch===k}">${name}</button>`).join('')}</div>
   <div class="rm-controls"><select aria-label="${t('Порядок','Order')}" id="rm-order"><option value="base">${t('Порядок','Default')}</option><option value="low">${t('Дешевле','Lowest first')}</option><option value="high">${t('Дороже','Highest first')}</option></select><input id="rm-budget" type="number" min="0" inputmode="numeric" aria-label="${t('Максимум','Maximum')}" placeholder="${t('До','Max')} ${money==='rub'?'₽':'€'}"><button data-currency aria-label="${t('Сменить валюту','Change currency')}">${money==='rub'?'₽':'€'}</button></div>
   <div class="rm-sub"><output id="rm-count" aria-live="polite"></output><button data-reset>${t('Сбросить','Reset')}</button></div><div id="rm-results"></div><div class="rm-bottom">${go('project',project,'rm-primary')}<strong data-subtotal></strong></div>`)
@@ -101,13 +105,36 @@ function open(id,opener){
  if(id==='project')body=pane(project,'<div id="rm-summary"></div>')
  if(id==='compare')body=pane(t('Сравнение пакетов','Compare packages'),comparison())
  panel.innerHTML=body
+ if(id==='map')$('#alt17').href=$('.rm-lang').href
+ if(trail.length){
+  $('.rm-cap').insertAdjacentHTML('afterbegin','<button class="prev17" aria-label="'+t('Назад','Back')+'">'+arrow+'</button>')
+  $('.prev17').onclick=()=>{
+   const last=trail.pop()
+   open(last.page,null,true)
+   $('.rm-body').scrollTop=last.top
+   if(last.target) panel.querySelector('[data-panel="'+last.target+'"]')?.focus({preventScroll:true})
+  }
+ }
  if(!panel.open)panel.showModal()
  $('.rm-body').scrollTop=0
  if(id==='search'){
   const q=$('#rm-q'),budget=$('#rm-budget'),sort=$('#rm-order')
   q.value=query;budget.value=limit;sort.value=order
   q.oninput=()=>{query=q.value;results()}
-  q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#rm-results a')?.click()}}
+  q.onkeydown=e=>{
+   if(e.isComposing)return
+   if(e.key==='Enter'){e.preventDefault();$('#rm-results a')?.click()}
+  }
+  $('.rm-body').onkeydown=e=>{
+   if(!['ArrowDown','ArrowUp'].includes(e.key)||e.altKey||e.ctrlKey||e.metaKey)return
+   const rows=[q,...all('#rm-results a')]
+   const i=rows.indexOf(e.target)
+   if(i<0)return
+   e.preventDefault()
+   const target=rows[Math.max(0,Math.min(rows.length-1,i+(e.key==='ArrowDown'?1:-1)))]
+   target.focus({preventScroll:true})
+   target.scrollIntoView({block:'nearest'})
+  }
   budget.oninput=()=>{limit=budget.value;results()}
   sort.onchange=()=>{order=sort.value;results()}
   results();q.focus()
@@ -123,10 +150,26 @@ function results(){
  const filtered=items.filter(s=>(!branch||s.group===branch)&&(limit===''||s[money]<=+limit)&&words.every(w=>s.terms.includes(w)))
  if(order!=='base')filtered.sort((a,b)=>(a[money]-b[money])*(order==='low'?1:-1))
  else if(query)filtered.sort((a,b)=>Number(normalize(b.title).includes(normalize(query)))-Number(normalize(a.title).includes(normalize(query))))
- const plugins=branch!=='biz'&&normalize(query).length>=3&&words.every(w=>'minecraft java mintwelcome mintlinks mintcoords welcome links coords paper spigot плагин плагины плагинов бесплатные скачать магазин координаты приветствие ссылки plugins free shop download'.includes(w))
- text($('#rm-count'),t('Найдено','Results')+' '+(filtered.length+Number(!!plugins))+' / '+(items.length+Number(!!plugins)))
- const shopRow=plugins?'<div class="rm-row"><a href="'+shopURL+'"><span><small>Minecraft</small><b>'+shopLabel+'</b></span><strong>'+t('Бесплатно','Free')+'</strong></a></div>':''
- $('#rm-results').innerHTML=shopRow+filtered.map(s=>row(s)).join('')||'<p>'+t('Совпадений нет. Измените запрос или бюджет.','No matches. Change your search or budget.')+'</p>'
+ const links=[
+  ['supply'+suffix,'MintSupply','minecraft плагин plugin скупщик торговля меню npc vault lite бесплатно скачать download'],
+  ['supply-pro'+suffix,'MintSupply Pro','minecraft плагин plugin скупщик торговля меню npc рынок market спрос'],
+  [shopURL+'#welcome','MintWelcome','приветствие welcome greeting вход'],
+  [shopURL+'#coords','MintCoords','координаты position coords xyz'],
+  [shopURL+'#links','MintLinks','ссылки links правила discord'],
+  [shopURL,shopLabel,'minecraft java paper spigot плагин плагины бесплатные скачать магазин plugins free shop download'],
+  [builder,t('Конструктор Minecraft','Minecraft builder'),'minecraft сборка конструктор builder'],
+  ['desk'+suffix+'#orders',t('Заявки и поддержка','Requests & support'),'заявки статус поддержка кабинет контакт requests contact support account status'],
+  ['desk'+suffix+'#saved',t('Избранное','Saved'),'избранное saved favourites'],
+  ['tools'+suffix,t('Инструменты','Tools'),'tools инструменты'],
+  ['packages'+suffix,packs,'пакеты packages'],
+  ['config'+suffix,t('Конфигуратор','Planner'),'расчет смета estimate planner конфигуратор'],
+  ['team'+suffix,t('Команда и условия','Team & terms'),'команда условия team terms']
+ ]
+ const hits=limit===''&&normalize(query).length>=2?links.filter(([url,title,terms],i)=>
+  (!branch||(branch==='mc'&&i<7))&&words.every(w=>normalize(title+' '+terms).includes(w))):[]
+ text($('#rm-count'),t('Найдено','Results')+' '+(filtered.length+hits.length)+' / '+(items.length+hits.length))
+ const quick=hits.map(([url,title])=>'<div class="rm-row"><a href="'+url+'"><span><small>RivetMint</small><b>'+title+'</b></span>'+arrow+'</a></div>').join('')
+ $('#rm-results').innerHTML=quick+filtered.map(s=>row(s)).join('')||'<p>'+t('Совпадений нет. Измените запрос или бюджет.','No matches. Change your search or budget.')+'</p>'
  refresh()
 }
 const plans={
