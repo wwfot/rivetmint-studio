@@ -1,0 +1,6 @@
+# Project copy only. Crawlers look for robots.txt at the host root.
+# Private pages use noindex in HTML.
+User-agent: *
+Allow: /rivetmint-studio/
+
+Sitemap: https://wwfot.github.io/rivetmint-studio/sitemap.xml

@@ -13,7 +13,35 @@ const discord='<a class="o-cta" target="_blank" rel="noopener noreferrer" href="
 const text=()=>window.rmStore?.all().length?String(window.RM8?.text?.()||'').replace(/\n+https:\/\/discord\.gg\/\w+$/,''):''
 const btn=(action,title,cls='')=>`<button type="button" class="${cls}" data-order="${action}">${title}</button>`
 const actions=items=>'<div class="o-buttons">'+items.join('')+'</div>'
-let api='api/'
+let api='api/',portal=''
+function accountLink(){
+ if(op)return ''
+ const local=portal&&new URL(portal).origin===location.origin
+ const copy=local?t('Откройте все свои заявки и переписку в одном месте. Текущую смету можно проверить перед отправкой.','View all enquiries and conversations together. Review your current estimate before submitting.'):
+ portal?t('Для переноса сметы скачайте JSON и добавьте его к новой заявке в кабинете.','To transfer your estimate, download the JSON file and attach it to a new enquiry in the portal.'):
+ t('Вход временно недоступен. Сохраните смету для загрузки в кабинет или отправьте бриф через Discord.','Sign-in is unavailable. Save the estimate to import later or send your brief via Discord.')
+ return '<div class="o-account"><div><h3>'+t('Кабинет клиента','Client portal')+'</h3><p>'+copy+'</p></div><div class="o-buttons">'+
+  (portal?'<a id="o-account" class="o-cta o-solid" referrerpolicy="no-referrer" href="'+esc(portal)+'">'+t('Войти или зарегистрироваться','Sign in or register')+' →</a>':'')+
+  btn('exportEstimate',t('Скачать смету · JSON','Download estimate · JSON'),'o-cta')+'</div></div>'
+}
+function exportEstimate(){
+ const data=window.RM8.orderSnapshot()
+ if(!data.items.length)return show(t('Сначала добавьте услуги в смету.','Add services to your estimate first.'))
+ const a=document.createElement('a')
+ a.download='RivetMint-estimate.json'
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
+ document.body.append(a);a.click();a.remove()
+ setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+}
+root.addEventListener('click',e=>{
+ const a=e.target.closest('#o-account')
+ if(!a||a.origin!==location.origin)return
+ try{
+  const snapshot=window.RM8.orderSnapshot()
+  sessionStorage.removeItem('rm9.estimate')
+  if(snapshot.items.length)sessionStorage.setItem('rm9.estimate',JSON.stringify(snapshot))
+ }catch{}
+})
 let channels=[],key='',id='',offset=0,pending='',locked=false
 const createKey=()=>btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32)))).replaceAll('+','-').replaceAll('/','_').slice(0,43)
 root.innerHTML=`<h2 tabindex="-1">${op?t('Заявки студии','Studio inbox'):t('Связь со студией','Contact the studio')}</h2>
@@ -78,7 +106,7 @@ function manualBrief(){
   msg.textContent=field.value.length>2000?t('Текст длиннее 2 000 символов. Скачайте его и прикрепите в Discord.','Over 2,000 characters. Download the file and attach it on Discord.'):''
 }
 function offline(){
-  api='api/'
+  api='api/';portal=''
   paint(`<div class="o-invite"><div><h3>${t('Отправить через Discord','Send via Discord')}</h3>
    <p>${t('Проверьте текст, скопируйте его и отправьте команде в Discord. Автоматическая отправка сейчас недоступна.','Review the draft, copy it and send it to the team on Discord. Automatic submission is currently unavailable.')}</p>
    <label for="o-manual">${t('Текст сообщения','Your message')}</label>
@@ -86,7 +114,7 @@ function offline(){
    <small id="o-length" role="status"></small>
    ${actions([btn('copy',t('Скопировать бриф','Copy brief'),'o-solid'),discord,btn('download','↓ TXT')])}
    ${btn('probe',t('Проверить подключение','Check connection'))}</div>
-   <div class="o-mark" aria-hidden="true"><img src="assets/icon.svg" width="72" height="72" alt=""></div></div>`)
+   <div class="o-mark" aria-hidden="true"><img src="assets/icon.svg" width="72" height="72" alt=""></div></div>${accountLink()}`)
   manualBrief()
   $('#o-manual').oninput=e=>{manual=e.target.value;manualBrief()}
 }
@@ -108,7 +136,7 @@ function home(){
   estimate=null
   offset=0
   if(op){paint(keyField());return}
-  paint(`<div class="o-home"><div><h3>${t('Новая заявка','New enquiry')}</h3>
+  paint(accountLink()+`<div class="o-home"><div><h3>${t('Новая заявка','New enquiry')}</h3>
    <p>${t('Проверьте бриф перед отправкой. Вы получите ключ для просмотра статуса, переписки и обмена файлами.','Review the brief before submitting. You’ll get a key to track progress, chat and share files.')}</p>
    ${actions([btn('new',t('Проверить бриф','Review brief'),'o-solid'),discord])}</div>
    <div><h3>${t('Уже отправили заявку?','Already submitted?')}</h3>${keyField()}</div></div>`)
@@ -126,6 +154,7 @@ async function probe(){
       if(status.customerOnly!==true)return offline()
     }
     if(status.rm!==1||status.online!==true||!Array.isArray(status.channels))return offline()
+    portal=!op&&status.accounts===true?new URL('account.html?lang='+t('ru','en'),new URL(api,location.href).origin).href:''
     channels=status.channels
     home()
   }catch{offline()}
@@ -220,7 +249,7 @@ async function copy(value){
   }
 }
 const handlers={
-  probe,home,new:create,inbox,download,copy:()=>copy($('#o-manual').value),secret:()=>copy(key),
+  exportEstimate,probe,home,new:create,inbox,download,copy:()=>copy($('#o-manual').value),secret:()=>copy(key),
   retry:async()=>{
     if(!op||!id)return
     await request('retry'+query(),{})

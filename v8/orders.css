@@ -56,3 +56,8 @@
 #orders .o-invite label{margin:18px 0 8px}
 #orders .o-invite [data-order=probe]{font-size:14px;color:var(--rmmute);margin-top:8px}
 @media print{#orders{display:none!important}}
+#orders .o-account{background:var(--rmsoft);padding:clamp(20px,3vw,48px);border-radius:var(--v8radius);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+#orders .o-account p{max-width:48ch}
+#orders .o-account .o-buttons{display:grid;gap:10px}
+#orders .o-account .o-cta{padding:14px 20px;text-align:center}
+@media(max-width:540px){#orders .o-account .o-buttons{width:100%}}
