@@ -7,10 +7,10 @@
  const sample=[t('Хочу сервер Minecraft 1.21.4 с выживанием, кланами, экономикой, лаунчером и сайтом.','Minecraft 1.21.4 survival server with clans, economy, launcher and website.'),t('Нужен сайт для студии йоги с онлайн-записью, логотипом и CRM.','A website for a yoga studio with booking, logo and CRM.')]
  root.innerHTML=`
  <div class="ar-start">
- <div><div class="label10"><i></i>RivetMint Architect</div>
+ <div class="pl-start"><div class="label10"><i></i>RivetMint Architect</div>
  <h2>${t('Что задумали?','What’s the idea?')}</h2>
  <p>${t('Опишите проект своими словами. Подберём услуги по ключевым словам, сравним бюджеты и подготовим черновик ТЗ.','Describe your project. We’ll match keywords to services, compare budgets and draft a specification.')}</p>
- <small>${t('Работает в браузере. Текст остаётся у вас.','Runs in your browser. Your text stays private.')}</small></div>
+ <small>${t('Работает в браузере. Текст остаётся у вас.','Runs in your browser. Your text stays private.')}</small><a href="${rmPlans.desk}">${t('Мои черновики','My drafts')} →</a></div>
  <form><label for="ar-text">${t('Задача','Your project')}</label>
  <select aria-label="${t('Направление проекта','Project type')}"><option value="auto">${t('Автовыбор','Auto-detect')}</option><option value="mc">Minecraft</option><option value="biz">${t('Бизнес','Business')}</option></select>
  <textarea id="ar-text" maxlength="700" rows="4" placeholder="${sample[0]}"></textarea>
@@ -29,6 +29,12 @@
  <button class="rm-primary" data-apply>${t('Добавить в проект и перейти к брифу','Add to project and open brief')}</button>
  <button data-file>↓ ${t('Скачать ТЗ в TXT','Download spec as TXT')}</button>
  <small>${t('Уже выбранные услуги останутся в проекте. Сумма здесь относится только к плану.','Existing selections are kept. This estimate covers only this plan.')}</small>
+ <div class="pl-save">
+ <label for="pl-name">${t('Название варианта','Version name')}</label>
+ <input id="pl-name" maxlength="70" placeholder="${t('Например, первый запуск','For example, first launch')}">
+ <small>${t('Сохраним описание и ТЗ только в этом браузере. Не указывайте пароли и личные данные.','The description and spec stay in this browser. Omit passwords and personal data.')}</small>
+ <button type="button" data-draft>${t('Сохранить вариант','Save version')}</button><a href="${rmPlans.desk}">${t('Черновики','Drafts')} →</a>
+ </div>
  <output role="status"></output>
  </div></div></div>`
  const input=$('textarea'),direction=$('select'),result=$('.ar-result')
@@ -67,7 +73,7 @@
  }
  function update(){
   const valid=selected.size>0
-  file.disabled=apply.disabled=!valid
+  $('.pl-save button').disabled=file.disabled=apply.disabled=!valid
   $('.ar-total strong').textContent=valid?P.both(services(selected)):t('Выберите услуги','Select services')
   const later=plan.ids.filter(id=>!selected.has(id))
   const extra=[...selected].filter(id=>!plan.ids.includes(id))
@@ -139,4 +145,38 @@
   note.focus({preventScroll:true})
  }
  document.addEventListener('click',e=>{if(!result.hidden&&e.target.closest('[data-currency]')){options();render()}})
+
+ const title=$('#pl-name')
+ const saveButton=$('[data-draft]')
+ const feedback=$('.ar-total output')
+ title.oninput=()=>{saveButton.disabled=!selected.size;feedback.textContent=''}
+ saveButton.onclick=()=>{
+  const cost=unit=>services(selected).reduce((sum,s)=>sum+s[unit],0)
+  try{
+   const name=title.value.trim()||((plan.group==='mc'?'Minecraft':t('Бизнес','Business'))+' · '+(names[mode]||t('Свой вариант','Custom')))
+   rmPlans.save({name,group:plan.group,ids:[...selected],text:input.value,doc,rub:cost('rub'),eur:cost('eur')})
+   saveButton.disabled=true
+   feedback.textContent=t('Сохранено в черновиках — ','Saved to drafts — ')+name
+  }catch(error){
+   feedback.textContent=error.message==='Limit'?t('Уже сохранено 40 черновиков. Удалите ненужный.','40 drafts saved. Delete one to continue.'):t('Не удалось сохранить. Скачайте ТЗ в TXT.','Storage unavailable. Download the TXT instead.')
+  }
+ }
+ if(location.hash.startsWith('#plan-')){
+  try{
+   const draft=rmPlans.load().find(item=>item.id===location.hash.slice(6))
+   if(!draft)throw Error()
+   input.value=draft.text;direction.value=draft.group;title.value=draft.name
+   $('form').requestSubmit()
+   if(!plan)throw Error()
+   const ids=P.codes(draft.ids).map(s=>s.key)
+   choices=[...new Set([...choices,...ids])]
+   selected=new Set(ids)
+   mode=plan.plans.findIndex(ids=>ids.length===selected.size&&ids.every(id=>selected.has(id)))
+   render()
+   feedback.textContent=t('Открыт черновик. Цены обновлены по каталогу. Изменения можно сохранить отдельным вариантом.','Draft opened at current rates. Save changes as a new version.')
+  }catch{
+   $('form output').textContent=t('Черновик недоступен в этом браузере.','Draft unavailable in this browser.')
+   root.scrollIntoView()
+  }
+ }
 })()
