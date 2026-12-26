@@ -35,7 +35,7 @@ function draw(focus){
   input.oninput=()=>{row.price=input.value}
   up.onclick=()=>{rows.splice(n,1);rows.splice(n-1,0,row);draw(n-1)}
   remove.onclick=()=>{rows.splice(n,1);draw(Math.min(n,rows.length-1))}
-  list.append(div)
+  div.prepend(picture(row.i));list.append(div)
  })
  add.disabled=rows.length===goods.length
  if(focus!=null)list.children[focus].firstChild.focus({preventScroll:true})
@@ -46,23 +46,228 @@ add.onclick=()=>{
  if(i<0)return
  rows.push({i,price:goods[i][1]});draw(rows.length-1)
 }
+// Original low-resolution item illustrations. The server renders native materials.
+function sprite(id){
+ const c=document.createElement('canvas');c.width=c.height=16
+ const ctx=c.getContext('2d')
+ function box(color,x,y,w,h){ctx.fillStyle='#'+color;ctx.fillRect(x,y,w,h)}
+ function line(color,x,y,len,w=1){for(let i=0;i<len;i++)box(color,x+i,y-i,w,w)}
+ const gems={
+  2:['81512d','d99b42','ffe08c'],6:['151521','363445','66657b'],
+  9:['0c5059','18cbca','b8fff6'],12:['60081c','d61c31','ff7163'],13:['12245b','2458d4','69a2ff']
+ }
+ if(gems[id]){
+  const [a,b,d]=gems[id]
+  box(a,4,2,8,12);box(a,2,4,12,8);box(b,4,4,8,8);box(b,5,3,6,10);box(b,3,5,10,5)
+  box(d,4,5,2,4);box(d,6,4,4,2);box('fff',5,5,2,2);box(a,9,10,3,2)
+ }else if([3,4,5].includes(id)){
+  const [a,b,d]=[['414754','acb7be','f5feff'],['743729','da7041','ffbc84'],['92511d','f7aa18','fff68a']][id-3]
+  for(let i=0;i<6;i++){box(a,1+i,8-i,9,6);box(b,2+i,9-i,7,4);box(d,2+i,9-i,7,2)}
+  box(a,1,10,1,4);box(d,3,9,3,1)
+ }else if([7,8,15].includes(id)){
+  const [a,b,d]=[['503421','83562f','e4ad62'],['383f4a','78838d','bfc2c2'],['713314','d66812','ffaa29']][id-7===8?2:id-7]
+  box(a,1,1,14,14);box(b,2,2,12,12)
+  if(id===8){for(let i=0;i<9;i++){box(a,2+i%3*4,2+Math.floor(i/3)*4,4,4);box(i%2?d:b,2+i%3*4,2+Math.floor(i/3)*4,3,3)}}
+  else {for(let x=3;x<14;x+=4)box(a,x,5,1,9);box(d,2,2,12,3);box(b,5,3,6,1)}
+ }else if(id===1){
+  line('713618',1,13,10,3);line('fb7726',2,13,9,2);line('ffbb36',6,7,4,3)
+  box('318b32',10,1,2,5);box('62c839',11,4,5,2);box('90db48',13,1,2,3)
+ }else if(id===16){
+  for(let i=0;i<11;i++){box('276e3a',2+i,13-i,2,2);if(i>0&&i<10)box('99cc4e',2+i,12-i,2,2);if(i>1&&i<9)box('f34040',2+i,11-i,2,2)}
+  for(let i=0;i<6;i++)box('ff5865',3+i,4,1,6-i)
+  box('432534',5,6,1,1);box('432534',7,5,1,1)
+ }else if(id===14||id===17){
+  if(id===14){line('70695d',2,11,10,3);line('fff8de',3,11,9,2);for(let n of [1,10])box('fff8de',n,11-n+1,4,4)}
+  else for(let j=0;j<3;j++){line('5c6471',1+j*2,8+j*3,7,2);line('fafbff',1+j*2,8+j*3,7)}
+ }else if(id==='I'){
+  box('94551a',4,1,8,14);box('94551a',1,4,14,8);box('ffda5d',3,3,10,10);box('185293',4,4,8,8);box('82d3ff',4,4,8,4);box('fff',7,5,1,4);box('fff',7,8,3,1)
+ }else if(id==='X'){
+  for(let i=0;i<16;i++)for(let j=0;j<16;j++){let r=Math.hypot(i-7.5,j-7.5);if(r<7.5&&(r>4.8||Math.abs(i-j)<2))box('ee282b',i,j,1,1)}
+ }else{
+  const [a,b]=id===0?['a57215','ffdb59']:['39742c','8be64c']
+  for(let i=0;i<3;i++){let x=i*4+2;box(a,x,2+i%2,3,12);box(b,x,2+i%2,2,10)
+   for(let j=0;j<3;j++)box(a,x-1,4+j*3,4,1)}
+ }
+ return c
+}
+const texNames={I:'item/clock_00',X:'item/barrier',A:'block/orange_stained_glass',B:'block/light_blue_stained_glass',G:'block/lime_stained_glass',K:'block/black_stained_glass'}
+const blockIds=['OAK_LOG','COBBLESTONE','PUMPKIN']
+goods.forEach(([id],i)=>texNames[i]=(blockIds.includes(id)?'block/':'item/')+id.toLowerCase())
+const base='gui/container/generic_54'
+let images=new Map()
+const chest=$('.ms-screen'),bg=document.createElement('canvas')
+bg.className='container-skin';bg.setAttribute('aria-hidden','true');chest.prepend(bg)
+function paintChest(){
+ const source=images.get(base),rows=layout.length/9,H=114+rows*18
+ const scale=source?source.width/256:1
+ bg.width=176*scale;bg.height=H*scale
+ const g=bg.getContext('2d')
+ g.imageSmoothingEnabled=false
+ chest.style.aspectRatio='176/'+H
+ chest.style.setProperty('--rows',rows)
+ if(source){
+  const cut=(y,h,to)=>g.drawImage(source,0,y*scale,176*scale,h*scale,0,to*scale,176*scale,h*scale)
+  cut(0,17+rows*18,0);cut(126,96,17+rows*18)
+  return
+ }
+ const box=(color,x,y,w,h)=>{g.fillStyle=color;g.fillRect(x,y,w,h)}
+ box('#171717',2,0,172,H);box('#171717',0,2,176,H-4);box('#171717',1,1,174,H-2)
+ box('#565656',2,2,172,H-4);box('#565656',1,3,174,H-6)
+ box('#fff',3,1,170,H-4);box('#fff',1,3,172,H-6);box('#fff',2,2,171,H-5)
+ box('#c6c6c6',3,3,170,H-6);box('#565656',3,H-2,170,1)
+ for(let row=0;row<rows+4;row++)for(let col=0;col<9;col++){
+  const x=7+col*18,y=17+row*18+(row>=rows?13:0)+(row===rows+3?4:0)
+  box('#373737',x,y,18,18);box('#fff',x+1,y+1,17,17);box('#8b8b8b',x+1,y+1,16,16)
+ }
+}
+function picture(id){
+ const name=texNames[id],image=images.get(name)
+ if(!image)return typeof id==='string'&&id!=='I'&&id!=='X'?null:sprite(id)
+ const c=document.createElement('canvas'),s=Math.min(image.width,128),g=c.getContext('2d')
+ c.width=c.height=s
+ g.imageSmoothingEnabled=false
+ if(typeof id==='number'&&name.startsWith('block/')){
+  const face=(map,tex,shade)=>{
+   g.setTransform(...map);g.drawImage(tex,0,0,s,s)
+   g.fillStyle='rgba(0,0,0,'+shade+')';g.fillRect(0,0,s,s)
+  }
+  face([.44,.22,-.44,.22,s*.5,0],images.get(name+'_top')||image,0)
+  face([.44,.22,0,.54,s*.06,s*.22],image,.17)
+  face([.44,-.22,0,.54,s*.5,s*.44],image,.34)
+ }else g.drawImage(image,0,0,s,s)
+ return c
+}
+const loadStatus=$('#art-note'),picker=$('#art-file')
+function setArt(map){
+ images.forEach(bitmap=>bitmap.close())
+ images=map
+ $('#art-reset').hidden=!images.size
+ loadStatus.textContent=images.size?(images.has(base)?t('Сундук из файла. ','Chest loaded. '):t('Встроенный сундук. ','Built-in chest. '))+t('Текстуры из файла: ','Textures loaded: ')+Object.values(texNames).filter(n=>images.has(n)).length+'/'+Object.keys(texNames).length:t('Встроенные значки','Built-in icons')
+ draw()
+}
+picker.onchange=async()=>{
+ const file=picker.files[0]
+ if(!file)return
+ picker.disabled=true;loadStatus.textContent=t('Чтение текстур…','Reading textures…')
+ try{
+  setArt(await window.readChestArt(file,new Set([base,...Object.values(texNames),'block/oak_log_top','block/pumpkin_top'])))
+ }catch{
+  loadStatus.textContent=t('Не удалось прочитать текстуры. Выберите клиентский JAR 1.21.4 или ZIP до 256 МБ.','Cannot read textures. Select a 1.21.4 client JAR or a ZIP up to 256 MB.')
+ }finally{picker.value='';picker.disabled=false}
+}
+$('#art-reset').onclick=()=>setArt(new Map())
+
+const size=$('#size'),count=$('#mn'),grid=$('.ms-items'),tip=$('#slot-tip')
+const themes=[
+ [t('Лёд','Ice'),'BK'],[t('Лес','Forest'),'GK'],[t('Янтарь','Amber'),'AK'],[t('Ночь','Night'),'KB'],[t('Чистый','Plain'),'..']
+]
+const tools={move:t('Перенос','Move'),T:t('Товар','Item'),I:t('Баланс','Balance'),X:t('Выход','Close'),
+ B:t('Голубое стекло','Sky glass'),G:t('Лаймовое стекло','Lime glass'),A:t('Оранжевое стекло','Orange glass'),K:t('Чёрное стекло','Black glass'),'.':t('Стереть','Erase')}
+let layout=[],theme=0,tool='move',picked=-1,drag=-1,history=[]
+function button(parent,label,click){
+ const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=click;parent.append(b);return b
+}
+themes.forEach(([label,colors],i)=>{
+ const b=button($('#themes'),label,()=>{save();theme=i;rebuild()})
+ const swatch=document.createElement('i');swatch.className='pane-'+colors[0];b.prepend(swatch)
+})
+for(const [id,label] of Object.entries(tools)){
+ const b=button($('#tools'),label,()=>{tool=id;picked=-1;preview();tip.textContent=label})
+ b.dataset.tool=id;b.title=label;b.setAttribute('aria-label',label)
+ if('BGAK'.includes(id)){b.textContent='';b.className='pane-'+id}
+}
+for(let i=0;i<36;i++)$('.ms-bag').append(document.createElement('i'))
+function save(){
+ if(!layout.length)return
+ history.push({layout:[...layout],theme})
+ if(history.length>60)history.shift()
+}
+function restore(){
+ size.value=layout.length/9
+ count.max=Math.min(18,layout.length)
+ count.value=layout.filter(x=>x==='T').length
+ picked=-1;preview()
+}
+$('#undo').onclick=()=>{
+ const state=history.pop()
+ if(state){layout=state.layout;theme=state.theme;restore()}
+}
+function rebuild(){
+ const h=Number(size.value),len=h*9,[a,b]=themes[theme][1]
+ count.max=Math.min(18,len-2)
+ const n=Math.max(1,Math.min(+count.value||1,+count.max))
+ layout=Array.from({length:len},(_,i)=>{
+  let x=i%9,y=Math.floor(i/9)
+  if(theme===1)return (x===0||x===8)?a:((x+y)%2===0?b:'.')
+  if(theme===2)return (x===0||x===8||y===0||y===h-1)?((x+y)%2?a:b):'.'
+  if(theme===3)return (x===0||x===8)&&(y===0||y===h-1)?b:a
+  return y===0||y===h-1?a:x===0||x===8?b:'.'
+ })
+ const info=h===1?0:h===2?9:4,exit=h<=2?len-1:len-5
+ layout[info]='I';layout[exit]='X'
+ function score(i){
+  const x=i%9,y=Math.floor(i/9)
+  return Math.abs(x-4)+Math.abs(y-(h-1)/2)*(theme===1?2:6)
+ }
+ const free=layout.map((_,i)=>i).filter(i=>i!==info&&i!==exit).sort((a,b)=>score(a)-score(b))
+ for(const i of free.slice(0,n))layout[i]='T'
+ restore()
+}
+function swap(i,j){
+ if(i===j){picked=-1;preview();return}
+ save();[layout[i],layout[j]]=[layout[j],layout[i]]
+ picked=-1;preview()
+}
+function edit(i){
+ if(tool==='move'){
+  if(picked!==-1)swap(picked,i)
+  else {picked=i;preview();tip.textContent=t('Теперь выберите вторую ячейку','Now select another slot')}
+ }else{
+  save()
+  if(tool==='I'||tool==='X'){let old=layout.indexOf(tool);if(old>=0)layout[old]='.'}
+  layout[i]=tool
+  restore()
+ }
+ grid.children[i].focus({preventScroll:true});if(picked!==-1)tip.textContent+=' · '+t('Выберите вторую ячейку','Select another slot')
+}
+size.onchange=count.onchange=()=>{save();rebuild()}
 function preview(){
- const count=+$('#mn').value,minutes=+$('#mi').value
- const valid=form.matches(':valid')&&$('#mt').value.trim()&&count<=rows.length
- $('.ms [role=alert]').textContent=valid?'':count>rows.length?t('Добавьте товары или уменьшите число мест.','Add more items or reduce the number of offers.'):t('Проверьте название и числовые поля.','Check the title and numeric fields.')
+ const n=layout.filter(x=>x==='T').length,minutes=+$('#mi').value
+ const valid=form.matches(':valid')&&$('#mt').value.trim()&&n<=rows.length&&n>0&&n===+count.value
+ $('.ms [role=alert]').textContent=valid?'':n>rows.length?t('Добавьте товары или уменьшите число мест.','Add more items or reduce the number of offers.'):!n?t('Разместите хотя бы один товар.','Place at least one item.'):t('Проверьте название и числовые поля.','Check the title and numeric fields.')
  $('#ms-form [type=submit]').disabled=!valid
  $('#ms-next').disabled=!valid||rows.length===1
+ $('#undo').disabled=!history.length
  $('#ms-name').textContent=$('#mt').value
- $('.ms-items').replaceChildren();$('#ms-rate').textContent=$('#ms-time').textContent=''
- if(!valid)return
- const seconds=Math.floor(Date.now()/1000),round=Math.floor(seconds/(60*minutes))+offset
- for(let n=0;n<count;n++){
-  const row=rows[(round+n)%rows.length],box=document.createElement('div'),b=document.createElement('b')
-  box.textContent=names[row.i];b.textContent='+'+row.price;box.append(b);$('.ms-items').append(box)
- }
- $('#ms-rate').textContent=t('Изумруд','Emerald')+' · '+$('#mc').value
+ paintChest();grid.replaceChildren()
+ ;[...$('#themes').children].forEach((b,i)=>b.setAttribute('aria-pressed',theme===i))
+ for(const b of $('#tools').children)b.setAttribute('aria-pressed',tool===b.dataset.tool)
+ const seconds=Math.floor(Date.now()/1000),round=Math.floor(seconds/(60*(minutes||1)))+offset
+ let k=0
+ tip.textContent=t('Цена и назначение ячейки появятся здесь','Slot details and prices appear here')
+ layout.forEach((role,i)=>{
+  const cell=button(grid,'',()=>edit(i))
+  cell.className='pane-'+role
+  let label=role==='.'?t('Пусто','Empty'):tools[role]
+  if(role==='T'){
+   const item=rows[(round+k++)%rows.length]
+   if(item){cell.append(picture(item.i));label=names[item.i]+' · +'+item.price+t(' за шт.',' each')}
+  }else if(role!=='.'){
+   const pic=picture(role)
+   if(pic){cell.append(pic);cell.dataset.texture='true'}
+  }
+  cell.dataset.caption=label; const hint='#'+(i+1)+' · '+label
+  cell.setAttribute('aria-label',hint);cell.dataset.detail=hint
+  cell.onpointerenter=cell.onfocus=()=>{tip.textContent=hint}
+  cell.setAttribute('aria-pressed',picked===i)
+  cell.draggable=true
+  cell.ondragstart=e=>{drag=i;e.dataTransfer.setData('text/plain',String(i))}
+  cell.ondragover=e=>e.preventDefault()
+  cell.ondrop=e=>{e.preventDefault();if(drag>=0)swap(drag,i);drag=-1}
+  cell.ondragend=()=>{drag=-1}
+ })
  const end=new Date((round+1)*minutes*60000)
- $('#ms-time').textContent=(offset?t('Предпросмотр +','Preview +')+offset+' · ':t('Сейчас · ','Now · '))+t('до ','until ')+end.toLocaleString(t('ru-RU','en-GB'),{dateStyle:'short',timeStyle:'short'})+(count===rows.length?t('. Меняется только порядок.','. Only the order changes.'):'')
+ $('#ms-time').textContent=valid?(offset?t('Предпросмотр +','Preview +')+offset+' · ':t('Сейчас · ','Now · '))+t('до ','until ')+end.toLocaleString(t('ru-RU','en-GB'),{dateStyle:'short',timeStyle:'short'})+(n===rows.length?t('. Меняется только порядок.','. Only the order changes.'):''):''
 }
 $('#ms-next').onclick=()=>{offset=(offset+1)%rows.length;preview()}
 form.oninput=()=>{offset=0;preview()}
@@ -71,11 +276,10 @@ form.onsubmit=e=>{
  if(form.querySelector('[type=submit]').disabled)return
  const title=JSON.stringify($('#mt').value.trim()).replace(/[\u007f-\u009f\u2028\u2029]/g,x=>'\\u'+x.charCodeAt(0).toString(16).padStart(4,'0'))
  const yaml=['language: '+$('#ml').value,'title: '+title,'rotation-minutes: '+Number($('#mi').value),
- 'slots: '+Number($('#mn').value),'emerald-cost: '+Number($('#mc').value),'prices:',
- ...rows.map(r=>'  '+goods[r.i][0]+': '+Number(r.price))].join('\n')+'\n'
+ 'layout: "'+layout.join('')+'"','prices:',...rows.map(r=>'  '+goods[r.i][0]+': '+Number(r.price))].join('\n')+'\n'
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([yaml],{type:'text/yaml;charset=utf-8'}))
  a.download='config.yml';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
 }
-draw()
+rebuild();draw()
 })()

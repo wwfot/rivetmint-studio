@@ -5,4 +5,4 @@ c7332f586594e54fb3d053734396d469392dafb6d863ad406b2db305fad5c733  MintLinks-1.0.
 683a6b508c8593b50448ee469a8d03fadedcc7dd1571e33c9d734ba5a1368a9c  RivetMint-welcome-coords-1.0.0.zip
 d748318449a3d01cf2777da43af458bb57c846562577bcaa28f69578acb55737  RivetMint-links-coords-1.0.0.zip
 cc8a1287eae2a9798d4afc2c5f3976a2c05872f4c2650576b67c050a147d83a7  RivetMint-welcome-links-coords-1.0.0.zip
-e0f7d203469be15e650ab41d2178229b77db88026220abd7ca86f9e1a172a8e1  MintSupply-0.1.0-beta.zip
+21ac5825e8e64d37d4fc2f5ef8b0aa2be74de8d58e04a4266ac0a45baed19cd8  MintSupply-0.2.0-beta.zip
