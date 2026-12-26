@@ -29,6 +29,8 @@ function filter(){
  const terms='mintsupply mint supply lite /supply скупщик ресурсы экономика рынок цена товары market resources economy sell 1.21.4 paper purpur'
  supply.hidden=!['all','market'].includes(category)||!words.every(w=>terms.includes(w))
  let count=supply.hidden?0:1
+ const pro=$(".mp-store")
+ if(pro){pro.hidden=!["all","market"].includes(category)||!words.every(w=>(terms+" pro premium премиум лимиты спрос репутация demand limits reputation").includes(w));if(!pro.hidden)count++}
  for(const {el,keywords} of products){
   el.hidden=(category!=='all'&&category!==el.dataset.category)||!words.every(w=>keywords.includes(w))
   if(!el.hidden) count++

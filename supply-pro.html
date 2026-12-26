@@ -1,0 +1,65 @@
+<!doctype html><html lang="ru"><head><script src="rm/store.js?v=74"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MintSupply Pro · RivetMint</title>
+<!-- RivetMint SEO -->
+<meta name="description" content="Скупщик ресурсов для Minecraft • Paper / Purpur 1.21.4 • Java 21">
+<link rel="canonical" href="https://wwfot.github.io/rivetmint-studio/supply-pro.html">
+<link rel="alternate" hreflang="ru" href="https://wwfot.github.io/rivetmint-studio/supply-pro.html">
+<link rel="alternate" hreflang="en" href="https://wwfot.github.io/rivetmint-studio/supply-pro-en.html">
+<link rel="alternate" hreflang="x-default" href="https://wwfot.github.io/rivetmint-studio/supply-pro.html">
+<meta property="og:title" content="MintSupply Pro · RivetMint">
+<meta property="og:description" content="Скупщик ресурсов для Minecraft • Paper / Purpur 1.21.4 • Java 21">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RivetMint">
+<meta property="og:url" content="https://wwfot.github.io/rivetmint-studio/supply-pro.html">
+<meta property="og:image" content="https://wwfot.github.io/rivetmint-studio/shop/supply.svg">
+<meta property="og:locale" content="ru_RU">
+
+<!-- /RivetMint SEO -->
+<link rel="icon" href="assets/icon.svg">
+<link rel="preload" href="assets/Manrope.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="rm/portal.css?v=80"><script defer src="mc-rates.js?v=74"></script><script defer src="biz-data.js?v=74"></script><script defer src="bundles.js?v=74"></script><script defer src="rm/portal.js?v=91"></script><link rel="stylesheet" href="v8/base.css?v=82"><script defer src="v8/core.js?v=91"></script><link rel="stylesheet" href="shop/pro.css?v=110"><script defer src="shop/quote.js?v=110"></script><script defer src="shop/pro.js?v=110"></script></head><body class="rm-root"><a href="#main" class="rm-skip">К содержанию</a><div class="rm-bar" role="banner"><div class="rm-inside">
+<a class="rm-logo" href="index.html"><img width="39" height="39" src="assets/icon.svg" alt=""><span>RivetMint</span></a>
+<div class="rm-links" role="navigation"><button data-panel="explore">Услуги<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><a href="shop.html">Магазин</a><a href="config.html">Конфигуратор</a><a href="packages.html">Пакеты</a><a href="tools.html">Инструменты</a><a href="studio.html">Студия</a><button data-panel="contact">Контакты</button></div>
+<div class="rm-side"><a class="v8-user" href="desk.html" aria-label="Личный кабинет"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg></a><button class="rm-icon" aria-label="Поиск услуг" data-panel="search"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l4 4M18 10.5A7.5 7.5 0 1 1 3 10.5a7.5 7.5 0 1 1 15 0"/></svg></button><a class="rm-lang" aria-label="English" href="supply-pro-en.html">EN</a><button class="rm-project" data-panel="project" aria-label="Мой проект"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l2 14H3L5 7ZM9 9V6a3 3 0 1 1 6 0v3"/></svg><span>Мой проект</span><b hidden>0</b></button><button class="rm-icon rm-menu" data-panel="map" aria-label="Меню"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg></button></div></div></div><main class="mp" id="main">
+ <a class="mp-back" href="shop.html">← Магазин плагинов</a>
+ <section class="mp-launch">
+ <div class="mp-intro">
+ <span class="mp-tag">JAVA EDITION &nbsp; / &nbsp; PAPER, PURPUR 1.21.4</span>
+ <h1>MintSupply <em>Pro</em></h1>
+ <h2>Цена зависит от спроса</h2>
+ <p>Если игроки привезли на рынок несколько шалкеров железа, скупщик снижает цену. Вы задаёте нижнюю границу, объём закупки и бонусы постоянным продавцам.</p>
+ <div class="mp-links"><a id="configure" href="supply.html?pro=1#pro-settings">Настроить рынок →</a><a href="#access">Условия покупки</a></div>
+ <small>Платная бета · Java 21 · Vault + плагин экономики</small>
+ </div>
+ <div class="exchange" id="exchange">
+ <div class="mp-row"><b>Биржа железа</b><span class="mp-tag">СИМУЛЯТОР</span></div>
+ <div class="mp-quote"><div><strong id="rate"></strong><small>монет за слиток</small></div><b id="heat"></b></div>
+ <svg id="curve" role="img" aria-label="Цена за единицу по мере заполнения склада" viewBox="0 0 480 138">
+ <defs><pattern id="grid" width="48" height="32" patternUnits="userSpaceOnUse"><path d="M48 0H0V32" fill="none" stroke="#39506a"/></pattern></defs>
+ <rect width="480" height="138" fill="url(#grid)"/><path id="area" fill="#4a8cc7" opacity=".18"/><path id="line" stroke="#92d7ff" stroke-width="3" fill="none"/>
+ <path id="cross" stroke="#ffce76" stroke-dasharray="4 4"/><circle id="point" r="6" fill="#ffce76" stroke="#0e1e32" stroke-width="2"/></svg>
+ <div class="mp-row mp-tiny"><span id="supply-sold"></span><span id="limit"></span></div>
+ <div class="mp-row mp-inputs"><label>Базовая цена<input id="base" type="number" value="100" min="1" max="1000000" required></label>
+ <label>Партия <output id="batch">64</output><input type="range" id="quantity" min="1" max="512" value="64"></label></div>
+ <button id="sell">Продать за <span id="total"></span></button>
+ <div class="mp-row mp-balance"><span>Получено <b id="wallet">0</b></span><span id="level"></span></div>
+ <div class="mp-row mp-actions"><button id="rivals">Другие игроки +512</button><button id="rotate">Новая смена</button><button id="reset-sim">Сброс</button></div>
+ <p id="receipt" role="status">Продайте стак или заполните склад поставками других игроков. Баланс учебный.</p>
+ </div></section>
+ <section class="mp-guide">
+ <div><span class="mp-tag">01 / ЭКОНОМИКА</span><h2>Сколько примет скупщик?</h2></div>
+ <div><p>В демо сервер принимает 4 096 слитков за смену, один игрок может сдать 512. Когда заполняется склад, цена снижается до 60% базовой. Скупщик учитывает объём всей партии. Премия за первый товар на витрине и бонус репутации прибавляются отдельно.</p>
+ <p>Каждая тысяча проданных предметов в этой лавке добавляет 2% к базовой цене. Всего 10 уровней. Смена сбрасывает лимиты, репутация сохраняется. В редакторе можно изменить все эти значения, кроме числа уровней.</p></div></section>
+ <section class="mp-guide"><div><span class="mp-tag">02 / УПРАВЛЕНИЕ</span><h2>Что видит команда сервера</h2></div><div>
+ <p>Назначайте лавкам отдельные миры и права доступа. Проверяйте продажи в локальном журнале. Если Vault не подтвердил результат, торговля в этой лавке останавливается до ручной сверки.</p>
+ <dl><dt>/supply stats</dt><dd>Личная статистика и уровень</dd><dt>/supply top</dt><dd>Лидеры лавки</dd><dt>/supply report</dt><dd>Отчёт для администрации</dd><dt>/supply pause on</dt><dd>Приостановить торговлю</dd></dl></div></section>
+ <section id="access"><div><span class="mp-tag">ОРИЕНТИР ЦЕНЫ</span>
+ <h2>990 ₽ / €14,90</h2>
+ <a href="supply.html">Скачать бесплатную Studio 0.6 ↗</a></div>
+ <div><p>Pro заменяет бесплатный JAR и читает настройки Studio 0.6. Включает редактор, анимации, NPC и до 12 лавок. Перед установкой сделайте резервную копию. Сначала проверьте бету на тестовом сервере.</p>
+ <p>Напишите в Discord, чтобы согласовать цену, условия и получение сборки. Сайт не принимает оплату.</p>
+ <div class="mp-links"><a href="https://discord.gg/U5yGSvmCv" target="_blank" rel="noopener">Обсудить Pro в Discord ↗</a></div></div></section>
+ </main><div class="rm-foot" role="contentinfo"><div><a class="rm-logo" href="index.html"><img width="39" height="39" src="assets/icon.svg" alt=""><span>RivetMint</span></a><p>Студия дизайна и разработки</p></div>
+<div><b>Направления</b><a href="minecraft.html">Minecraft</a><a href="business.html">Бизнес</a><a href="tools.html">Все инструменты</a><a href="packages.html">Готовые пакеты</a></div>
+<div><b>Мой проект</b><a href="desk.html">Личный кабинет</a><a href="config.html">Конфигуратор</a><button data-panel="guide">Подбор услуг</button><a href="builder.html">Конструктор сервера</a><a href="business.html#estimate">Смета для бизнеса</a></div>
+<div><b>Студия</b><a href="team.html">Команда и условия</a><a href="studio.html#process">Как работаем</a><a href="https://discord.gg/U5yGSvmCv" target="_blank" rel="noopener">Discord <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button data-panel="map">Карта сайта</button></div></div></body></html>

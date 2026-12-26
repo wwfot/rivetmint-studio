@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><script src="rm/store.js?v=74"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MintSupply Pro · RivetMint</title>
+<!-- RivetMint SEO -->
+<meta name="description" content="Resource market for Minecraft • Paper / Purpur 1.21.4 • Java 21">
+<link rel="canonical" href="https://wwfot.github.io/rivetmint-studio/supply-pro-en.html">
+<link rel="alternate" hreflang="ru" href="https://wwfot.github.io/rivetmint-studio/supply-pro.html">
+<link rel="alternate" hreflang="en" href="https://wwfot.github.io/rivetmint-studio/supply-pro-en.html">
+<link rel="alternate" hreflang="x-default" href="https://wwfot.github.io/rivetmint-studio/supply-pro.html">
+<meta property="og:title" content="MintSupply Pro · RivetMint">
+<meta property="og:description" content="Resource market for Minecraft • Paper / Purpur 1.21.4 • Java 21">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RivetMint">
+<meta property="og:url" content="https://wwfot.github.io/rivetmint-studio/supply-pro-en.html">
+<meta property="og:image" content="https://wwfot.github.io/rivetmint-studio/shop/supply.svg">
+<meta property="og:locale" content="en_US">
+
+<!-- /RivetMint SEO -->
+<link rel="icon" href="assets/icon.svg">
+<link rel="preload" href="assets/Manrope.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="rm/portal.css?v=80"><script defer src="mc-rates.js?v=74"></script><script defer src="biz-data.js?v=74"></script><script defer src="bundles.js?v=74"></script><script defer src="rm/portal.js?v=91"></script><link rel="stylesheet" href="v8/base.css?v=82"><script defer src="v8/core.js?v=91"></script><link rel="stylesheet" href="shop/pro.css?v=110"><script defer src="shop/quote.js?v=110"></script><script defer src="shop/pro.js?v=110"></script></head><body class="rm-root"><a href="#main" class="rm-skip">Skip to content</a><div class="rm-bar" role="banner"><div class="rm-inside">
+<a class="rm-logo" href="en.html"><img width="39" height="39" src="assets/icon.svg" alt=""><span>RivetMint</span></a>
+<div class="rm-links" role="navigation"><button data-panel="explore">Services<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><a href="shop-en.html">Shop</a><a href="config-en.html">Planner</a><a href="packages-en.html">Packages</a><a href="tools-en.html">Tools</a><a href="studio-en.html">Studio</a><button data-panel="contact">Contact</button></div>
+<div class="rm-side"><a class="v8-user" href="desk-en.html" aria-label="Workspace"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg></a><button class="rm-icon" aria-label="Search services" data-panel="search"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l4 4M18 10.5A7.5 7.5 0 1 1 3 10.5a7.5 7.5 0 1 1 15 0"/></svg></button><a class="rm-lang" aria-label="Русский" href="supply-pro.html">RU</a><button class="rm-project" data-panel="project" aria-label="My project"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l2 14H3L5 7ZM9 9V6a3 3 0 1 1 6 0v3"/></svg><span>My project</span><b hidden>0</b></button><button class="rm-icon rm-menu" data-panel="map" aria-label="Menu"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg></button></div></div></div><main class="mp" id="main">
+ <a class="mp-back" href="shop-en.html">← Plugin store</a>
+ <section class="mp-launch">
+ <div class="mp-intro">
+ <span class="mp-tag">JAVA EDITION &nbsp; / &nbsp; PAPER, PURPUR 1.21.4</span>
+ <h1>MintSupply <em>Pro</em></h1>
+ <h2>Prices follow demand</h2>
+ <p>When players deliver shulkers full of iron, the trader pays less per ingot. Set a price floor, a buying limit and bonuses for returning sellers.</p>
+ <div class="mp-links"><a id="configure" href="supply-en.html?pro=1#pro-settings">Configure market →</a><a href="#access">Get Pro</a></div>
+ <small>Paid beta · Java 21 · Vault + economy provider</small>
+ </div>
+ <div class="exchange" id="exchange">
+ <div class="mp-row"><b>Iron exchange</b><span class="mp-tag">SIMULATOR</span></div>
+ <div class="mp-quote"><div><strong id="rate"></strong><small>coins per ingot</small></div><b id="heat"></b></div>
+ <svg id="curve" role="img" aria-label="Unit price as the market fills" viewBox="0 0 480 138">
+ <defs><pattern id="grid" width="48" height="32" patternUnits="userSpaceOnUse"><path d="M48 0H0V32" fill="none" stroke="#39506a"/></pattern></defs>
+ <rect width="480" height="138" fill="url(#grid)"/><path id="area" fill="#4a8cc7" opacity=".18"/><path id="line" stroke="#92d7ff" stroke-width="3" fill="none"/>
+ <path id="cross" stroke="#ffce76" stroke-dasharray="4 4"/><circle id="point" r="6" fill="#ffce76" stroke="#0e1e32" stroke-width="2"/></svg>
+ <div class="mp-row mp-tiny"><span id="supply-sold"></span><span id="limit"></span></div>
+ <div class="mp-row mp-inputs"><label>Base price<input id="base" type="number" value="100" min="1" max="1000000" required></label>
+ <label>Batch <output id="batch">64</output><input type="range" id="quantity" min="1" max="512" value="64"></label></div>
+ <button id="sell">Sell for <span id="total"></span></button>
+ <div class="mp-row mp-balance"><span>Earned <b id="wallet">0</b></span><span id="level"></span></div>
+ <div class="mp-row mp-actions"><button id="rivals">Other sellers +512</button><button id="rotate">Next rotation</button><button id="reset-sim">Reset</button></div>
+ <p id="receipt" role="status">Sell a stack or add other players’ deliveries. All balances here are simulated.</p>
+ </div></section>
+ <section class="mp-guide">
+ <div><span class="mp-tag">01 / ECONOMY</span><h2>How much will the trader buy?</h2></div>
+ <div><p>The demo accepts 4,096 ingots per rotation, with 512 per player. As stock fills up, the base rate can fall to 60%. Quotes account for the entire batch. The first item on display and trader reputation earn separate bonuses.</p>
+ <p>Every 1,000 items traded in this shop adds 2% of the base rate, up to 10 levels. A new rotation resets limits while keeping reputation. All values except the level count are configurable.</p></div></section>
+ <section class="mp-guide"><div><span class="mp-tag">02 / OPERATIONS</span><h2>Server controls</h2></div><div>
+ <p>Limit each shop to specific worlds and permissions. Review sales in a local ledger. If Vault leaves a payment unresolved, that shop stops trading until staff reconcile the transaction.</p>
+ <dl><dt>/supply stats</dt><dd>Your sales and level</dd><dt>/supply top</dt><dd>Shop leaderboard</dd><dt>/supply report</dt><dd>Staff report</dd><dt>/supply pause on</dt><dd>Pause trading</dd></dl></div></section>
+ <section id="access"><div><span class="mp-tag">INDICATIVE PRICE</span>
+ <h2>€14.90 / ₽990</h2>
+ <a href="supply-en.html">Get free Studio 0.6 ↗</a></div>
+ <div><p>Pro replaces the free JAR and reads Studio 0.6 settings. Includes the editor, animations, NPCs and up to 12 shops. Make a backup and test the beta on a staging server first.</p>
+ <p>Contact us on Discord to agree on price, terms and delivery. This site does not take payments.</p>
+ <div class="mp-links"><a href="https://discord.gg/U5yGSvmCv" target="_blank" rel="noopener">Ask about Pro on Discord ↗</a></div></div></section>
+ </main><div class="rm-foot" role="contentinfo"><div><a class="rm-logo" href="en.html"><img width="39" height="39" src="assets/icon.svg" alt=""><span>RivetMint</span></a><p>Design and development studio</p></div>
+<div><b>Services</b><a href="minecraft-en.html">Minecraft</a><a href="business-en.html">Business</a><a href="tools-en.html">Free tools</a><a href="packages-en.html">Packages</a></div>
+<div><b>My project</b><a href="desk-en.html">Workspace</a><a href="config-en.html">Planner</a><button data-panel="guide">Service guide</button><a href="builder-en.html">Server builder</a><a href="business-en.html#estimate">Business estimate</a></div>
+<div><b>Studio</b><a href="team-en.html">Team & terms</a><a href="studio-en.html#process">Our process</a><a href="https://discord.gg/U5yGSvmCv" target="_blank" rel="noopener">Discord <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button data-panel="map">Sitemap</button></div></div></body></html>

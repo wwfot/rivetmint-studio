@@ -320,7 +320,7 @@ function shopYaml(){
  const title=yamlString($('#mt').value.trim())
  return ['animation: '+JSON.stringify(motion.value),
  'animation-speed: '+speed.value,'animation-palette: '+JSON.stringify(palette.value),
- 'animation-reverse: '+reverse.checked,...textYaml(),'language: '+$('#ml').value,'title: '+title,'rotation-minutes: '+Number($('#mi').value),
+ 'animation-reverse: '+reverse.checked,...proYaml(),...textYaml(),'language: '+$('#ml').value,'title: '+title,'rotation-minutes: '+Number($('#mi').value),
  'layout: "'+layout.join('')+'"','prices:',...rows.map(r=>'  '+goods[r.i][0]+': '+Number(r.price)),...npcYaml()].join('\n')+'\n'
 }
 form.onsubmit=e=>{
@@ -484,6 +484,62 @@ const shops=new Map([['main',null]]),picker=$('#shops'),motion=$('#motion')
 let shop='main',edits={},testing=false,selected=null,qty=1,balance=0,stock={},receipt=''
 const command=()=>'/supply'+(shop==='main'?'':' '+shop)
 const fields=['mt','ml','mi','npc-name','npc-alerts','motion','motion-speed','motion-palette','brief']
+const premium=new URLSearchParams(location.search).get('pro')==='1'
+const terms=[
+ ['global-limit',t('Лимит сервера','Server limit'),4096,1,1000000],
+ ['player-limit',t('Лимит игрока','Player limit'),512,1,1000000],
+ ['floor-percent',t('Минимум цены, %','Price floor, %'),60,10,100],
+ ['hot-bonus',t('Спрос, +%','Demand bonus, %'),25,0,100],
+ ['level-step',t('Предметов за уровень','Items per level'),1000,1,1000000],
+ ['level-bonus',t('Бонус за уровень, %','Bonus per level, %'),2,0,5]
+]
+if(premium){
+ const box=$('#pro-settings')
+ box.hidden=false
+ $('#studio').textContent='MintSupply Pro · Studio'
+ $('.ms-hero').hidden=true
+ $('.pro-link').textContent=t('← MintSupply Pro · Вернуться к обзору','← MintSupply Pro · Back to overview')
+ const langLink=$('.rm-lang')
+ if(langLink)langLink.href+='?pro=1#pro-settings'
+ $('#ms-form [type=submit]').textContent=t('Скачать config.yml для Pro ↓','Download Pro config.yml ↓')
+ box.innerHTML='<h3>'+t('Экономика лавки','Shop economy')+'</h3><p class="hint">'+t('Лимиты действуют на каждый товар за одну смену. Первый товар получает бонус спроса. Уровень продавца сохраняется между сменами.','Limits apply per item and rotation. The first item earns the demand bonus. Seller levels carry over.')+'</p><div class="pro-fields"></div>'
+ const inputs=$('.pro-fields')
+ for(const [id,title,value,min,max] of terms){
+  const label=document.createElement('label')
+  label.textContent=title
+  const input=document.createElement('input')
+  Object.assign(input,{id,type:'number',value,min,max,required:true})
+  label.append(input);inputs.append(label);fields.push(id)
+ }
+ for(const [id,title,placeholder] of [['permission',t('Доп. право доступа','Extra permission'),'market.vip'],['worlds',t('Миры через запятую','Worlds, comma-separated'),'world, world_nether']]){
+  const label=document.createElement('label')
+  label.textContent=title
+  const input=document.createElement('input')
+  Object.assign(input,{id,type:'text',placeholder,maxLength:160})
+  label.append(input);inputs.append(label);fields.push(id)
+ }
+ const help=document.createElement('p');help.className='hint'
+ help.textContent=t('Оставьте право и миры пустыми для общего доступа с mintsupply.use. В симуляторе учитываются только ваши поставки. Для применения этих настроек нужен платный JAR Pro.','Leave permission and worlds blank for normal mintsupply.use access. The simulator counts your deliveries only. These settings require the paid Pro JAR.')
+ box.append(help)
+}
+const rules=()=>Object.fromEntries(terms.map(([key])=>[key,Number($('#'+key).value)]))
+function proYaml(){
+ if(!premium)return []
+ const worlds=$('#worlds').value.split(',').map(s=>s.trim()).filter(Boolean)
+ return ['pro:',...Object.entries(rules()).map(([key,v])=>'  '+key+': '+v),
+  '  permission: '+yamlString($('#permission').value.trim()),'  worlds: '+yamlString(worlds)]
+}
+const unitsSold=()=>Object.values(stock).reduce((sum,n)=>sum+128-n,0)
+function remaining(i){
+ if(!premium)return stock[i]
+ const cfg=rules()
+ return Math.max(0,Math.min(stock[i],Math.min(cfg['global-limit'],cfg['player-limit'])-(128-stock[i])))
+}
+function demoQuote(i,base,n){
+ const hot=grid.querySelector('.pane-T')?.dataset.art===String(i)
+ return mintQuote(Number(base),n,128-stock[i],unitsSold(),hot,rules())
+}
+
 function capture(){
  const values=Object.fromEntries(fields.map(id=>[id,$('#'+id).value]))
  return structuredClone({values,layout,theme,rows,edits,history,reversed:reverse.checked,yaml:shopYaml()})
@@ -539,7 +595,61 @@ function exportAll(){
  return yaml
 }
 
-const lineKey=$('#line-key'),lineValue=$('#line-value'),messages=window.mintMessages
+const lineKey=$('#line-key'),lineValue=$('#line-value'),messages={...window.mintMessages}
+if(premium)Object.assign(messages,{
+ "demand": [
+  " &6★ Спрос",
+  " &6★ In demand"
+ ],
+ "limits": [
+  "&7Осталось · вам {player} · всего {shop}",
+  "&7Left · you {player} · shop {shop}"
+ ],
+ "level": [
+  "&bУровень {level} · +{bonus}%",
+  "&bLevel {level} · +{bonus}%"
+ ],
+ "paused": [
+  "Продажи остановлены.",
+  "Trading paused."
+ ],
+ "denied": [
+  "Проверьте мир, права и режим игры (выживание или приключения).",
+  "Check world, permissions and game mode (Survival or Adventure)."
+ ],
+ "resumed": [
+  "Продажи возобновлены.",
+  "Trading resumed."
+ ],
+ "resolved": [
+  "Сверка записана. Деньги и предметы не менялись.",
+  "Resolution recorded. No funds or items transferred."
+ ],
+ "admin-error": [
+  "Операция не выполнена. Проверьте журнал.",
+  "Action failed. Check the server log."
+ ],
+ "restricted": [
+  "Лавка недоступна в этом мире или нет прав.",
+  "Not available in this world or missing permission."
+ ],
+ "limit": [
+  "Лимит исчерпан до следующей смены.",
+  "Limit reached until next rotation."
+ ],
+ "depleted": [
+  "Нет доступных предметов или исчерпан лимит.",
+  "No available items or limit reached."
+ ],
+ "requote": [
+  "Цена или лимит изменились. Подтвердите заново.",
+  "Price or limit changed. Confirm again."
+ ],
+ "unknown": [
+  "Результат оплаты неизвестен. Продажи приостановлены. Свяжитесь с администратором для сверки предметов и баланса.",
+  "Payment status unknown. Trading paused. Contact staff to reconcile items and balance."
+ ]
+})
 const lang=()=>$('#ml').value
 const npcKeys=['label','soon','updated']
 const sampleNames=[t('Имя над NPC','NPC label'),t('Предупреждение','Warning'),t('Смена товаров','Rotation')]
@@ -562,6 +672,7 @@ function linePreview(){
  const key=lineKey.value
  const sample=custom(key).replaceAll('{name}',cleanName()).replaceAll('{time}','00:04:59').replaceAll('{command}',command()).replaceAll('{accent}','&f&l')
   .replaceAll('{price}','12').replaceAll('{qty}','10').replaceAll('{sum}','120').replaceAll('{balance}','320')
+  .replaceAll('{player}','448').replaceAll('{shop}','3072').replaceAll('{bonus}','6').replaceAll('{level}','3')
  fallbackLine($('#sample-line'),sample)
 }
 function lineRefresh(){
@@ -627,6 +738,12 @@ function simView(){
  play.textContent=testing?t('← Редактор','← Edit'):t('▶ Режим игрока','▶ Play test')
  play.setAttribute('aria-pressed',testing)
  if(!testing)return
+ if(premium)for(const cell of grid.querySelectorAll('.pane-T')){
+  const i=+cell.dataset.art,base=rows.find(row=>row.i===i).price
+  const caption=names[i]+' · '+(remaining(i)?'+'+demoQuote(i,base,1).price:t('Лимит','Limit'))
+  cell.dataset.caption=caption;cell.setAttribute('aria-label',caption)
+  cell.onpointerenter=cell.onfocus=()=>{tip.textContent=caption}
+ }
  sim.replaceChildren()
  const row=()=>{const div=document.createElement('div');div.className='sim-row';sim.append(div);return div}
  const say=(parent,line)=>{const el=document.createElement('p');fallbackLine(el,line);parent.append(el)}
@@ -640,7 +757,10 @@ function simView(){
   say(sim,t('Выберите товар в сундуке. На старте у вас по 128 шт. каждого ресурса. Продажи учебные.','Pick an item in the chest. You start with 128 of each. No real money is exchanged.'))
   return
  }
- const {i,price}=selected,available=stock[i],amount=qty*Number(price)
+ const {i}=selected,available=remaining(i)
+ const offer=premium?demoQuote(i,selected.price,qty):null
+ const price=offer?.price??Number(selected.price),amount=qty*price
+ if(offer)say(sim,t('Уровень ','Level ')+offer.level+' · +'+offer.bonus+'%')
  const detail=row()
  detail.append(picture(i),document.createTextNode(names[i]+' · '+labelText(custom('available'))+available))
  say(sim,custom('price').replaceAll('{price}',price))
@@ -654,7 +774,7 @@ function simView(){
  button(choices,labelText(custom('back')),()=>{selected=null;simView()})
  button(choices,labelText(custom('all'))+available,()=>{qty=available;simView()})
  const pay=button(row(),labelText(custom('sell'))+qty+' · +'+amount,()=>{
-  if(!testing||!selected||selected.i!==i||qty>stock[i]||qty<1)return
+  if(!testing||!selected||selected.i!==i||qty>remaining(i)||qty<1)return
   stock[i]-=qty;balance+=amount
   receipt=custom('prefix')+custom('sold').replaceAll('{qty}',qty).replaceAll('{sum}',amount).replaceAll('{balance}',balance)
   selected=null;simView()
@@ -667,8 +787,8 @@ function simulate(cell,role,all){
  if(role==='X'){play.click();return}
  if(role==='T'){
   const i=+cell.dataset.art
-  if(!stock[i])receipt=custom('empty')
-  else{selected=rows.find(r=>r.i===i);qty=all?stock[i]:1}
+  if(!remaining(i))receipt=stock[i]?t('Лимит исчерпан','Limit reached'):custom('empty')
+  else{selected=rows.find(r=>r.i===i);qty=all?remaining(i):1}
  }
  if(role==='I')receipt=custom('funds')+balance
  simView()

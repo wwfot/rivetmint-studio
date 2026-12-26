@@ -1,0 +1,79 @@
+.rm-root .mp{width:min(1360px,91vw);padding:30px 0 125px;margin:auto;color:#10243e;letter-spacing:-.02em}
+.mp *{box-sizing:border-box}
+.mp a{color:inherit;text-underline-offset:4px}
+.mp .mp-back{font-size:15px;color:#496382}
+.mp .mp-launch,.mp .mp-guide,.mp #access{display:grid;grid-template-columns:1.04fr 1fr;gap:6%;padding:clamp(34px,5vw,84px) 0;align-items:center}
+.mp .mp-launch{padding-top:28px}
+.mp .mp-tag{display:block;font:600 clamp(11px,1vw,14px)/1.4 monospace;letter-spacing:.065em;color:#466689}
+.mp h1,.mp h2,.mp p{margin:0;padding:0;border:0;letter-spacing:-.055em;font-weight:800;line-height:1.06;color:inherit}
+.mp h1{font-size:clamp(56px,6.8vw,106px);letter-spacing:-.055em;margin:28px 0 46px}
+.mp h1 em{display:block;font-style:normal;color:#417fb6}
+.mp h2{font-size:clamp(30px,3.2vw,52px)}
+.mp .mp-intro h2{font-size:clamp(26px,2.4vw,36px)}
+.mp p{font-size:clamp(17px,1.42vw,22px);font-weight:500;line-height:1.52;color:#3a536f;letter-spacing:-.023em;margin:15px 0 0}
+.mp small{display:block;font-size:14px;line-height:1.4;color:#516986}
+.mp .mp-links{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin:26px 0 16px}
+.mp .mp-links a:first-child{padding:15px 22px;background:#10243e;color:white;border-radius:12px;text-decoration:none}
+.mp .mp-links a{font-size:17px;font-weight:700}
+.mp .mp-links a:hover{opacity:.8}
+.mp .exchange{min-width:0;background:#0f2239;color:#eff8ff;padding:clamp(20px,2.4vw,40px);border-radius:24px;box-shadow:0 12px 0 #d9eaff;line-height:1.4;font-variant-numeric:tabular-nums}
+.mp .exchange :is(small,.mp-tag,.mp-tiny){color:#b4d2ec}
+.mp .mp-row,.mp .mp-quote{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.mp .mp-quote{margin:18px 0;font-size:16px}
+.mp #rate{display:block;font-size:clamp(38px,4.4vw,64px);letter-spacing:-.035em;line-height:1.13}
+.mp #heat{color:#ffcf77;font-size:16px}
+.mp #curve{display:block;overflow:visible;width:100%;height:auto;margin:8px 0}
+.mp .mp-tiny{font-size:14px}
+.mp .mp-inputs{margin:22px 0 16px;gap:18px}
+.mp label{flex:1;min-width:0;font-size:16px}
+.mp #batch{float:right}
+.mp input{display:block;width:100%;height:44px;font:inherit;accent-color:#98dafa;margin:6px 0 0}
+.mp #base{border-radius:8px;border:1px solid #6184a7;color:white;padding:8px;background:#1a324e}
+.mp #quantity{appearance:none;cursor:pointer;background:linear-gradient(#6184a7,#6184a7) center/100% 5px no-repeat}
+.mp #quantity::-webkit-slider-thumb{-webkit-appearance:none;background:#a5e3ff;border-radius:50%;width:20px;height:20px;border:2px solid #10243e}
+.mp #quantity::-moz-range-thumb{background:#a5e3ff;border-radius:50%;width:18px;height:18px;border:2px solid #10243e}
+.mp #quantity:disabled{opacity:.55;cursor:default}
+.mp #wallet,.mp #total{letter-spacing:normal;font-variant-numeric:tabular-nums}
+.mp :is(a,button,input){scroll-margin-block:110px 96px}
+.mp button{font:inherit;font-weight:700;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;padding:0;text-align:left}
+.mp button:disabled{opacity:.5;cursor:default}
+.mp #sell{width:100%;display:block;background:#a5e3ff;color:#0b2238;border-radius:10px;font-size:20px;text-align:center;padding:11px 6px}
+.mp #sell:enabled:hover{background:#d1f2ff}
+.mp .mp-balance{font-size:16px;margin:16px 0}
+.mp .mp-actions{border-top:1px solid #38526d;gap:2px 12px;padding-top:6px}
+.mp .mp-actions button{color:#acdafa;text-decoration:underline;text-underline-offset:4px;font-size:15px}
+.mp #receipt{color:#bed3e6;font-size:14px;margin:5px 0 0;min-height:3em}
+.mp .mp-guide,.mp #access{border-top:1px solid #bcd1e6;align-items:start}
+.mp .mp-guide .mp-tag,.mp #access .mp-tag{margin-bottom:20px}
+.mp .mp-guide p:first-child,.mp #access p:first-child{margin:0}
+.mp dl{display:grid;grid-template-columns:auto 1fr;gap:10px;font-size:16px}
+.mp dt{font-family:monospace;font-weight:700}
+.mp dd{margin:0}
+.mp #access{scroll-margin-top:100px}
+.mp #access h2{margin-bottom:20px;letter-spacing:-.035em;text-wrap:balance}
+@media(max-width:900px){
+ .rm-root .mp{padding-top:15px}
+ .mp .mp-launch,.mp .mp-guide,.mp #access{grid-template-columns:minmax(0,1fr);gap:24px}
+ .mp .mp-launch{padding-top:18px}
+ .mp h1 em{display:inline;margin-left:.06em}
+ .mp h1{margin:16px 0 22px;font-size:clamp(38px,12vw,80px)}
+ .mp .mp-links{margin:17px 0;gap:12px}
+ .mp .mp-links a{font-size:15px}
+ .mp .mp-links a:first-child{padding:13px 15px}
+ .mp .exchange{padding:16px;border-radius:16px}
+ .mp .mp-tiny,.mp #receipt{font-size:13px}
+ .mp .mp-inputs{gap:12px}
+ .mp .mp-actions button{font-size:14px}
+ .mp dl{grid-template-columns:1fr}
+ .mp dd{margin-bottom:8px}
+}
+@media(max-width:375px){
+ .mp .mp-links a:first-child{width:100%;text-align:center}
+ .mp .mp-links a{min-height:44px;display:grid;place-items:center}
+ .mp .mp-links{gap:0;justify-content:center;margin-bottom:4px}
+ .mp .mp-actions{display:grid;grid-template-columns:1fr auto}
+ .mp #rivals{grid-column:1/-1}
+ .mp #sell{font-size:17px}
+ .mp .mp-tiny{letter-spacing:normal}
+ .mp #access h2{font-size:clamp(25px,8vw,30px)}
+}

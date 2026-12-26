@@ -283,3 +283,13 @@ html:has(#motion-panel[open]){overflow:hidden}
  .ms .studio-controls #try-sale{height:auto;font-size:13px;padding:6px}
  .ms #motion-open{padding:6px;gap:6px}
 }
+.rm-root .mp-store{background:#12273e;color:#fff}
+.rm-root .mp-store :is(strong,span){color:#b7e4ff}
+.ms .ms-hero[hidden],.ms #pro-settings[hidden]{display:none}
+.ms .pro-link{display:block;color:#264e77;font-size:17px;font-weight:700;margin:22px 0}
+.ms #pro-settings{scroll-margin-top:115px;padding-bottom:24px;border-bottom:1px solid #c5d6e9;margin-bottom:24px}
+.ms #pro-settings h3{margin:0 0 8px;font-size:26px}
+.ms #pro-settings .pro-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:18px 0}
+.ms .pro-fields label{font-size:16px;font-weight:650;line-height:1.3}
+.ms .pro-fields input{box-sizing:border-box;display:block;margin:7px 0 0;background:white;min-width:0;width:100%;padding:10px;font:inherit;font-size:16px;border:1px solid #b5cce4;border-radius:8px;color:#10243e}
+@media(max-width:900px){.ms #pro-settings .pro-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ms .pro-fields label{display:flex;flex-direction:column;justify-content:space-between;font-size:14px}}
