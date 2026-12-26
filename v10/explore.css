@@ -1,0 +1,97 @@
+#rm-panel[data-view="explore"] {
+  width:min(820px,96vw);
+  --xp10-space:clamp(16px,3vw,30px)
+}
+#rm-panel .xp10 {
+  padding:18px var(--xp10-space) max(22px,env(safe-area-inset-bottom));
+  display:grid;
+  gap:20px;
+  grid-auto-rows:max-content
+}
+#rm-panel .xp10-tools, #rm-panel .xp10-grid, #rm-panel .xp10-links {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 24px
+}
+#rm-panel .xp10-tools button {
+  min-height:46px;
+  border-radius:12px;
+  padding:10px 15px;
+  font-size:16px;
+  justify-content:center;
+  letter-spacing:-.02em;
+  gap:8px;
+  box-shadow:none
+}
+#rm-panel .xp10-tools .rm-primary {background:var(--rmfg);color:var(--rmwhite)}
+#rm-panel .xp10-tools .rm-outline {background:var(--rmsoft);color:var(--rmfg)}
+#rm-panel .xp10-grid>div {
+  display:grid;
+  grid-template-rows:auto repeat(3,1fr) auto;
+  align-content:start;
+}
+#rm-panel .xp10 a {display:flex;justify-content:space-between;font-size:16px;line-height:1.28;gap:8px}
+#rm-panel .xp10-grid a:not(.xp10-hero) {padding:10px 0;min-height:50px;border-bottom:1px solid var(--rmline)}
+#rm-panel .xp10-grid a.xp10-plan {border-bottom:0;color:var(--accent);font-weight:750}
+#rm-panel .xp10-grid a span {flex-shrink:0;font-size:14px;color:var(--rmmute);font-weight:650;white-space:nowrap}
+#rm-panel .xp10 .xp10-hero {
+  isolation:isolate;
+  position:relative;
+  overflow:hidden;
+  color:white;
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-content:end;
+  align-items:center;
+  background:#243c57;
+  padding:18px 20px;
+  min-height:154px;
+  gap:4px;
+  border-radius:16px;
+  margin-bottom:6px
+}
+#rm-panel .xp10 .xp10-hero:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(25deg,#101d2af0 0%,#101d2a7d 42%,#101d2a06 80%),url(../rm/castle-small.webp) center 52%/cover;
+  z-index:-1;
+  transition:transform .55s var(--curve)
+}
+#rm-panel .xp10 .xp10-grid>div+div .xp10-hero:before {background-image:linear-gradient(25deg,#271910f0 0%,#2719107d 42%,#27191000 80%),url(../rm/architecture-small.webp)}
+#rm-panel .xp10 .xp10-hero strong {font-size:clamp(24px,3.8vw,33px);font-weight:770;line-height:1.08;letter-spacing:-.054em}
+#rm-panel .xp10 .xp10-hero small {font-size:14px;grid-column:1/-1;font-weight:600;letter-spacing:-.01em}
+#rm-panel .xp10 .xp10-hero svg {width:26px;height:26px}
+#rm-panel .xp10-links {padding:8px 18px;gap:0 32px;background:var(--rmsoft);border-radius:16px}
+#rm-panel .xp10-links a {font-size:15px;min-height:44px;padding:8px 0}
+#rm-panel .xp10-links a:not(:nth-last-child(-n+2)) {border-bottom:1px solid var(--rmline)}
+#rm-panel .xp10-links svg {color:var(--rmmute);width:15px}
+@media (hover:hover) {
+  #rm-panel .xp10 .xp10-hero:hover:before {transform:scale(1.055)}
+  #rm-panel .xp10 a:not(.xp10-hero):hover {color:var(--accent)}
+  #rm-panel .xp10-tools button:hover {transform:translateY(-2px)}
+}
+@media(max-width:640px) {
+  #rm-panel .xp10 {gap:14px;padding-top:14px}
+  #rm-panel .xp10-tools, #rm-panel .xp10-grid {column-gap:12px}
+  #rm-panel .xp10-tools button {font-size:14px;line-height:1.22;gap:6px;padding:8px 6px}
+  #rm-panel .xp10-tools button svg {width:16px}
+  #rm-panel .xp10 .xp10-hero {min-height:clamp(98px,27vw,140px);padding:11px;gap:4px;margin-bottom:2px;border-radius:12px}
+  #rm-panel .xp10 .xp10-hero svg {position:absolute;top:10px;right:10px;width:20px;height:20px;filter:drop-shadow(0 1px 3px #000)}
+  #rm-panel .xp10 .xp10-hero strong {grid-column:1/-1;font-size:clamp(18px,5.4vw,25px)}
+  #rm-panel .xp10 .xp10-hero small {font-size:12px}
+  #rm-panel .xp10-grid a:not(.xp10-hero) {font-size:15px;padding:9px 0}
+  #rm-panel .xp10-grid a:has(span) {align-items:start;gap:3px;flex-direction:column;justify-content:center}
+  #rm-panel .xp10-grid a span {font-size:13px;font-weight:550}
+  #rm-panel .xp10-links {padding:6px 12px;gap:0 16px}
+  #rm-panel .xp10-links a {font-size:14px}
+  #rm-panel .xp10-links a svg {display:none}
+}
+@media(max-width:380px) {
+  #rm-panel .xp10-tools button svg {display:none}
+  #rm-panel .xp10-grid a:not(.xp10-hero) {font-size:14px}
+  #rm-panel .xp10-links {grid-template-columns:1fr}
+  #rm-panel .xp10-links a:nth-last-child(2) {border-bottom:1px solid var(--rmline)}
+  #rm-panel .xp10-links a svg {display:block}
+}
+#rm-panel .xp10-tools button {text-align:center}
