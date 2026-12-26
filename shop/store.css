@@ -135,3 +135,20 @@ html:has(.shop-modal[open]){overflow:hidden}
 }
 #review-pack{margin:28px auto 0;display:flex;gap:8px}
 @media(min-width:901px){#review-pack{display:none}}
+
+.shop-meta{flex-wrap:wrap}
+.shop-meta [download]{font-weight:750}
+.edit-plugin{align-self:start;min-height:44px;color:var(--accent);font-size:16px}
+.edit-plugin:hover,.shop-meta a:hover{text-decoration:underline}
+.rm-root .mint-editor{display:grid;grid-template-columns:4fr 5fr;gap:5vw;padding:clamp(22px,4vw,80px);background:#edf5ff;border-radius:var(--v8radius);scroll-margin-top:96px}
+.rm-root .mint-editor h2{font-size:clamp(30px,4.2vw,86px);letter-spacing:-.065em}
+.mint-editor p{color:#425a74;line-height:1.5;margin:1em 0;overflow-wrap:anywhere;font-size:clamp(16px,1.24vw,25px)}
+#mint-form,#mint-form form,#mint-form label{display:grid;gap:14px;min-width:0}
+#mint-form label{gap:6px}
+#mint-form :is(select,input,textarea){width:100%;background:white;color:#162338;font:inherit;border:1px solid #c0d2e8;min-height:48px;border-radius:10px;padding:10px;min-width:0}
+#mint-form output{background:#1b2c41;padding:18px;border-radius:12px;line-height:1.6;font-family:monospace;font-size:16px;color:#fff;overflow-wrap:anywhere;white-space:pre-wrap}
+#mint-form .rm-primary{justify-self:start;font-size:16px;padding:15px 20px}
+@media(max-width:820px){.rm-root .mint-editor{grid-template-columns:100%;gap:10px}.mint-editor p{margin:10px 0}}
+
+#mint-form textarea{resize:vertical;line-height:1.45}
+#mint-form output{min-width:0}

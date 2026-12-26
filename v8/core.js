@@ -210,7 +210,7 @@ dock.innerHTML=[
  [home,'M3 11 12 3 21 11V21H14V14H10V21H3Z',t('Главная','Home')],
  ['explore','M3 3H10V10H3Z M14 3H21V10H14Z M3 14H10V21H3Z M14 14H21V21H14Z',t('Услуги','Services')],
  [cfg,'M3 7H8M12 7H21M3 17H13M17 17H21M8 5H12V9H8ZM13 15H17V19H13Z',t('Собрать','Plan')],
- [desk+'#saved','',t('Избранное','Saved'),'data-nfav'],
+ [url('shop'),'M3 10V7L5 3H19L21 7V10Q18 14 15 10Q12 14 9 10Q6 14 3 10M5 13V21H19V13M10 21V16H14V21',t('Магазин','Shop')],
  [desk,'M5 7H19L21 21H3Z M9 9V6A3 3 0 0 1 15 6V9',t('Проекты','Projects'),'data-ncart']
 ].map(([u,path,label,badge])=>{
  const inner=(path?svg(path):heart)+label+(badge?'<b '+badge+'></b>':'')

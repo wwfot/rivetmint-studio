@@ -15,3 +15,24 @@
 }
 .catalog-copy .store-entry{gap:6px}
 .shop-strip em svg{vertical-align:middle}
+
+.rm-root .mint-kit{display:grid;grid-template-columns:4fr 6fr;background:#edf5ff;border-radius:var(--v8radius);padding:clamp(24px,3vw,64px);gap:3vw;align-items:center}
+.mint-kit small,.kit-list span,.mint-kit p{color:#415876;line-height:1.45;font-size:clamp(15px,1.1vw,22px)}
+.rm-root .mint-kit h2{font-size:clamp(32px,3.55vw,78px);margin:14px 0}
+.mint-kit .rm-actions{flex-wrap:wrap;margin:22px 0 0;gap:12px 20px}
+.mint-kit [download]{color:#1454a8;font-size:clamp(15px,1.1vw,22px);min-height:44px}
+.kit-list{display:grid;grid-template-columns:repeat(3,1fr);gap:1vw}
+.rm-root .kit-list a{display:grid;align-content:start;gap:6px;justify-items:start;min-width:0}
+.kit-list img{width:100%;height:auto;aspect-ratio:1.2;object-fit:contain;transition:transform .35s ease}
+.kit-list b{font-size:clamp(17px,1.45vw,32px);letter-spacing:-.05em}
+.kit-list a:hover b,.mint-kit [download]:hover{text-decoration:underline}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.kit-list a:hover img{transform:translateY(-7px) rotate(-5deg)}}
+@media(max-width:1050px){.rm-root .mint-kit{grid-template-columns:1fr;gap:24px}}
+@media(max-width:630px){
+ .kit-list{grid-template-columns:1fr;gap:0}
+ .rm-root .kit-list a{grid-template-columns:24% 1fr;gap:2px 14px;padding:12px 0;border-top:1px solid #c7dbef;align-items:center}
+ .kit-list img{grid-row:span 2}
+ .kit-list b{align-self:end}
+ .kit-list span{align-self:start;font-size:14px}
+ .mint-kit .rm-actions{align-items:center;gap:6px}
+}

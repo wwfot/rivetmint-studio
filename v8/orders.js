@@ -19,8 +19,8 @@ function accountLink(){
  const local=portal&&new URL(portal).origin===location.origin
  const copy=local?t('Откройте все свои заявки и переписку в одном месте. Текущую смету можно проверить перед отправкой.','View all enquiries and conversations together. Review your current estimate before submitting.'):
  portal?t('Для переноса сметы скачайте JSON и добавьте его к новой заявке в кабинете.','To transfer your estimate, download the JSON file and attach it to a new enquiry in the portal.'):
- t('Вход временно недоступен. Сохраните смету для загрузки в кабинет или отправьте бриф через Discord.','Sign-in is unavailable. Save the estimate to import later or send your brief via Discord.')
- return '<div class="o-account"><div><h3>'+t('Кабинет клиента','Client portal')+'</h3><p>'+copy+'</p></div><div class="o-buttons">'+
+ t('Скачайте файл с выбранными услугами и ценами. Его можно прикрепить к сообщению в Discord.','Save your selected services and prices as a file to attach on Discord.')
+ return '<div class="o-account"><div><h3>'+ (portal?t('Кабинет клиента','Client portal'):t('Смета проекта','Project estimate')) +'</h3><p>'+copy+'</p></div><div class="o-buttons">'+
   (portal?'<a id="o-account" class="o-cta o-solid" referrerpolicy="no-referrer" href="'+esc(portal)+'">'+t('Войти или зарегистрироваться','Sign in or register')+' →</a>':'')+
   btn('exportEstimate',t('Скачать смету · JSON','Download estimate · JSON'),'o-cta')+'</div></div>'
 }
@@ -101,9 +101,15 @@ let manual=null,estimate=null
 function manualBrief(){
   const field=$('#o-manual')
   if(!field)return
-  field.value=manual??text()
+  if(manual===null)field.value=text()
+  const long=field.value.length>2000
+  for(const action of ['copy','download']){
+   const button=stage.querySelector('[data-order="'+action+'"]')
+   button.disabled=!field.value.trim()
+   button.classList.toggle('o-solid',long===(action==='download'))
+  }
   const msg=$('#o-length')
-  msg.textContent=field.value.length>2000?t('Текст длиннее 2 000 символов. Скачайте его и прикрепите в Discord.','Over 2,000 characters. Download the file and attach it on Discord.'):''
+  msg.textContent=long?t('Текст длиннее 2 000 символов. Скачайте его и прикрепите в Discord.','Over 2,000 characters. Download the file and attach it on Discord.'):''
 }
 function offline(){
   api='api/';portal=''
@@ -112,9 +118,10 @@ function offline(){
    <label for="o-manual">${t('Текст сообщения','Your message')}</label>
    <textarea rows="6" id="o-manual" maxlength="24000" placeholder="${t('Расскажите о задаче, сроках и бюджете','Describe your project, timeline and budget')}"></textarea>
    <small id="o-length" role="status"></small>
-   ${actions([btn('copy',t('Скопировать бриф','Copy brief'),'o-solid'),discord,btn('download','↓ TXT')])}
+   ${actions([btn('copy',t('Скопировать бриф','Copy brief'),'o-solid'),discord,btn('download',t('Скачать бриф · TXT','Save brief · TXT'))])}
    ${btn('probe',t('Проверить подключение','Check connection'))}</div>
    <div class="o-mark" aria-hidden="true"><img src="assets/icon.svg" width="72" height="72" alt=""></div></div>${accountLink()}`)
+  if(manual!==null)$('#o-manual').value=manual
   manualBrief()
   $('#o-manual').oninput=e=>{manual=e.target.value;manualBrief()}
 }

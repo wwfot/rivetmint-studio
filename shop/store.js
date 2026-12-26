@@ -95,6 +95,15 @@ function details(p,b,fromLink=false){
  '</p><div class="info-controls"><button class="rm-outline" id="toggle-plugin"></button></div>'+
  '<button class="copy">'+t('Скопировать ссылку','Copy link')+'</button><input readonly hidden aria-label="'+t('Ссылка','Link')+'">'
  $('.info-controls').prepend(link)
+ const edit=p.el.querySelector('[data-edit]')
+ const customize=edit.cloneNode(true)
+ customize.onclick=e=>{
+  e.preventDefault()
+  trigger=null
+  info.close()
+  edit.click()
+ }
+ $('.info-controls').append(customize)
  const add=$('#toggle-plugin')
  const label=()=>add.textContent=selected.has(p.id)?removeLabel:addLabel
  label()
