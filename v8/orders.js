@@ -43,6 +43,18 @@ root.addEventListener('click',e=>{
  }catch{}
 })
 let channels=[],key='',id='',offset=0,pending='',locked=false
+let account=null, generation=0
+window.addEventListener('rm:account',({detail})=>{
+  if(op)return
+  const previous=account
+  account=detail?.name||null
+  if(previous&&previous!==account){
+    // A reply in flight for the previous account must not repaint private content.
+    generation++
+    manual=null
+    if(id||key||pending||$('#o-create'))home()
+  }
+})
 const createKey=()=>btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32)))).replaceAll('+','-').replaceAll('/','_').slice(0,43)
 root.innerHTML=`<h2 tabindex="-1">${op?t('Заявки студии','Studio inbox'):t('Связь со студией','Contact the studio')}</h2>
   <div class="o-stage" aria-busy="true"></div><p role="status" class="o-notice"></p>`
@@ -63,6 +75,7 @@ const problem={
   429:t('Слишком много запросов. Повторите позже.','Too many requests. Try again later.')
 }
 async function request(path,data=null,secret=key,file=false){
+  const version=generation
   const headers={'Accept':file?'application/octet-stream':'application/json'}
   if(secret)headers.Authorization='Bearer '+secret
   let body
@@ -75,10 +88,13 @@ async function request(path,data=null,secret=key,file=false){
     body=JSON.stringify(data)
   }
   const response=await fetch(api+path,{method:data?'POST':'GET',headers,body,redirect:'error',
-    cache:'no-store',credentials:path==='orders'?'same-origin':'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(path==='status.json'?4500:data instanceof File?40000:15000)})
+    cache:'no-store',credentials:path==='orders'||(!secret&&!op)?'same-origin':'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(path==='status.json'?4500:data instanceof File?40000:15000)})
+  if(version!==generation)throw {obsolete:true}
   if(!response.ok)throw Object.assign(new Error('API'),{status:response.status})
   if(response.status===204)return null
-  return file?response.blob():response.json()
+  const result=await (file?response.blob():response.json())
+  if(version!==generation)throw {obsolete:true}
+  return result
 }
 async function run(fn){
   if(locked)return
@@ -89,6 +105,7 @@ async function run(fn){
   buttons.forEach(b=>b.disabled=true)
   try{await fn()}
   catch(error){
+    if(error.obsolete)return
     show(problem[error.status]||t('Не удалось получить ответ сервера. Проверьте соединение и повторите.','The server did not respond. Check your connection and try again.'))
     $('.o-notice').scrollIntoView({block:'nearest'})
   }finally{
@@ -125,6 +142,7 @@ function offline(){
     ${actions([btn('review',t('Перейти к заявке →','Review enquiry →'),'o-solid'),btn('copy',t('Копировать','Copy')),btn('download','↓ TXT')])}</div>
     <aside><h3>${t('Уже есть заявка?','Existing enquiry?')}</h3>
     <p>${t('По ключу можно проверить статус, написать команде и приложить файлы.','Use your key to check progress, message the team and attach files.')}</p>
+    <a class="o-cta o-solid" href="https://rivetmint-production.up.railway.app/${ru?'desk':'desk-en'}.html#account">${t('Войти в кабинет','Sign in')} ↗</a>
     <a class="o-cta" href="https://rivetmint-production.up.railway.app/${ru?'desk':'desk-en'}.html#orders">${t('Открыть по ключу','Open with key')} ↗</a>
     <p>${t('Можно также отправить текст вручную в Discord.','You can also send the text manually on Discord.')}</p>${discord}</aside></div>`)
   }else paint(`<div class="o-invite"><div><h3>${t('Отправить через Discord','Send via Discord')}</h3>
@@ -203,13 +221,18 @@ function create(imported=false){
   brief.value=manual??text()
   brief.oninput=()=>{manual=brief.value}
 }
-const logout=()=>btn('home',t('Выйти','Sign out'))
+const logout=()=>btn('home',op?t('Выйти','Sign out'):t('К заявкам','All enquiries'))
 const refresh=()=>btn('refresh',t('Обновить','Refresh'))
 const stamp=o=>`<span class="o-flag">${statuses[o.status]}</span><b>#${esc(o.id)}</b> <time>${date(o.updated)}</time>`
 async function inbox(){
-  const orders=await request('list?offset='+offset)
+  const [orders,summary]=await Promise.all([
+    request('list?offset='+offset),request('admin/summary').catch(()=>null)
+  ])
+  const totals=summary?[t('Аккаунты','Accounts')+' · '+summary.accounts,
+    ...summary.statuses.map(item=>(statuses[item.status]||item.status)+' · '+item.total)] : []
   id=''
   paint(`<div class="o-head"><h3>${t('Заявки','Enquiries')}</h3>${actions([refresh(),logout()])}</div>
+   <div class="o-totals">${totals.map(label=>'<span>'+esc(label)+'</span>').join('')}</div>
    <div class="o-list">${orders.map(o=>`<button type="button" data-ticket="${esc(o.id)}">${stamp(o)}</button>`).join('')||t('Список пуст','No orders')}</div>
    ${actions([offset?btn('prev','← '+t('Назад','Back')):'',orders.length===30?btn('next',t('Далее','Next')+' →'):''])}`)
 }
@@ -244,7 +267,7 @@ async function order(first=false){
   const draft=$('#o-message')?.elements.value.value
   paint(`<div class="o-head">${stamp(data)}${actions([op?btn('inbox',t('К списку','All orders')):'',refresh(),logout()])}</div>
    ${op?`<form id="o-status"><label>${t('Статус','Status')}<select name="value">${opts}</select></label><button type="submit">${t('Изменить статус','Change status')}</button></form>`:
-       first?codePanel():`<details><summary>${t('Показать ключ','Show key')}</summary>${codePanel()}</details>`}
+       !key?'':first?codePanel():`<details><summary>${t('Показать ключ','Show key')}</summary>${codePanel()}</details>`}
    ${deliveryPanel(data.delivery)}
    ${first&&channels.length?`<p>${t('Заявка сохранена. Доставка уведомлений при отправке','Enquiry saved. Notification delivery at submission')} — ${esc((data.sent||[]).join(', ')||t('нет подтверждения','unconfirmed'))}.</p>`:''}
    <details><summary>${t('Бриф и контакты','Brief and contact')}</summary><p>${esc(data.contact)}</p><p class="o-brief">${esc(data.brief)}</p></details>
@@ -299,7 +322,11 @@ root.addEventListener('click',e=>{
       link.download=data.name
       link.click()
       setTimeout(()=>URL.revokeObjectURL(link.href),10000)
-    }else if(data.ticket){id=data.ticket;await order()}
+    }else if(data.ticket){
+      if(!op)key=''
+      id=data.ticket
+      try{await order()}catch(e){if(!op)id='';throw e}
+    }
     else if(handlers[data.order])await handlers[data.order]()
     if(['home','new','inbox'].includes(data.order)||data.ticket)$('h2').focus()
   })
@@ -310,6 +337,7 @@ root.addEventListener('submit',e=>{
   const data=Object.fromEntries(new FormData(form))
   run(async()=>{
     if(form.id==='o-login'){
+      id=''
       key=data.key.trim()
       if(op)await inbox();else await order()
     }else if(form.id==='o-create'){
@@ -317,6 +345,7 @@ root.addEventListener('submit',e=>{
       let saved
       try{saved=await request('orders',{...data,channels,snapshot:estimate,consent:!!data.consent},pending)}
       catch(err){
+        if(err.obsolete)throw err
         if(!err.status||err.status>=500){
           try{saved=await request('order',null,pending)}
           catch{
@@ -351,6 +380,7 @@ root.addEventListener('submit',e=>{
   })
 })
 window.addEventListener('pagehide',()=>{
+  generation++;account=null
   manual=null;key=id=pending=''
   estimate=null
   stage.replaceChildren()

@@ -1,0 +1,46 @@
+#orders .receipts18 {
+  padding:clamp(14px,2vw,28px);
+  border-radius:16px;
+  color:#11283c;
+  background:#edf6ff;
+}
+#orders .receipts18:has(>a),#orders .receipts18>div:first-child {
+  display:flex;
+  align-items:center;
+  gap:4px 16px;
+  justify-content:space-between;
+  flex-wrap:wrap;
+}
+#orders .receipts18 h3 { margin:0 }
+#orders .receipts18 p,#orders .receipt-list { color:#354f64;line-height:1.45 }
+#orders .receipt-list:not(:has(button)) { margin-top:10px;max-width:65ch }
+#orders .receipt-list button {
+  display:grid;
+  width:100%;
+  grid-template-columns:minmax(0,1fr) auto 22px;
+  gap:3px 14px;
+  border-radius:0;
+  border-top:1px solid #c9deef;
+  padding:14px 0;
+  color:inherit;
+  font-variant-numeric:tabular-nums;
+}
+#orders .receipt-list time { font-weight:500; color:#4b6176; grid-column:1 }
+#orders .receipt-list span,#orders .receipt-list i { grid-row:1/3; font-style:normal }
+#orders .receipt-list span {
+  grid-column:2;
+  color:#145889;
+  font-size:14px;
+  font-weight:700;
+}
+#orders .receipt-list i { grid-column:3;font-size:20px }
+#orders .receipt-list [data-state=done] span { color:#17654d }
+#orders .receipt-list [data-state=cancelled] span { color:#605e66 }
+#orders .receipt-list button:hover { text-decoration:none }
+#orders .receipt-list button:hover b { text-decoration:underline;text-underline-offset:3px }
+#orders .o-transfer aside a.o-solid { color:#fff }
+@media(max-width:600px){
+  #orders .receipt-list button { grid-template-columns:minmax(0,1fr) 22px }
+  #orders .receipt-list span { grid-row:3;grid-column:1 }
+  #orders .receipt-list i { grid-column:2;grid-row:1/4 }
+}

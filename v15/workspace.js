@@ -1,7 +1,11 @@
 (()=>{
  const dash=document.querySelector('#dashboard')
  const ru=document.documentElement.lang==='ru'
+ const account=document.createElement('section')
+ account.id='account'
+ account.className='v8-block'
  const sections={
+  account:['Профиль','Profile','M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0'],
   estimate:['Смета','Estimate','M5 3h14v18H5z M9 8h6M9 12h6M9 16h3'],
   orders:['Заявки','Requests','M3 4h18v13H9l-6 4z M7 9h10M7 13h6'],
   plans:['Черновики','Drafts','M2 5h8l2 3h10v12H2z M2 10h20'],
@@ -10,6 +14,7 @@
   compare:['Сравнение','Compare','M2 5h8v14H2zM14 5h8v14h-8z']
  }
  function render(){
+  if(!account.isConnected)dash.append(account)
   const nav=dash.querySelector('.v8-head nav')
   if(!nav)return
   const hash=location.hash.slice(1)

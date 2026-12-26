@@ -89,7 +89,7 @@ function open(id,opener,back=false){
    <div class="rm-toolbar">${nav(home,t('Главная','Home'))}${$('#theme')?'<button data-theme-switch>'+t('Сменить тему','Switch theme')+'</button>':''}<a id="alt17" href="#">${t('English','Русский')}</a></div>
    ${routeBtns()}
    <div class="menu17">${go('search',t('Поиск по сайту','Search the site'))}${nav(shopURL,shopLabel)}${nav('packages'+suffix,packs)}${go('guide',guide)}${nav('config'+suffix,t('Конфигуратор','Planner'))}${nav('tools'+suffix,t('Инструменты','Tools'))}</div>
-   <div class="user17">${nav('desk'+suffix,t('Личный кабинет','Workspace'))}${go('project',project+' · '+chosen().length)}${nav('desk'+suffix+'#saved',t('Избранное','Saved'))}${nav('desk'+suffix+'#orders',t('Мои заявки','Requests'))}</div>
+   <div class="user17">${nav('desk'+suffix+'#account',t('Личный кабинет','Workspace'))}${go('project',project+' · '+chosen().length)}${nav('desk'+suffix+'#saved',t('Избранное','Saved'))}${nav('desk'+suffix+'#orders',t('Мои заявки','Requests'))}</div>
    <div class="menu17">${nav('studio'+suffix,t('Студия','Studio'))}${nav('team'+suffix,t('Команда и условия','Team & terms'))}</div>
    <div class="talk17">${go('contact',t('Обсудить проект','Discuss a project'))}</div>
   </nav>`)
@@ -158,6 +158,7 @@ function results(){
   [shopURL+'#links','MintLinks','ссылки links правила discord'],
   [shopURL,shopLabel,'minecraft java paper spigot плагин плагины бесплатные скачать магазин plugins free shop download'],
   [builder,t('Конструктор Minecraft','Minecraft builder'),'minecraft сборка конструктор builder'],
+  ['desk'+suffix+'#account',t('Профиль и вход','Profile and sign-in'),'войти вход регистрация логин профиль кабинет аккаунт библиотека profile login account register library'],
   ['desk'+suffix+'#orders',t('Заявки и поддержка','Requests & support'),'заявки статус поддержка кабинет контакт requests contact support account status'],
   ['desk'+suffix+'#saved',t('Избранное','Saved'),'избранное saved favourites'],
   ['tools'+suffix,t('Инструменты','Tools'),'tools инструменты'],

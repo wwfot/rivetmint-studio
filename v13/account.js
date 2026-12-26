@@ -11,7 +11,7 @@
  if(location.hostname==='wwfot.github.io'){
   const link=document.createElement('a')
   link.className='rm-primary'
-  link.href='https://rivetmint-production.up.railway.app/'+(ru?'desk':'desk-en')+'.html#plans'
+  link.href='https://rivetmint-production.up.railway.app/'+(ru?'desk':'desk-en')+'.html#account'
   link.textContent=t('Войти или зарегистрироваться →','Sign in or register →')
   link.referrerPolicy='no-referrer'
   const info=document.createElement('p')
@@ -19,6 +19,9 @@
   box.prepend(link,info)
  }
  const find=s=>box.querySelector(s),note=find('output'),online=find('.ac-online'),file=find('input')
+ const copies=document.createElement('div')
+ copies.className='ac-copies'
+ box.append(copies)
  const show=s=>note.textContent=s
  const error=t('Не удалось выполнить действие. Проверьте файл, соединение и доступ к хранилищу.','Could not complete the action. Check the file, connection and browser storage.')
  const valid=d=>d&&typeof d.id==='string'&&/^[a-f0-9-]{36}$/.test(d.id)&&['mc','biz'].includes(d.group)&&
@@ -125,7 +128,9 @@
   }
  }
  async function refresh(){
-  const {name,drafts,orders,hasRecovery}=await api()
+  const state=await api(),{name,drafts,hasRecovery,social}=state
+  window.dispatchEvent(new CustomEvent('rm:account',{detail:state}))
+  copies.replaceChildren()
   online.replaceChildren()
   if(!name){
    online.innerHTML=`<h3>${t('Вход в RivetMint','Sign in to RivetMint')}</h3>
@@ -144,14 +149,14 @@
   }
   const header=document.createElement('h3');header.textContent=name;online.append(header)
   action(online,t('Обновить','Refresh'),()=>run(refresh))
-  action(online,t('Выйти','Sign out'),()=>run(async()=>{await api('/logout',{});online.replaceChildren();await refresh()}))
+  action(online,t('Выйти','Sign out'),()=>run(async()=>{await api('/logout',{});online.replaceChildren();copies.replaceChildren();window.dispatchEvent(new CustomEvent('rm:account',{detail:{name:null}}));await refresh()}))
   const hint=document.createElement('p')
-  hint.textContent=t('В аккаунт попадут только выбранные копии и статусы новых заявок. После выхода локальные файлы останутся в браузере.','Only selected copies and new order statuses appear in your account. Local drafts remain after sign-out.')
-  recovery(name,hasRecovery)
-  online.append(hint)
+  hint.textContent=t('Сохраните нужные черновики в аккаунте, чтобы открыть их на другом устройстве. После выхода местные копии останутся в браузере.','Save drafts to your account to open them on another device. Local copies stay in this browser after sign-out.')
+  if(!social)recovery(name,hasRecovery)
+  copies.append(hint)
   const row=title=>{
    const div=document.createElement('div');div.className='ac-row'
-   const label=document.createElement('b');label.textContent=title;div.append(label);online.append(div);return div
+   const label=document.createElement('b');label.textContent=title;div.append(label);copies.append(div);return div
   }
   for(const d of drafts.filter(valid)){
    const r=row(d.name)
@@ -163,14 +168,17 @@
   for(const plan of rmPlans.load().filter(d=>valid(d)&&!drafts.some(p=>p.id===d.id))){
    action(row(plan.name),t('В аккаунт','Upload'),()=>run(async()=>{await api('/save',{id:plan.id,plan,owner:name});await refresh()}))
   }
-  const labels={new:'Получена',work:'В работе',review:'На проверке',done:'Готово',cancelled:'Отменена',discuss:'Обсуждение'}
-  for(const order of orders)row('#'+order.id+' · '+(ru?labels[order.status]:order.status))
+
  }
- fetch('api/status.json',{cache:'no-store'}).then(r=>r.json()).then(status=>{
+ if(location.hostname==='wwfot.github.io')return
+ document.addEventListener('DOMContentLoaded',()=>{
+ fetch('api/status.json',{cache:'no-store',signal:AbortSignal.timeout(10000)}).then(r=>r.json()).then(status=>{
   if(status.workspace===true){
    run(refresh)
+   window.addEventListener('rm:refreshAccount',()=>run(refresh))
    window.addEventListener('pageshow',e=>{if(e.persisted){online.replaceChildren();run(refresh)}})
    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&online.querySelector('h3')&&!online.querySelector('form:not(details form)')&&!online.querySelector('details[open],input[readonly]'))run(refresh)})
-  }
- }).catch(()=>{})
+  }else show(error)
+ }).catch(()=>show(error))
+ },{once:true})
 })()

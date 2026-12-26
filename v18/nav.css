@@ -1,0 +1,16 @@
+#dashboard .v8-head nav{grid-template-columns:repeat(7,minmax(0,1fr))}
+#dashboard .v8-head nav a{min-width:0}
+#dashboard .v8-head nav svg{flex:none}
+#dashboard .v8-head nav a:first-child:not([aria-current]){background:#d9ecfc;color:#153e61}
+#dashboard .v8-head nav a:first-child:hover{background:#142c42;color:white}
+@media(max-width:1110px){
+ #dashboard .v8-head nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #dashboard .v8-head nav a{min-height:44px;padding:8px 0;font-size:clamp(12px,3.3vw,15px)}
+ #dashboard .v8-head nav a:first-child{grid-column:1/-1;flex-direction:row}
+}
+@media(max-width:540px){
+ #dashboard .v8-head{padding:10px 0 14px}
+ #dashboard .v8-head h1{font-size:30px;margin:6px 0 12px}
+}
+#orders .o-totals{display:flex;flex-wrap:wrap;gap:12px 24px;color:var(--t9-accent);margin:14px 0;font-weight:650}
+#orders .o-totals:empty{display:none}

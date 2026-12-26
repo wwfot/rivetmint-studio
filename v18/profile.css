@@ -1,0 +1,60 @@
+#dashboard #account{
+ display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:start;
+ gap:clamp(20px,4vw,82px);padding-bottom:32px;color:var(--t9-ink);overflow-wrap:anywhere
+}
+#account [hidden]{display:none!important}
+#account .p18-main{background:var(--sheet);border:1px solid var(--t9-line);border-radius:20px;box-shadow:var(--lift);padding:clamp(18px,2.4vw,46px)}
+#account .p18-head{display:flex;align-items:center;gap:14px}
+#dashboard #account h2{margin:0;font-size:clamp(26px,2.5vw,52px);line-height:1.04}
+#account .ac-online{padding-top:18px;margin:18px 0 0;border-top:1px solid #82adc86b}
+#account .ac-online h3,#account .p18-security h3{display:block;font-size:clamp(20px,1.5vw,28px);margin:0 0 12px;line-height:1.2}
+#account form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
+#account .p18-settings form{margin-top:20px}
+#account label{display:grid;grid-column:1/-1;gap:6px;min-width:0;font-size:15px;font-weight:600}
+#account input{display:block;border:1px solid #accbe2;color:var(--t9-ink);background:white;min-width:0;width:100%;border-radius:10px;padding:12px 14px;font-size:16px;line-height:1.4}
+#account :is(button,.p18-primary,.p18-actions a,.p18-social a){
+ display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;
+ font-size:clamp(14px,1vw,18px);font-weight:620;line-height:1.25;letter-spacing:-.02em;
+ border:1px solid #bad5e7;padding:9px 13px;border-radius:10px;color:var(--t9-ink);
+ background:white;cursor:pointer;margin:0
+}
+#account :is(.p18-primary,.ac-online form button:first-of-type,.p18-actions button[aria-pressed=true]){
+ background:var(--t9-ink);color:white;border-color:var(--t9-ink)
+}
+#account .p18-actions button[aria-pressed=true] svg{fill:#8fd7ff;color:#8fd7ff}
+#account .ac-online>button+button,#account .ac-recovery button+button{margin-left:6px}
+#account .ac-recovery button,#account .p18-settings form button{grid-column:1/-1}
+#account .ac-recovery{border-color:#82adc86b;margin:14px 0 0;padding:4px 0}
+#account .ac-recovery[open]{padding-bottom:14px}
+#account .ac-recovery summary{display:list-item;padding:10px 0;line-height:1.5;min-height:44px}
+#account small,#dashboard #account p{display:block;color:#36556d;margin:10px 0;font-size:clamp(14px,1.06vw,19px);line-height:1.5}
+#account output:not(:empty){display:block;font-size:15px;font-weight:620;color:#153d61;margin:12px 0}
+#account .p18-links,#account .p18-social:not(:empty){display:flex;flex-wrap:wrap;gap:4px 15px;margin-top:12px}
+#account .p18-security{border-top:1px solid #82adc86b;padding-top:18px;margin-top:12px}
+#account .p18-lib{padding-top:12px}
+#account :is(.p18-link,.p18-links a),.ac13>a[href="#account"]{display:flex;align-items:center;min-height:44px;color:#114d77;font-weight:650;font-size:clamp(15px,1.1vw,19px)}
+#account .p18-item{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--t9-line)}
+#account .p18-info{display:flex;align-items:center;gap:12px;flex:1 1 198px}
+#account .p18-info :is(img,svg){width:clamp(44px,4vw,78px);height:auto;aspect-ratio:1;object-fit:contain;flex-shrink:0;border-radius:10px;background:var(--t9-soft)}
+#account .p18-info b{font-size:clamp(17px,1.32vw,24px);letter-spacing:-.035em}
+#account .p18-info small{margin:4px 0 0}
+#account .p18-actions{display:flex;align-items:center;gap:6px}
+#account .p18-actions button{padding:8px}
+#account .p18-link{margin-top:12px}
+#account button:disabled{opacity:.6;cursor:progress}
+@media (hover:hover){
+ #account :is(.p18-link,.p18-links a,.p18-info):hover{text-decoration:underline;text-underline-offset:4px}
+ #account :is(button,.p18-primary,.p18-actions a,.p18-social a):hover{box-shadow:0 0 0 2px #4d9bcc}
+}
+@media (max-width:900px){#dashboard #account{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:460px){
+ #account .p18-actions{width:100%}
+ #account .p18-actions a{flex:1}
+ #account .p18-social a{width:100%}
+ #account form button{grid-column:1/-1}
+ #account .p18-head img{width:34px;height:34px}
+}
+#account .p18-info{justify-content:flex-start;text-align:left}
+#account .p18-info :is(img,svg){margin:0}
+#account .p18-info b{font-variant-emoji:text}
+#account :is(input,button,summary,a){scroll-margin-block:100px}
