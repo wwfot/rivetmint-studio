@@ -1,0 +1,61 @@
+/* The estimator and plugin lab share the colour and type of the storefront. */
+.aux21 .intro9:before{display:none}
+.aux21 .intro9{grid-template-columns:58% 42%;padding:clamp(22px,3.8vw,60px) 0 0}
+.aux21 .intro9 h1,.aux21 .shop .market-sky h1{font-size:clamp(40px,5.4vw,112px);font-weight:550;letter-spacing:-.064em;line-height:1.04}
+.aux21 .intro9 .copy9 p{font-size:clamp(17px,1.31vw,23px);line-height:1.43;letter-spacing:-.02em;max-width:38ch;color:#40586c}
+.aux21 .world{max-width:min(26vw,38svh,425px);margin-inline:auto}
+.aux21 .go10{margin-block:18px}
+.aux21 .go10 a,.aux21 .switch10 button,.aux21 .down10{letter-spacing:-.017em;font-weight:515;min-height:44px}
+.aux21 .go10 a{border-radius:100px;padding:.78em 1.24em}
+.aux21 .go10 a:first-child{box-shadow:none}
+.aux21 .switch10{box-shadow:none;border:1px solid #c8d6e0;max-width:100%;margin-top:0}
+.aux21 .down10{color:#195e97}
+.aux21 #architect{margin-top:clamp(25px,3vw,60px);border:none;background:#e6f4ff}
+.aux21 :is(#architect,.rm-end){border-radius:9px}
+.aux21 .rm-end{background:#d9eeff}
+.aux21 .rm-area h2,.aux21 .rm-end h2{font-weight:550;letter-spacing:-.055em}
+.aux21 :is(#architect,#services,#contact,#quick10,#directions,#note10,#install,#plugin-catalog,#editor){scroll-margin-top:10px}
+.aux21 .shop .market-sky{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:center;gap:3vw;background:#d9eeff;border-radius:6px;box-shadow:none}
+.aux21 .shop .market-copy{width:auto}
+.aux21 .shop .market-copy .market-desc{margin-bottom:6px;max-width:43ch;color:#40586c;letter-spacing:-.02em}
+.aux21 .shop .box21{aspect-ratio:1;width:min(100%,26vw,410px);justify-self:center;background:url(bank.webp) 100% 100% / 300% 200% no-repeat;mask-image:radial-gradient(ellipse 57% 51% at center,black 80%,transparent 99%)}
+.aux21 .shop .jump21{display:flex;flex-wrap:wrap;gap:0 1.35em;margin-bottom:16px}
+.aux21 .shop .jump21 a{display:inline-flex;align-items:center;margin:0;color:#195e97;font-size:clamp(15px,1.12vw,19px);font-weight:540;min-height:44px}
+.aux21 .shop .jump21 a:hover{text-decoration:underline;text-underline-offset:.2em}
+.aux21 .shop .market-actions :is(select,#open-pack){min-height:48px;font-weight:530;letter-spacing:-.02em}
+.aux21 .shop .market-actions #open-pack{border-radius:100px}
+.aux21 .shop .product-art{background:#d9eeff;border-radius:6px}
+.aux21 .shop .product-art:before{content:'';position:absolute;height:86%;left:50%;top:50%;transform:translate(-50%,-50%);aspect-ratio:1;background:url(free.webp) 0 0 / 300% 100% no-repeat;mask-image:radial-gradient(ellipse 53% 54% at center,black 80%,transparent 99%)}
+.aux21 .shop [data-product=links] .product-art:before{background-position:50% 0}
+.aux21 .shop [data-product=coords] .product-art:before{background-position:100% 0}
+.aux21 .shop .rm9-shelf .ms-banner{border-radius:9px;box-shadow:none}
+.aux21 .shop .rm-tabs button{font-weight:540}
+@media(min-width:801px) and (max-width:1150px){
+ .aux21 .intro9 .switch10 button{padding-inline:1vw}
+}
+@media(max-width:800px){
+ .aux21 .intro9{grid-template-columns:100%;padding-top:20px}
+ .aux21 .intro9 h1{font-size:clamp(36px,9.85vw,58px);margin:.35em 0}
+ .aux21 .intro9 .copy9 p{font-size:clamp(16px,3.95vw,19px);max-width:50ch}
+ .aux21 .world{max-width:min(52vw,23svh);margin-block:0 6px}
+ .aux21 .go10{margin-block:15px 4px}
+ .aux21 .go10 a{padding:.68em .2em}
+ .aux21 .intro9 .copy10[hidden]{display:none}
+ .aux21 .switch10{width:min(100%,500px)}
+ .aux21 .down10{margin-top:12px}
+}
+@media(max-width:740px){
+ .aux21 .shop .market-sky{display:block;padding:18px max(16px,4vw)}
+ .aux21 .shop .market-copy .shop-heading{width:63%}
+ .aux21 .shop .market-copy .shop-heading h1{font-size:clamp(31px,8.35vw,49px);max-width:8ch}
+ .aux21 .shop .box21{position:absolute;top:7px;right:3.5%;width:min(32%,142px)}
+ .aux21 .shop .jump21{gap:0 16px;margin-block:0 10px}
+ .aux21 .shop .jump21 a{font-size:15px}
+ .aux21 .shop .market-actions :is(select,#open-pack){padding-inline:7px;min-height:46px}
+}
+@media(max-width:355px){
+ .aux21 .shop .jump21{gap:0 12px}
+ .aux21 .shop .jump21 a{font-size:14px}
+ .aux21 .shop .market-actions :is(select,#open-pack){padding-inline:4px}
+ .aux21 .shop .market-actions #open-pack{gap:4px}
+}
