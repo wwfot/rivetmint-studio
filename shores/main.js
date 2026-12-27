@@ -226,6 +226,7 @@ function product(id){
  popup('detail detail-product',p.title,`<div class="context">${p.tag} · Minecraft ${p.version}</div>
  <p class="scope">${p.text}</p>
  <p class="explain">${p.deps}</p>
+ <p class="explain">${p.zip?link('terms'+suf,t('Правила сайта','Website terms'),''):link('offer'+suf,t('Оферта и лицензия','Offer and license'),'')+' · '+link('payment'+suf,t('Оплата и возвраты','Payment and refunds'),'')}</p>
  <div class="baseprice">${p.zip?free:t('Ориентир — 990 ₽ или €14,90','Estimated price €14.90 or ₽990')}</div>
  ${p.zip?'':`<p class="explain">${t('Платная бета доступна по заявке. Условия и передачу плагина согласуем со студией.','The paid beta is available on request. Confirm the price and delivery with the studio before ordering.')}</p>`}
  <div class="ctas">${p.zip?`<a download href="shop/${p.zip}.zip" class="key">${t('Скачать ZIP','Download ZIP')} ${ico()}</a>`:''}

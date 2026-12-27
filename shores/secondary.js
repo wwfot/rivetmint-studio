@@ -75,6 +75,7 @@
     }
     if(about){
       $('b',about)?.after(anchor(url('studio'),t('О студии','About us')))
+      about.append(anchor(url('legal'),t('Реквизиты и документы','Business details and documents')),anchor(url('offer'),t('Публичная оферта','Public offer')),anchor(url('data'),t('Конфиденциальность','Privacy policy')))
       $('button[data-panel="map"]',about)?.before(
         anchor(desk+'#purchases',t('Покупки и лицензии','Purchases and licenses')))
     }

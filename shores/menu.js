@@ -57,6 +57,7 @@
       ])}
       ${group('studio',t('Студия','Studio'),[
         link(page('studio'),t('О студии','About RivetMint')),
+        link(page('legal'),t('Реквизиты и документы','Business details and documents')),
         link(page('team'),t('Команда и условия','Team & terms')),
         legacy ? panel('contact',contact) : button('class="request"',contact),
         legacy ? '' : button('id="replay"',t('Повторить заставку','Replay intro'))

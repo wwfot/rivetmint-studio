@@ -213,12 +213,14 @@ function create(imported=false,snapshot=null){
   const privacy=channels.length?t('В уведомлениях команда получит только номер заявки через ','The team will receive only your enquiry number via ')+esc(channels.join(', '))+'.':
     t('Команда увидит заявку в кабинете. Уведомления в мессенджеры отключены.','The team can access this in the studio inbox. Messenger notifications are off.')
   paint(`<form id="o-create">
+    <p>${t('До проверки локализации данных для РФ не вводите персональные данные в онлайн-формы.','Until Russian data localization is verified, keep personal information out of online forms.')}</p>
     <label>${t('Как с вами связаться?','How can we reach you?')}<input name="contact" maxlength="160" placeholder="Email / Discord / Telegram" required></label>
     <label>${t('Бриф','Brief')}<textarea name="brief" rows="9" maxlength="24000" required></textarea></label>
     ${estimate.items.length?estimateView(estimate,true):''}
     <p>${privacy} ${t('Заявка, сообщения и файлы хранятся на сервере студии 180 дней после последнего изменения. Не указывайте пароли.','The studio stores your enquiry, messages and files for 180 days after the last update. Never include passwords.')}</p>
-    <p><a target="_blank" rel="noopener" href="${t('data.html','data-en.html')}">${t('Как хранятся данные','How your data is stored')} ↗</a></p>
-    <label class="o-check"><input name="consent" type="checkbox" required>${t('Согласен на передачу и хранение этих данных для обсуждения проекта.','I agree to share and store these details to discuss this project.')}</label>
+    <p class="o-legal">${[['legal','Реквизиты','Business details'],['offer','Оферта','Public offer'],['data','Политика обработки данных','Privacy policy']].map(([key,a,b])=>`<a href="${key}${t('.html','-en.html')}" target="_blank" rel="noopener">${t(a,b)} ↗</a>`).join(' · ')}</p>
+    <p>${t('Отправка заявки не обязывает вас платить.','An enquiry does not commit you to payment.')}</p>
+    <label class="o-check"><input name="consent" type="checkbox" required><span>${t('Даю','I give')} <a href="${t('consent-rm24.html','consent-rm24-en.html')}" target="_blank" rel="noopener">${t('согласие на обработку данных заявки','consent to process my enquiry data')} ↗</a></span></label>
     <div class="o-buttons"><button class="o-solid" type="submit">${t('Отправить заявку','Submit enquiry')}</button>${btn('home',t('Назад','Back'))}</div>
   </form>`)
   const brief=$('#o-create').elements.brief
@@ -407,7 +409,7 @@ root.addEventListener('submit',e=>{
     }else if(form.id==='o-create'){
       if(!data.contact.trim()||!data.brief.trim())throw {status:400}
       let saved
-      try{saved=await request('orders',{...data,channels,snapshot:estimate,consent:!!data.consent,consentVersion:'rm23'},pending)}
+      try{saved=await request('orders',{...data,channels,snapshot:estimate,consent:!!data.consent,consentVersion:'request-rm24'},pending)}
       catch(err){
         if(err.obsolete)throw err
         if(!err.status||err.status>=500){

@@ -205,3 +205,5 @@ body .rm-foot :is(a,button):hover{color:var(--accent);text-decoration:none}
 @media(prefers-reduced-motion:reduce){
  body .rm-bar .rm-links .sh-path:after,body .rm-bar .rm-side .sh-consult svg{transition:none}
 }
+
+.pro-legal a{text-decoration:underline;text-underline-offset:3px}

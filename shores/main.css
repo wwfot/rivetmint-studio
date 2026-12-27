@@ -502,3 +502,9 @@ dialog.draft label.saveMemo{display:flex;align-items:center;gap:10px;font-size:1
 .draftTools summary{cursor:pointer;line-height:1.35;padding:12px 0;color:#315d83}
 .draftTools>div{display:flex;flex-wrap:wrap;gap:6px 20px}
 .draftTools .more{min-height:44px;background:transparent;border:0;padding:0;cursor:pointer}
+
+.docLinks{display:flex;align-items:center;flex-wrap:wrap;gap:0 24px;padding:20px var(--g) max(24px,env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:15px;color:#36566f;background:#f4f9ff}
+.docLinks span{color:var(--ink);font-weight:600;margin-right:auto}
+.docLinks a{display:inline-flex;align-items:center;min-height:44px}
+.docLinks a:hover{text-decoration:underline}
+@media(max-width:800px){.docLinks span{width:100%;margin-bottom:6px}.docLinks{column-gap:18px}}

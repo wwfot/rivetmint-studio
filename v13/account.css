@@ -19,3 +19,15 @@
 .ac-online input{font-size:16px;box-sizing:border-box;min-width:0}
 .ac-online label{min-width:0}
 @media(max-width:540px){.ac-online label{flex-basis:100%}.ac-online button{min-height:44px}}
+
+.ac-online .signup-details{flex-basis:100%}
+.ac-online [hidden]{display:none!important}
+.ac-online .signup-details label{display:flex;gap:12px;align-items:flex-start;font-size:16px;margin:12px 0;cursor:pointer}
+.ac-online .signup-details input{flex:none;padding:0;width:20px;height:20px;margin-top:1px;accent-color:#286aa0}
+.ac-online :is(small,.signup-details) a{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+#account .ac-online :is(.signup-details,[data-signup][aria-expanded=true]){grid-column:1/-1}
+#account .signup-details label{display:flex;gap:12px;line-height:1.45;align-items:flex-start}
+#account .signup-details input[type=checkbox]{width:21px;height:21px;margin:2px 0 0;padding:0;flex:none}
+#account .signup-details button{width:100%;background:var(--t9-ink);color:white;border-color:var(--t9-ink)}
+#account .ac-online :is(small,.signup-details) a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+#account .ac-online .signup-details label a{display:inline;padding:0;min-height:0}

@@ -141,16 +141,32 @@
   online.replaceChildren()
   if(!name){
    online.innerHTML=`<h3>${t('Вход в RivetMint','Sign in to RivetMint')}</h3>
-   <a target="_blank" rel="noopener" href="${t('data.html','data-en.html')}">${t('Как хранятся данные','How your data is stored')} ↗</a>
+   <small><a target="_blank" rel="noopener" href="${t('terms.html','terms-en.html')}">${t('Правила сайта','Website terms')} ↗</a> · <a target="_blank" rel="noopener" href="${t('data.html','data-en.html')}">${t('Политика обработки данных','Privacy policy')} ↗</a></small>
    <form><label>${t('Логин','Username')}<input name="user" autocapitalize="none" required pattern="[a-zA-Z0-9_\\-]{3,32}" placeholder="studio_01" autocomplete="username"></label>
    <label>${t('Пароль','Password')}<input name="pass" required type="password" minlength="12" maxlength="128" autocomplete="current-password"></label>
-   <button>${t('Войти','Sign in')}</button><button value="register">${t('Создать аккаунт','Register')}</button></form>
+   <button>${t('Войти','Sign in')}</button><button type="button" data-signup aria-expanded="false">${t('Создать аккаунт','Register')}</button>
+   <div class="signup-details" hidden>
+   <small>${t('До проверки локализации данных для РФ не вводите персональные данные.','Until Russian data localization is verified, do not enter personal information.')}</small>
+   <label><input disabled required name="accountConsent" type="checkbox"><span>${t('Даю','I give')} <a target="_blank" rel="noopener" href="${t('signup-rm24.html','signup-rm24-en.html')}">${t('согласие на обработку данных при регистрации','consent to process my account data')} ↗</a></span></label>
+   <button value="register">${t('Подтвердить регистрацию','Confirm registration')}</button></div></form>
    <small>${t('Логин — 3–32 латинские буквы, цифры, дефис или подчёркивание. Пароль от 12 символов. После входа создайте код восстановления.','Username — 3–32 letters, digits, hyphens or underscores. Minimum 12 password characters. Create a recovery code after signing in.')}</small>`
    const form=online.querySelector('form')
+   const toggle=form.querySelector('[data-signup]'),extra=form.querySelector('.signup-details')
+   const signIn=form.querySelector('button'),consent=form.elements.accountConsent
+   toggle.onclick=()=>{
+    extra.hidden=!extra.hidden
+    consent.disabled=extra.hidden
+    consent.checked=false
+    signIn.hidden=signIn.disabled=!extra.hidden
+    toggle.setAttribute('aria-expanded',String(!extra.hidden))
+    toggle.textContent=extra.hidden?t('Создать аккаунт','Register'):t('Вернуться ко входу','Back to sign in')
+    form.elements.pass.autocomplete=extra.hidden?'current-password':'new-password'
+    if(!extra.hidden)consent.focus()
+   }
    form.onsubmit=e=>{
     e.preventDefault()
-    const path=e.submitter?.value==='register'?'/register':'/login'
-    run(async()=>{await api(path,{name:form.elements.user.value,password:form.elements.pass.value});await refresh()})
+    const path=extra.hidden?'/login':'/register'
+    run(async()=>{await api(path,{name:form.elements.user.value,password:form.elements.pass.value,...(path==='/register'?{consent:consent.checked,consentVersion:'account-rm24'}:{})});await refresh()})
    }
    recovery()
    return

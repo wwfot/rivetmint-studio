@@ -61,3 +61,6 @@
 #orders .o-account .o-buttons{display:grid;gap:10px}
 #orders .o-account .o-cta{padding:14px 20px;text-align:center}
 @media(max-width:540px){#orders .o-account .o-buttons{width:100%}}
+
+#o-create :is(.o-legal,.o-check) a{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+#orders #o-create :is(.o-check,.o-legal) a{display:inline;padding:0;min-height:0}
