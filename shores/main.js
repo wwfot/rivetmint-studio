@@ -19,7 +19,7 @@ const cats=[
  ['roblox','Roblox',t('Плейсы, скрипты, одежда и аксессуары','Experiences, scripts, clothing and accessories')],
  ['games',t('Разработка игр','Game development'),t('Прототипы, игры для ПК, браузеров и телефонов','Prototypes, PC, browser and mobile games')],
  ['biz',t('Для бизнеса','Business'),t('Сайты, приложения, фирменный стиль и аудит','Websites, apps, brand identity and audits')],
- ['auto',t('Автоматизация','Automation'),t('Боты, парсеры, чекеры и интеграции','Bots, data imports, monitoring and integrations')]
+ ['auto',t('Автоматизация','Automation'),t('Боты для FunPay и Playerok, парсеры, чекеры и CRM','FunPay and Playerok bots, parsers, checkers and CRM')]
 ].map(([key,title,line],sprite)=>({key,title,line,sprite}))
 const byCat=k=>cats.find(c=>c.key===k),db=window.offerings,find=id=>db.find(x=>x.id===id)
 const packsTitle=t('Пакеты услуг','Service packages')
@@ -48,6 +48,28 @@ try {
  if(['eur','rub'].includes(unit))currency=unit
 } catch {}
 let query='',part=all,shopQuery='',shopV='',paid='',memo='',key='',origin=null,frontId=0,noteTimer=0
+let backup='',remember=false
+addEventListener('beforeunload',event=>{
+ if(memo.trim()&&!remember&&memo!==backup){
+  event.preventDefault()
+  event.returnValue=true
+ }
+})
+const memoKey='rm.brief.tab'
+try{
+ const saved=sessionStorage.getItem(memoKey)
+ if(saved){memo=saved.slice(0,16000);remember=true}
+}catch{}
+function saveMemo(){
+ try{
+  if(remember&&memo)sessionStorage.setItem(memoKey,memo)
+  else sessionStorage.removeItem(memoKey)
+ }catch{
+  remember=false
+  $('#keepBrief').checked=false
+  $('#status').textContent=t('Браузер блокирует сохранение. Скопируйте текст.','Storage is blocked. Copy your brief.')
+ }
+}
 let catalogSearch='',catalogY=0,lastCategory='',pendingReview=false
 const money=n=>new Intl.NumberFormat(t('ru-RU','en-IE'),{style:'currency',currency:currency.toUpperCase(),maximumFractionDigits:0,minimumFractionDigits:0}).format(n)
 const rate=o=>o.rub?t('от ','from ')+money(o[currency]):t('По запросу','On request')
@@ -91,7 +113,7 @@ function section(){
  const list=db.filter(x=>pack?x.pack:x.cat===key)
  const tabs=[all,...new Set(list.map(groupName))]
  if(!tabs.includes(part))part=all
- const related=key==='mc'?link('builder'+suf,t('Конструктор сервера','Server builder'),'more'):key==='biz'||key==='auto'?link('business'+suf+'#estimate',t('Смета для бизнеса','Business estimate'),'more'):pack?link('packages'+suf,t('Сравнить пакеты','Compare packages'),'more'):''
+ const related=key==='mc'?link('builder'+suf,t('Конструктор сервера','Server builder'),'more'):key==='biz'?link('business'+suf+'#estimate',t('Смета для бизнеса','Business estimate'),'more'):pack?link('packages'+suf,t('Сравнить пакеты','Compare packages'),'more'):''
  return `<section class="shelf"><aside class="guide" data-area="${key}"><a ${routeAttrs('catalog')} class="back">${ico('chev')}${catalogTitle}</a><h1>${cat?.title||packsTitle}</h1>
  <div class="parts" role="group" aria-label="${t('Раздел','Section')}">${tabs.map(name=>`<button data-part="${esc(name)}" aria-pressed="${name===part}">${esc(name)}<span>${list.filter(x=>name===all||name===groupName(x)).length}</span></button>`).join('')}</div>
  ${art(cat?.sprite??4,'guideArt')}</aside>
@@ -188,6 +210,8 @@ function pick(id){
    group==='mc'?code+suf:group==='biz'?'business'+suf+'#service-'+code:''
  popup('detail',x.name,`<div class="context"><span>${byCat(x.cat).title} · ${esc(x.part)}</span>${curr()}</div>
  <p class="scope">${esc(x.text)}</p>
+ ${x.unit?`<div class="scopeUnit"><strong>${t('В базовой цене','Included')}</strong><span>${esc(x.unit)}</span></div>`:''}
+ ${['auto:funpay','auto:playerok'].includes(id)?`<p class="explain">${t('До оценки проверим доступ к данным и','Before quoting, we check data access and')} <a href="${code==='funpay'?'https://funpay.com/trade/info':'https://playerok.com/terms-of-sale'}" target="_blank" rel="noopener noreferrer">${t('правила площадки','platform rules')} ↗</a>. ${t('Не отправляйте пароли или cookies.','Keep passwords and cookies private.')}</p>`:''}
  ${x.pack?`<ul class="packlist">${x.includes.map(i=>`<li>${esc(find(i).name)}</li>`).join('')}</ul>`:''}
  ${info?link(info,x.pack?t('Настроить пакет','Customize package'):t('Подробнее об услуге','Service details'),'more detailMore'):''}
  <div class="baseprice">${rate(x)}</div>
@@ -209,6 +233,12 @@ function product(id){
  ${link(p.url?p.url.split('#')[0]+'#guide':'plugin-tools'+suf+'#'+id,t('Возможности и установка','Features & setup'),'more detailMore')}`)
 }
 function selection(){return [...selected].map(find).filter(Boolean)}
+function snapshot(){
+ const items=selection().map(x=>({sourceId:x.id,name:x.name,direction:byCat(x.cat).title,
+   qty:1,rub:x.rub,eur:x.eur,term:t('Уточняется','To be confirmed')}))
+ const sum=k=>items.reduce((a,x)=>a+x[k],0)
+ return {lang:t('ru','en'),items,rub:sum('rub'),eur:sum('eur')}
+}
 function summary(){
  const lines=selection().map(x=>byCat(x.cat).title+' — '+x.name+' ('+rate(x)+')')
  return [lines.join('\n'),memo.trim()].filter(Boolean).join('\n\n')
@@ -227,9 +257,14 @@ function project(){
  <a class="more" ${routeAttrs('catalog')}>${ico('plus')} ${t('Добавить услугу','Add a service')}</a>
  <label for="notes">${t('Что хотите сделать?','What are you building?')}</label>
  <textarea rows="4" maxlength="16000" placeholder="${t('Например, нужен плейс для квеста на 12 игроков. Карта уже есть.','For example, a 12-player Roblox quest. The map is already built.')}" id="notes">${esc(memo)}</textarea>
+ <label class="saveMemo"><input id="keepBrief" type="checkbox" ${remember?'checked':''}> ${t('Запомнить текст в этой вкладке','Keep the text in this tab')}</label>
  <p class="explain">${t('В новой вкладке проверьте текст и укажите контакт. Заявка уйдёт только после вашего подтверждения.','Review your brief in a new tab and add your contact details. Only you can submit the enquiry.')}</p>
  <div class="ctas"><button class="key" id="review">${t('К заявке','Review enquiry')} ${ico()}</button><button class="bordered" id="copy">${t('Скопировать','Copy brief')}</button></div>
  <output aria-live="polite" id="status"></output>
+ <details class="draftTools"><summary>${t('Перенести проект','Transfer project')}</summary>
+ <p class="explain">${t('Файл содержит текст и список услуг. На другом устройстве или домене откройте «Мой проект» и выберите этот файл. Цены обновятся по каталогу.','The file includes your text and services. Open My project on the other device or domain and select the file. Prices update from the catalog.')}</p>
+ <div><button class="more" id="take">${t('Скачать JSON','Save JSON')}</button><button class="more" id="load">${t('Загрузить файл','Load file')}</button></div><input hidden type="file" id="restore" accept=".json,application/json">
+ </details>
  <div class="alternatives">${link('brief'+suf+'#architect',t('Помочь с выбором','Help me choose'),'more')}<a href="https://discord.gg/U5yGSvmCv" class="more" target="_blank" rel="noopener">Discord ${ico()}</a></div>`)
  if(fromMenu){
   const back=document.createElement('button')
@@ -246,9 +281,38 @@ function project(){
  function buttons(){
   review.disabled=!summary()||pendingReview
   copy.disabled=!summary()
+  $("#take").disabled=!summary()
  }
  buttons()
- $('#notes').oninput=e=>{memo=e.target.value;buttons();copy.textContent=t('Скопировать','Copy brief');out.replaceChildren()}
+ $('#keepBrief').onchange=e=>{remember=e.target.checked;saveMemo()}
+ $('#notes').oninput=e=>{memo=e.target.value;buttons();copy.textContent=t('Скопировать','Copy brief');out.replaceChildren();if(remember)saveMemo()}
+ $('#take').onclick=()=>{
+  const data={format:'rivet-project-1',services:selection().map(x=>x.id),memo}
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}))
+  a.download='RivetMint-project.json'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+ }
+ const file=$('#restore')
+ $('#load').onclick=()=>file.click()
+ file.onchange=async()=>{
+  try{
+   const f=file.files[0]
+   if(!f)return
+   if(f.size>150000)throw Error()
+   const data=JSON.parse(await f.text())
+   if(data.format!=='rivet-project-1'||typeof data.memo!=='string'||!Array.isArray(data.services)||data.services.length>db.length||!data.services.every(id=>typeof id==='string'&&find(id)))throw Error()
+   const combined=[...new Set([memo,data.memo].filter(Boolean))].join('\n\n')
+   if(combined.length>16000)throw Error()
+   for(const id of data.services)projectData.toggle(id,true)
+   memo=combined
+   if(remember)saveMemo()
+   project()
+   $('#status').textContent=t('Проект добавлен. Проверьте состав и цены.','Project added. Check services and prices.')
+  }catch{out.textContent=t('Проверьте файл проекта и длину текста до 16 000 знаков.','Check your project file and the 16,000 character limit.')}
+  finally{file.value=''}
+ }
  copy.onclick=async()=>{
   const text=summary()
   try{await navigator.clipboard.writeText(text);copy.textContent=t('Скопировано','Copied')}
@@ -261,6 +325,11 @@ function project(){
   if(pendingReview||!summary())return
   pendingReview=true;buttons()
   function fallback(){
+    if(!pages&&window.rmInPlace){
+     backup=memo
+     if(window.rmInPlace(summary(),snapshot()))return
+     backup=''
+    }
     out.insertAdjacentHTML('beforeend',link(desk+'#orders',t('Открыть заявки','Open requests'),'more'))
     pendingReview=false;buttons()
   }
@@ -270,9 +339,10 @@ function project(){
     out.textContent=message
     if(/не удалось|could not|сократите|shorten/i.test(message)){fallback();return}
     if(!/открываем|opening/i.test(message)){
+     backup=memo
      pendingReview=false;buttons()
     }
-   })
+   },snapshot())
   }catch{fallback()}
  }
 }

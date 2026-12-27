@@ -4,7 +4,7 @@
   const items = new Map(window.offerings.map(x => [x.id,x]))
   const legacy = window.rmStore
   const extraKey = 'rm.catalog.v21'
-  const standard = id => /^(mc|biz):/.test(id) && items.has(id) && !items.get(id).pack
+  const standard = id => items.has(id) && !items.get(id).pack
   const selected = new Set()
   let extras = []
   function read() {

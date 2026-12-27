@@ -18,7 +18,7 @@ function accountLink(){
  if(op||(!portal&&!window.rmStore?.all().length))return ''
  const local=portal&&new URL(portal).origin===location.origin
  const copy=local?t('Откройте все свои заявки и переписку в одном месте. Текущую смету можно проверить перед отправкой.','View all enquiries and conversations together. Review your current estimate before submitting.'):
- portal?t('Для переноса сметы скачайте JSON и добавьте его к новой заявке в кабинете.','To transfer your estimate, download the JSON file and attach it to a new enquiry in the portal.'):
+ portal?t('Откройте форму заявки для переноса текста и сметы. Перед отправкой проверьте сумму.','Open the enquiry form to transfer your brief and estimate. Verify the total before submitting.'):
  t('Скачайте файл с выбранными услугами и ценами. Его можно прикрепить к сообщению в Discord.','Save your selected services and prices as a file to attach on Discord.')
  return '<div class="o-account"><div><h3>'+ (portal?t('Кабинет клиента','Client portal'):t('Смета проекта','Project estimate')) +'</h3><p>'+copy+'</p></div><div class="o-buttons">'+
   (portal?'<a id="o-account" class="o-cta o-solid" referrerpolicy="no-referrer" href="'+esc(portal)+'">'+t('Войти или зарегистрироваться','Sign in or register')+' →</a>':'')+
@@ -43,6 +43,7 @@ root.addEventListener('click',e=>{
  }catch{}
 })
 let channels=[],key='',id='',offset=0,pending='',locked=false
+let searchText='',saleOffset=0
 let account=null, generation=0
 window.addEventListener('rm:account',({detail})=>{
   if(op)return
@@ -174,6 +175,8 @@ function home(){
   key=id=pending=''
   estimate=null
   offset=0
+  searchText=''
+  saleOffset=0
   if(op){paint(keyField());return}
   paint(accountLink()+`<div class="o-home"><div><h3>${t('Новая заявка','New enquiry')}</h3>
    <p>${t('Проверьте бриф перед отправкой. Вы получите ключ для просмотра статуса, переписки и обмена файлами.','Review the brief before submitting. You’ll get a key to track progress, chat and share files.')}</p>
@@ -196,24 +199,25 @@ async function probe(){
     portal=!op&&status.accounts===true?new URL('account.html?lang='+t('ru','en'),new URL(api,location.href).origin).href:''
     channels=status.channels
     home()
-    if(!op)rmReceive(value=>{
+    if(!op)rmReceive((value,snapshot)=>{
       manual=value
-      create(true)
+      create(true,snapshot)
       window.scrollTo({top:0,behavior:'instant'})
     })
   }catch{offline()}
 }
-function create(imported=false){
-  try{estimate=imported?{items:[]}:window.RM8.orderSnapshot()}
+function create(imported=false,snapshot=null){
+  try{estimate=imported?(snapshot||{items:[]}):window.RM8.orderSnapshot()}
   catch{show(t('Проверьте состав и цены сметы.','Check the estimate items and prices.'));return}
   pending=createKey()
-  const privacy=channels.length?t('Для уведомлений могут передаваться контакт, смета и начало брифа через ','Your contact, estimate and brief excerpt may be shared via ')+esc(channels.join(', '))+'.':
+  const privacy=channels.length?t('В уведомлениях команда получит только номер заявки через ','The team will receive only your enquiry number via ')+esc(channels.join(', '))+'.':
     t('Команда увидит заявку в кабинете. Уведомления в мессенджеры отключены.','The team can access this in the studio inbox. Messenger notifications are off.')
   paint(`<form id="o-create">
     <label>${t('Как с вами связаться?','How can we reach you?')}<input name="contact" maxlength="160" placeholder="Email / Discord / Telegram" required></label>
     <label>${t('Бриф','Brief')}<textarea name="brief" rows="9" maxlength="24000" required></textarea></label>
     ${estimate.items.length?estimateView(estimate,true):''}
     <p>${privacy} ${t('Заявка, сообщения и файлы хранятся на сервере студии 180 дней после последнего изменения. Не указывайте пароли.','The studio stores your enquiry, messages and files for 180 days after the last update. Never include passwords.')}</p>
+    <p><a target="_blank" rel="noopener" href="${t('data.html','data-en.html')}">${t('Как хранятся данные','How your data is stored')} ↗</a></p>
     <label class="o-check"><input name="consent" type="checkbox" required>${t('Согласен на передачу и хранение этих данных для обсуждения проекта.','I agree to share and store these details to discuss this project.')}</label>
     <div class="o-buttons"><button class="o-solid" type="submit">${t('Отправить заявку','Submit enquiry')}</button>${btn('home',t('Назад','Back'))}</div>
   </form>`)
@@ -231,7 +235,7 @@ async function inbox(){
   const totals=summary?[t('Аккаунты','Accounts')+' · '+summary.accounts,
     ...summary.statuses.map(item=>(statuses[item.status]||item.status)+' · '+item.total)] : []
   id=''
-  paint(`<div class="o-head"><h3>${t('Заявки','Enquiries')}</h3>${actions([refresh(),logout()])}</div>
+  paint(`<div class="o-head"><h3>${t('Заявки','Enquiries')}</h3>${actions([btn('ledger',t('Покупки Pro','Pro sales')),refresh(),logout()])}</div>
    <div class="o-totals">${totals.map(label=>'<span>'+esc(label)+'</span>').join('')}</div>
    <div class="o-list">${orders.map(o=>`<button type="button" data-ticket="${esc(o.id)}">${stamp(o)}</button>`).join('')||t('Список пуст','No orders')}</div>
    ${actions([offset?btn('prev','← '+t('Назад','Back')):'',orders.length===30?btn('next',t('Далее','Next')+' →'):''])}`)
@@ -260,7 +264,22 @@ function deliveryPanel(delivery){
     ${error?`<p>${esc(error)}</p>`:''}
     ${failed?btn('retry',t('Повторить доставку','Retry delivery'),'o-solid'):''}</div>`
 }
-function salePanel(sale){
+async function ledger(q=searchText,start=saleOffset){
+ const {purchases,more}=await request('admin/sales',{query:q,offset:start})
+ searchText=q
+ saleOffset=start
+ id=''
+ paint(`<div class="o-head"><h3>${t('Покупки Pro','Pro sales')}</h3>${actions([btn('inbox',t('К заявкам','All enquiries')),logout()])}</div>
+ <form id="o-search-sales">
+ <label>${t('Логин, номер заявки или лицензия целиком','Exact username, enquiry number or license ID')}
+ <input type="search" name="query" maxlength="96" value="${esc(q)}"></label>
+ ${actions(['<button type="submit" class="o-solid">'+t('Найти','Search')+'</button>',q?btn('ledger',t('Сбросить','Reset')):''])}
+ </form>
+ ${purchases.map(p=>salePanel({owner:p.owner,purchase:p},true)).join('')||t('Покупок не найдено','No purchases found')}
+ ${actions([start?btn('prevSales','← '+t('Назад','Back')):'',more?btn('nextSales',t('Далее','Next')+' →'):''])}`)
+ $('h2').focus()
+}
+function salePanel(sale,inLedger=false){
  if(!sale)return ''
  if(!op){
   if(sale.issued)return '<div class="sale19"><a href="#purchases">'+t('MintSupply Pro · Открыть покупки','MintSupply Pro · View purchases')+' →</a></div>'
@@ -269,10 +288,11 @@ function salePanel(sale){
  }
  if(!sale.owner)return '<p>'+t('Для выдачи Pro попросите клиента привязать ключ заявки в разделе «Покупки».','For Pro delivery, ask the client to link their request key in Purchases.')+'</p>'
  const p=sale.purchase
- return `<details class="sale19"><summary>MintSupply Pro · ${esc(sale.owner)} · ${p?p.revoked?t('Отозвана','Revoked'):t('Выдана','Issued'):t('Выдать лицензию','Issue license')}</summary>
- <form id="o-sale">
+ return `<details class="sale19"><summary>${inLedger?'#'+esc(p.ref):'MintSupply Pro'} · ${esc(sale.owner)} · ${p?p.revoked?t('Отозвана','Revoked'):t('Выдана','Issued'):t('Выдать лицензию','Issue license')}</summary>
+ ${inLedger?p.activeOrder?`<button type="button" data-ticket="${esc(p.ref)}">${t('Открыть заявку','View enquiry')} →</button>`:`<p>${t('Срок хранения заявки истёк','The enquiry has expired')}</p>`:''}
+ <form ${inLedger?`data-sale-ref="${esc(p.ref)}"`:'id="o-sale"'}>
  <input type="hidden" name="owner" value="${esc(sale.owner)}">
- ${p?`<code>${esc(p.license)}</code><p>${p.amount/100} ${p.currency} · ${date(p.issued)}</p><p>${esc(p.terms)}</p>
+ ${p?`<code>${esc(p.license)}</code><p>${p.amount/100} ${esc(p.currency)} · ${date(p.issued)}</p><p>${esc(p.terms)}</p>
  ${p.revoked?date(p.revoked):`<input type="hidden" name="license" value="${esc(p.license)}"><button>${t('Отозвать доступ','Revoke access')}</button>`}`:
  `<label>${t('Полученная сумма','Amount received')}<input name="amount" required type="number" step="0.01" min="0.01" max="10000000"></label>
  <select name="currency" aria-label="${t('Валюта','Currency')}"><option>RUB</option><option>EUR</option></select>
@@ -291,7 +311,10 @@ async function order(first=false){
    ${deliveryPanel(data.delivery)}
    ${salePanel(data.sale)}
    ${first&&channels.length?`<p>${t('Заявка сохранена. Доставка уведомлений при отправке','Enquiry saved. Notification delivery at submission')} — ${esc((data.sent||[]).join(', ')||t('нет подтверждения','unconfirmed'))}.</p>`:''}
-   <details><summary>${t('Бриф и контакты','Brief and contact')}</summary><p>${esc(data.contact)}</p><p class="o-brief">${esc(data.brief)}</p></details>
+   <details><summary>${t('Бриф и контакты','Brief and contact')}</summary><p>${esc(data.contact)}</p><p class="o-brief">${esc(data.brief)}</p>
+    ${data.consent?`<small>${t('Согласие','Consent')} · ${esc(data.consent.version)} · ${date(data.consent.acceptedAt)}<br>
+      ${t('Каналы при отправке','Channels at submission')} · ${esc(data.consent.channels.join(', ')||'—')}<br>
+      ${t('Доставка подтверждена','Delivery confirmed')} · ${esc(data.sent.join(', ')||'—')}</small>`:''}</details>
    ${data.snapshot?.items?.length?estimateView(data.snapshot):''}
    <h3>${t('Переписка','Conversation')}</h3>
    <div class="o-log">${data.events.map(event).join('')||t('Здесь появятся ответы и файлы. Нажмите «Обновить», чтобы проверить сообщения.','Replies and attachments will appear here. Press Refresh to check for messages.')}</div>
@@ -319,7 +342,7 @@ async function copy(value){
   }
 }
 const handlers={
-  review:()=>rmReview($('#o-manual').value,show),
+  review:()=>rmReview($('#o-manual').value,show,window.RM8.orderSnapshot()),
   exportEstimate,probe,home,new:create,inbox,download,copy:()=>copy($('#o-manual').value),secret:()=>copy(key),
   retry:async()=>{
     if(!op||!id)return
@@ -328,6 +351,9 @@ const handlers={
     ($('#o-delivery')||$('h2')).focus()
   },
   refresh:()=>id?order():inbox(),
+  ledger:()=>ledger('',0),
+  prevSales:()=>ledger(searchText,Math.max(0,saleOffset-20)),
+  nextSales:()=>ledger(searchText,saleOffset+20),
   prev:()=>{offset=Math.max(0,offset-30);return inbox()},
   next:()=>{offset+=30;return inbox()}
 }
@@ -357,13 +383,20 @@ root.addEventListener('submit',e=>{
   const form=e.target
   const data=Object.fromEntries(new FormData(form))
   run(async()=>{
-    if(form.id==='o-sale'){
+    if(form.id==='o-search-sales')return ledger(data.query.trim(),0)
+    if(form.id==='o-sale'||form.dataset.saleRef){
       const revoke=!!data.license
+      if(form.dataset.saleRef&&!revoke)return
       const msg=revoke?t('Отозвать доступ к скачиванию? Уже скачанные файлы останутся у клиента.','Revoke downloads? Files already downloaded remain with the client.'):
        t('Оплата действительно получена? Выдать MintSupply Pro','Payment received? Issue MintSupply Pro')+' · '+data.amount+' '+data.currency
-      if(!confirm(msg+' · '+data.owner))return
-      await request('admin/sale'+query(),revoke?{...data,action:'revoke'}:
+      if(!confirm(msg+' · '+data.owner+(revoke?' · '+data.license:'')))return
+      await request('admin/sale'+(form.dataset.saleRef?'?id='+encodeURIComponent(form.dataset.saleRef):query()),revoke?{...data,action:'revoke'}:
        {...data,amount:Math.round(Number(data.amount)*100),action:'issue',paid:true})
+      if(form.dataset.saleRef){
+        await ledger()
+        show(t('Доступ к скачиванию отозван.','Download access revoked.'))
+        return
+      }
       await order()
       $('.sale19').open=true
       return
@@ -374,7 +407,7 @@ root.addEventListener('submit',e=>{
     }else if(form.id==='o-create'){
       if(!data.contact.trim()||!data.brief.trim())throw {status:400}
       let saved
-      try{saved=await request('orders',{...data,channels,snapshot:estimate,consent:!!data.consent},pending)}
+      try{saved=await request('orders',{...data,channels,snapshot:estimate,consent:!!data.consent,consentVersion:'rm23'},pending)}
       catch(err){
         if(err.obsolete)throw err
         if(!err.status||err.status>=500){
@@ -414,6 +447,8 @@ window.addEventListener('pagehide',()=>{
   generation++;account=null
   manual=null;key=id=pending=''
   estimate=null
+  searchText=''
+  saleOffset=0
   stage.replaceChildren()
   show()
 })

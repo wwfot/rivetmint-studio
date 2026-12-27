@@ -5,7 +5,7 @@ const lang=document.documentElement.lang,ru=lang==='ru',t=(a,b)=>ru?a:b
 const suffix=t('.html','-en.html'),home=t('index.html','en.html'),paths={mc:'minecraft'+suffix,biz:'business'+suffix}
 const shopLabel=t('Магазин плагинов','Plugin store'),shopURL='shop'+suffix
 $('.rm-foot a[href^="minecraft"]')?.insertAdjacentHTML('afterend','<a href="'+shopURL+'">'+shopLabel+'</a>')
-const builder='builder'+suffix,business=t('Бизнес','Business'),names={mc:'Minecraft',biz:business}
+const builder='builder'+suffix,business=t('Бизнес','Business'),names={mc:'Minecraft',biz:business,roblox:'Roblox',games:t('Игры','Games'),auto:t('Автоматизация','Automation')}
 const store=window.rmStore,allLabel=t('Все','All'),project=t('Мой проект','My project'),guide=t('Подобрать услуги','Find services')
 const arrow='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg>'
 const tags=t('Услуги и цены','Services & pricing'),packs=t('Пакеты','Packages')
@@ -30,6 +30,13 @@ for(const [group,list] of [['mc',window.minecraftRates],['biz',window.businessSe
   const href=paths[group]+'#'+(group==='biz'?'service-':'')+raw.id
   items.push({...raw,key,group,title,scope,href,terms:normalize([title,names[group],raw.id,scope,aliases[key],d?.intro,...d?.jobs||[]].join(' '))})
  }
+}
+for(const x of window.offerings||[]){
+ const [group,id]=x.id.split(':')
+ if(x.pack||!['auto','games','roblox'].includes(group))continue
+ items.push({key:x.id,group,id,title:x.name,scope:x.text,rub:x.rub,eur:x.eur,
+  href:'catalog'+suffix+'#'+x.cat+'/'+x.id,
+  terms:normalize([x.name,names[group],x.part,x.text,x.keys].join(' '))})
 }
 const byKey=new Map(items.map(item=>[item.key,item]))
 const codes=keys=>[...new Set(keys)].map(k=>byKey.get(k)).filter(Boolean)
@@ -90,7 +97,7 @@ function open(id,opener,back=false){
  if(id==='contact')body=pane(t('Обсудить проект','Discuss a project'),`<p>${t('Оставьте заявку на сайте или напишите в Discord. Для заявки достаточно описания задачи и контакта.','Leave an enquiry here or message us on Discord. All we need is your brief and contact details.')}</p><div class="rm-actions">${nav("desk"+suffix+"#orders",t("Заявки и поддержка","Requests and support"))}${discord}${go('project',project)}</div>`+calcLinks())
  if(id==='search'){
   body=pane(t('Поиск по сайту','Site search'),`<input id="rm-q" type="search" inputmode="search" aria-label="${t('Поиск по сайту','Site search')}" placeholder="${t('Плагины, MintSupply, заявки…','Plugins, MintSupply, requests…')}">
-  <div class="rm-tabs">${[['',allLabel],['mc','Minecraft'],['biz',business]].map(([k,name])=>`<button data-branch="${k}" aria-pressed="${branch===k}">${name}</button>`).join('')}</div>
+  <div class="rm-tabs">${[['',allLabel],...Object.entries(names)].map(([k,name])=>`<button data-branch="${k}" aria-pressed="${branch===k}">${name}</button>`).join('')}</div>
   <div class="rm-controls"><select aria-label="${t('Порядок','Order')}" id="rm-order"><option value="base">${t('Порядок','Default')}</option><option value="low">${t('Дешевле','Lowest first')}</option><option value="high">${t('Дороже','Highest first')}</option></select><input id="rm-budget" type="number" min="0" inputmode="numeric" aria-label="${t('Максимум','Maximum')}" placeholder="${t('До','Max')} ${money==='rub'?'₽':'€'}"><button data-currency aria-label="${t('Сменить валюту','Change currency')}">${money==='rub'?'₽':'€'}</button></div>
   <div class="rm-sub"><output id="rm-count" aria-live="polite"></output><button data-reset>${t('Сбросить','Reset')}</button></div><div id="rm-results"></div><div class="rm-bottom">${go('project',project,'rm-primary')}<strong data-subtotal></strong></div>`)
  }
@@ -206,9 +213,10 @@ const defaultCurrency=()=>money==='rub'?'₽':'€'
 const line=(list)=>list.map(s=>s.title+' · '+both([s])+'\n'+s.scope).join('\n\n')
 function summary(){
  const list=chosen()
- const groups=['mc','biz'].map(g=>{
+ const groups=Object.keys(names).map(g=>{
   const part=list.filter(s=>s.group===g)
   if(!part.length)return ''
+  if(!paths[g])return `<h3>${names[g]}</h3>${part.map(s=>row(s,true)).join('')}${nav('catalog'+suffix+'#'+g,names[g])}`
   const configured=window.RM8?.configured(g)
   const url=configured?'config'+suffix+'?area='+g+'&edit=1':(g==='mc'?builder:paths.biz)+'?service='+part.map(s=>s.id).join(',')+(g==='mc'?'':'#estimate')
   return `<h3>${names[g]}</h3>${part.map(s=>row(s,true)).join('')}${nav(url,(configured?t('Параметры','Options'):t('Подробный бриф','Detailed brief'))+' · '+names[g])}`
@@ -226,7 +234,7 @@ async function exportProject(type){
  const list=chosen()
  const url=new URL(home,location.href)
  url.searchParams.set('selection',list.map(s=>s.key).join(','))
- const data=type==='link'?url.href:window.RM8?.text()||['RivetMint',...['mc','biz'].map(g=>{const part=list.filter(s=>s.group===g);return part.length?names[g]+'\n'+line(part):''}),t('Стартовая стоимость','Starting price')+' · '+both(list),'https://discord.gg/U5yGSvmCv'].filter(Boolean).join('\n\n')
+ const data=type==='link'?url.href:window.RM8?.text()||['RivetMint',...Object.keys(names).map(g=>{const part=list.filter(s=>s.group===g);return part.length?names[g]+'\n'+line(part):''}),t('Стартовая стоимость','Starting price')+' · '+both(list),'https://discord.gg/U5yGSvmCv'].filter(Boolean).join('\n\n')
  const status=$('#rm-status')
  if(type==='save'){
   const blob=URL.createObjectURL(new Blob(['\ufeff',data],{type:'text/plain;charset=utf-8'}))

@@ -26,7 +26,7 @@
  function item(p,i,state){
   const update=p.version&&p.version!==state.current
   return `<article><div><span class="p19-state">${p.revoked?t('Отозвана','Revoked'):update?t('Есть обновление','Update available'):t('Активна','Active')}</span>
-   <h3>MintSupply Pro</h3><p>Paper / Spigot 1.21.4 · Java 21 · Vault</p>
+   <h3>MintSupply Pro</h3><p>Paper / Purpur 1.21.4 · Java 21 · Vault</p>
    ${p.revoked?'<p>'+date(p.revoked)+'</p>':`<button data-index="${i}">↓ ${t('Скачать','Download')} ${state.current} · ZIP</button>
     <p>${p.downloaded?t('Последняя выдача','Last delivery')+' · '+date(p.downloaded)+' · '+p.version:t('В архиве JAR, конфигурация и инструкция.','Includes JAR, configuration and setup instructions.')}</p>
     <details><summary>SHA-256</summary><code>${state.sha256}</code></details>`}</div>

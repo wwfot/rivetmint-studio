@@ -491,3 +491,14 @@ dialog[open]{animation:arrive .32s var(--spring)}
  :lang(en) .paths p{font-size:12.5px}
 }
 @media(min-width:851px){:lang(en) .guide[data-area="games"] h1{font-size:clamp(36px,3.8vw,72px);text-wrap:balance}}
+
+.scopeUnit{display:grid;gap:5px;border-left:3px solid #428dce;padding:4px 14px;margin:18px 0;font-size:16px;line-height:1.4}
+.scopeUnit strong{font-size:14px;color:#365a79}
+.detail .explain a{text-decoration:underline;text-underline-offset:3px}
+dialog.draft label.saveMemo{display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.35;min-height:44px;margin:4px 0;cursor:pointer}
+.saveMemo input[type=checkbox]{width:19px;height:19px;margin:0;padding:0;accent-color:#286aa0;flex-shrink:0}
+
+.draftTools{margin:8px 0;font-size:15px}
+.draftTools summary{cursor:pointer;line-height:1.35;padding:12px 0;color:#315d83}
+.draftTools>div{display:flex;flex-wrap:wrap;gap:6px 20px}
+.draftTools .more{min-height:44px;background:transparent;border:0;padding:0;cursor:pointer}

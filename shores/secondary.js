@@ -91,36 +91,15 @@
   const pair=()=>row([[catalog,title],[shop,store]])
   const projectUrl=catalog+'#project'
   const projectLabel=t('Черновик проекта','Project draft')
-  // The original estimator manages Minecraft and business items. Additional
-  // services and bundles are priced in the catalog, not in this estimate.
-  const estimate=$('.rm-project',side)
-  const hasExtras=()=>{
-    try{
-      const list=JSON.parse(localStorage.getItem('rm.catalog.v21')||'[]')
-      return Array.isArray(list)&&list.some(id=>/^(games|roblox|auto):/.test(id))
-    }catch{return false}
-  }
   function projectState(){
-    const active=hasExtras()
-    estimate?.toggleAttribute('data-extra',active)
-    if(active)estimate?.setAttribute('aria-description',t('В проекте есть услуги из общего каталога','Your project includes additional catalog services'))
-    else estimate?.removeAttribute('aria-description')
     const body=$('[data-view="project"][open] .rm-body',document)
-    if(!body)return
-    $('.sh-project',body)?.remove()
-    const choices=row([[projectUrl,active?t('Весь проект','Full project'):projectLabel],[catalog,title]])
+    if(!body||$('.sh-project',body))return
+    const choices=row([[projectUrl,projectLabel],[catalog,title]])
     choices.classList.add('sh-project')
-    if(active){
-      const note=document.createElement('p')
-      note.textContent=t('Здесь учтены только услуги для Minecraft и бизнеса. Откройте весь проект, чтобы увидеть остальные.',
-        'This estimate covers Minecraft and business only. Open the full project for your other services.')
-      choices.append(note)
-      body.prepend(choices)
-    }else body.append(choices)
+    body.append(choices)
   }
   projectState()
   addEventListener('pageshow',projectState)
-  addEventListener('storage',e=>{if(!e.key||e.key==='rm.catalog.v21')projectState()})
   // Suggest direct catalog routes only for unconstrained searches. Never
   // inject links without prices into filtered or budget-limited results.
   const routes=[

@@ -6,7 +6,7 @@
  box.className='ac13'
  root.querySelector('.pl-list').before(box)
  box.innerHTML=`<div class="ac-tools"><button data-download>${t('↓ Резервная копия','↓ Backup')}</button><button data-import>${t('↑ Импорт','↑ Import')}</button><input type="file" accept=".json" hidden></div>
- <small>${t('Файл JSON содержит тексты черновиков. Импорт добавляет новые варианты без замены сохранённых.','The JSON file includes draft text. Import adds new versions without replacing saved ones.')}</small>
+ <small>${t('JSON содержит черновики и выбранные услуги без настроек конфигуратора. Импорт добавляет новые варианты без замены сохранённых.','The JSON file includes drafts and services without planner settings. Import adds new versions without replacing saved ones.')}</small>
  <div class="ac-online"></div><output role="status"></output>`
  if(location.hostname==='wwfot.github.io'){
   const link=document.createElement('a')
@@ -45,9 +45,10 @@
  find('[data-download]').onclick=()=>{
   try{
    const drafts=rmPlans.load()
-   if(!drafts.length)return show(t('Сначала сохраните вариант в Architect.','Save a plan in Architect first.'))
+   const services=rmStore.all().filter(id=>RMPortal.byKey.has(id))
+   if(!drafts.length&&!services.length)return show(t('Выберите услуги или сохраните черновик.','Select services or save a draft first.'))
    const a=document.createElement('a')
-   a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'rm13',drafts})],{type:'application/json'}))
+   a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'rm13',drafts,services})],{type:'application/json'}))
    a.download='RivetMint-drafts.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
    show(t('Храните файл в безопасном месте.','Keep your backup private.'))
   }catch{show(error)}
@@ -59,7 +60,13 @@
    if(f.size>5000000)throw Error()
    const data=JSON.parse(await f.text())
    if(data.format!=='rm13')throw Error()
+   const ids=data.services??[]
+   if(!Array.isArray(ids)||ids.length>160||!ids.every(id=>RMPortal.byKey.has(id)))throw Error()
    restore(data.drafts)
+   if(ids.length){
+    rmStore.save([...rmStore.all(),...ids])
+    show(note.textContent+t(' Услуг в файле — ',' Services in file — ')+ids.length)
+   }
   }catch{show(error)}finally{file.value=''}
  }
  let pending=false
@@ -134,6 +141,7 @@
   online.replaceChildren()
   if(!name){
    online.innerHTML=`<h3>${t('Вход в RivetMint','Sign in to RivetMint')}</h3>
+   <a target="_blank" rel="noopener" href="${t('data.html','data-en.html')}">${t('Как хранятся данные','How your data is stored')} ↗</a>
    <form><label>${t('Логин','Username')}<input name="user" autocapitalize="none" required pattern="[a-zA-Z0-9_\\-]{3,32}" placeholder="studio_01" autocomplete="username"></label>
    <label>${t('Пароль','Password')}<input name="pass" required type="password" minlength="12" maxlength="128" autocomplete="current-password"></label>
    <button>${t('Войти','Sign in')}</button><button value="register">${t('Создать аккаунт','Register')}</button></form>

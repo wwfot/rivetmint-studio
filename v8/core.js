@@ -8,7 +8,7 @@ const put=(key,data)=>{try{localStorage.setItem('rm8.'+key,JSON.stringify(data))
 const esc=s=>String(s??'').replace(/[<>"'&]/g,c=>'&#'+c.charCodeAt(0)+';')
 const svg=d=>'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'
 const heart=svg('M12 21 3 12C-2 5 7 -1 12 6 17 -1 26 5 21 12Z')
-const labels={mc:'Minecraft',biz:t('Бизнес','Business')},groups=Object.keys(labels)
+const labels={mc:'Minecraft',biz:t('Бизнес','Business'),roblox:'Roblox',games:t('Игры','Games'),auto:t('Автоматизация','Automation')},groups=Object.keys(labels)
 let saved=get('history',[]),fav=get('saved',[]),configs=get('configs',{}),pair=get('pair',['mc:plugins-custom','mc:mods'])
 const params=new URLSearchParams(location.search)
 const match=c=>c?.ids?.length&&c.ids.every(id=>S.group(c.group).includes(id))
@@ -22,7 +22,7 @@ const text=()=>['RivetMint · '+t('Предварительная смета','P
 function orderSnapshot(){
  const items=[]
  const add=(line,group,term)=>items.push({
-  name:line.name,direction:labels[group],qty:line.qty,rub:line.rub,eur:line.eur,term:String(term||t('Уточняется','To be confirmed'))
+  ...(line.sourceId?{sourceId:line.sourceId}:{}),name:line.name,direction:labels[group],qty:line.qty,rub:line.rub,eur:line.eur,term:String(term||t('Уточняется','To be confirmed'))
  })
  for(const c of current()){
   // Older saved projects only have a configured total.
@@ -31,7 +31,7 @@ function orderSnapshot(){
   }else add({name:c.title,qty:1,rub:c.rub,eur:c.eur},c.group,c.days)
  }
  for(const s of unpriced()){
-  add({name:s.title,qty:1,rub:s.rub,eur:s.eur},s.group,s.days?s.days+t(' раб. дн.',' working days'):'')
+  add({sourceId:s.key,name:s.title,qty:1,rub:s.rub,eur:s.eur},s.group,s.days?s.days+t(' раб. дн.',' working days'):'')
  }
  const rub=sum(items,'rub'),eur=sum(items,'eur')
  const valid=n=>Number.isFinite(n)&&n>=0

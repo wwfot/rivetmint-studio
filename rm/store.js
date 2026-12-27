@@ -10,9 +10,20 @@
     for(const [key] of JSON.parse(sessionStorage.getItem('rivetmint.jobs.'+document.documentElement.lang)||'[]'))selected.push('mc:'+key.split('/')[0])
    }catch{}
  }
+ // Previous catalogs stored their standalone items alongside package markers.
+ try{
+  const k='rm.catalog.v21',extra=JSON.parse(localStorage.getItem(k)||'[]')
+  const ids=new Set((window.offerings||[]).filter(s=>!s.pack).map(s=>s.id))
+  const migrate=extra.filter(id=>ids.has(id))
+  if(migrate.length){
+   selected=[...new Set([...selected,...migrate])]
+   localStorage.setItem(store,JSON.stringify(selected))
+   localStorage.setItem(k,JSON.stringify(extra.filter(id=>!ids.has(id))))
+  }
+ }catch{}
  const group=prefix=>selected.filter(k=>k.startsWith(prefix+':')).map(k=>k.split(':')[1])
  function save(next,source='portal'){
-  selected=[...new Set(next.filter(k=>/^(mc|biz):[a-z-]+$/.test(k)))]
+  selected=[...new Set(next.filter(k=>/^(mc|biz|auto|games|roblox):[a-z0-9-]+$/.test(k)))]
   try{localStorage.setItem(store,JSON.stringify(selected))}catch{}
   window.dispatchEvent(new CustomEvent('rmchange',{detail:source}))
  }
