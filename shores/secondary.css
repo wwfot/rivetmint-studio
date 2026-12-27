@@ -175,18 +175,6 @@ body .rm-foot :is(a,button):hover{color:var(--accent);text-decoration:none}
 #rm-panel .sh-choices svg{width:1em;height:1em}
 #rm-panel .sh-project p{grid-column:1/-1;font-size:15px;margin-block:0 10px;color:var(--rmmute)}
 #rm-panel .sh-project:first-child a:first-child{color:var(--accent)}
-#rm-panel[data-view=map]{width:min(548px,95vw)}
-#rm-panel[data-view=map] .rm-body{padding-top:8px}
-#rm-panel .rm-map .sh-choices{display:block;padding:0}
-#rm-panel .rm-map .sh-choices a{min-height:55px;font-size:clamp(23px,3.9vw,27px);font-weight:500}
-#rm-panel .rm-map :is(.menu17,.user17){gap:0 21px}
-#rm-panel .rm-map :is(.menu17,.user17)>:is(a,button){
- letter-spacing:-.025em;font:465 16px/1.24 var(--sh-font);min-height:48px;padding:8px 0;gap:7px
-}
-#rm-panel .rm-map :is(.menu17,.user17)>:is(a,button):hover{color:var(--accent)}
-#rm-panel .rm-map .user17{border:0;background:var(--sh-control)}
-#rm-panel .rm-map .talk17 button{border-radius:30px;justify-content:center;gap:16px;font-weight:520;background:var(--rmfg);color:var(--rmwhite)}
-#rm-panel .rm-toolbar :is(a,button){font-weight:490}
 #rm-panel[data-view=contact] .rm-actions>*{
  border-radius:42px;padding:10px 12px;font:510 16px/1.26 var(--sh-font);letter-spacing:-.022em;
  text-align:center
@@ -206,16 +194,11 @@ body .rm-foot :is(a,button):hover{color:var(--accent);text-decoration:none}
  #rm-panel .rm-cap{padding:16px var(--sh-margin) 14px}
  #rm-panel .rm-body{padding-inline:var(--sh-margin)}
  #rm-panel .rm-body:not(.xp10){padding-bottom:max(20px,env(safe-area-inset-bottom))}
- #rm-panel .rm-map :is(.menu17,.user17){column-gap:14px}
- #rm-panel .rm-map :is(.menu17,.user17)>:is(a,button){font-size:15px}
  #rm-panel .sh-choices{gap:12px}
- #rm-panel .rm-map .rm-toolbar a{font-size:14px}
  #rm-panel .rm-bottom .rm-primary{font-size:15px;padding-inline:15px}
 }
 @media(max-width:390px){
- #rm-panel .rm-map :is(.user17,.menu17) svg{display:none}
  #rm-panel .sh-choices a{font-size:16px}
- #rm-panel .rm-map .sh-choices a{font-size:22px}
  #rm-panel .sh-choices a svg{width:16px}
  #rm-panel[data-view=contact] .rm-actions>*{font-size:15px;gap:5px;padding-inline:8px}
 }

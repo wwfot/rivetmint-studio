@@ -85,14 +85,7 @@ function open(id,opener,back=false){
  `<div class="v8-fast">${[['mc',['plugins-custom','mods','packs']],['biz',['web','brand','crm']]].map(([g,keys])=>'<div>'+(g==='mc'?nav(shopURL,shopLabel):'')+keys.map(k=>{const s=byKey.get(g+':'+k);return nav(s.href,s.title)}).join('')+nav('config'+suffix+'?area='+g,t('Рассчитать','Get estimate'))+'</div>').join('')}</div>`+`<div class="rm-actions">${nav("desk"+suffix+"#compare",t("Сравнить услуги","Compare services"))}${go('search',t('Поиск по услугам','Search services'),'rm-primary')}${go('guide',guide)}</div><h3>${t('Быстрый доступ','Quick links')}</h3>`+calcLinks())
  if(id==='map'){
   syncLang()
-  body=pane(t('Меню','Menu'),`<nav class="rm-map">
-   <div class="rm-toolbar">${nav(home,t('Главная','Home'))}${$('#theme')?'<button data-theme-switch>'+t('Сменить тему','Switch theme')+'</button>':''}<a id="alt17" href="#">${t('English','Русский')}</a></div>
-   ${routeBtns()}
-   <div class="menu17">${go('search',t('Поиск по сайту','Search the site'))}${nav(shopURL,shopLabel)}${nav('packages'+suffix,packs)}${go('guide',guide)}${nav('config'+suffix,t('Конфигуратор','Planner'))}${nav('tools'+suffix,t('Инструменты','Tools'))}</div>
-   <div class="user17">${nav('desk'+suffix+'#account',t('Личный кабинет','Workspace'))}${go('project',project+' · '+chosen().length)}${nav('desk'+suffix+'#saved',t('Избранное','Saved'))}${nav('desk'+suffix+'#orders',t('Мои заявки','Requests'))}</div>
-   <div class="menu17">${nav('studio'+suffix,t('Студия','Studio'))}${nav('team'+suffix,t('Команда и условия','Team & terms'))}</div>
-   <div class="talk17">${go('contact',t('Обсудить проект','Discuss a project'))}</div>
-  </nav>`)
+  body=pane(t('Меню','Menu'),window.shoreMenu({legacy:true,theme:!!$('#theme')}))
  }
  if(id==='contact')body=pane(t('Обсудить проект','Discuss a project'),`<p>${t('Оставьте заявку на сайте или напишите в Discord. Для заявки достаточно описания задачи и контакта.','Leave an enquiry here or message us on Discord. All we need is your brief and contact details.')}</p><div class="rm-actions">${nav("desk"+suffix+"#orders",t("Заявки и поддержка","Requests and support"))}${discord}${go('project',project)}</div>`+calcLinks())
  if(id==='search'){
@@ -111,8 +104,11 @@ function open(id,opener,back=false){
   $('.prev17').onclick=()=>{
    const last=trail.pop()
    open(last.page,null,true)
+   const target=last.target ? panel.querySelector('[data-panel="'+last.target+'"]') : null
+   const group=target?.closest('.shore-nav details')
+   if(group) group.open=true
    $('.rm-body').scrollTop=last.top
-   if(last.target) panel.querySelector('[data-panel="'+last.target+'"]')?.focus({preventScroll:true})
+   target?.focus({preventScroll:true})
   }
  }
  if(!panel.open)panel.showModal()

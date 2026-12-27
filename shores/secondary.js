@@ -121,26 +121,6 @@
   projectState()
   addEventListener('pageshow',projectState)
   addEventListener('storage',e=>{if(!e.key||e.key==='rm.catalog.v21')projectState()})
-  function map(nav){
-    const routes=$('.rm-options',nav),primary=pair()
-    $('.rm-toolbar',nav)?.after(primary)
-    const tools=$('.menu17',nav)
-    if(!tools)return
-    // Keep direct paths to the detailed Minecraft and business directories.
-    if(routes){
-      tools.prepend(...routes.querySelectorAll('a'))
-      routes.remove()
-    }
-    const picker=document.createElement('button')
-    picker.type='button'
-    picker.dataset.panel='explore'
-    picker.setAttribute('aria-haspopup','dialog')
-    picker.innerHTML=t('Услуги и цены','Services & prices')+arrow
-    $('a[href="'+shop+'"]',tools)?.replaceWith(picker)
-    $('.user17',nav)?.append(anchor(projectUrl,projectLabel,true),
-      anchor(desk+'#purchases',t('Покупки и лицензии','Purchases & licenses'),true))
-  }
-
   // Suggest direct catalog routes only for unconstrained searches. Never
   // inject links without prices into filtered or budget-limited results.
   const routes=[
@@ -205,7 +185,6 @@
     if(!portal.open||!body||body.hasAttribute('data-shores'))return
     body.setAttribute('data-shores','')
     switch(portal.dataset.view){
-      case 'map':map($('.rm-map',body));break
       case 'explore':body.prepend(pair());break
       case 'search':enhanceSearch(body);break
       case 'guide':enhanceGuide(body);break

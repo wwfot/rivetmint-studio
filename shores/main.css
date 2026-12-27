@@ -30,23 +30,37 @@ header nav>*[aria-current]:after{transform:scaleX(1)}
 body.home header{position:absolute;inset:0 0 auto;color:var(--ink)}
 body.home .logo b,body.home header nav{display:none}
 body.home .logo img{box-shadow:0 0 0 1px #fff5;border-radius:22%}
-.hero{height:100vh;height:100svh;min-height:570px;position:relative;isolation:isolate;overflow:hidden;background:#9bd5ff;--h:50vw}
+.hero{height:100vh;height:100svh;min-height:480px;position:relative;isolation:isolate;overflow:hidden;background:#9bd5ff;--h:50vw}
 .stage,.wash,.backdrop,.tint{position:absolute;inset:0}
 .stage{z-index:-1;overflow:hidden}
 .wash{bottom:calc(var(--h) - 3px);background:var(--scene) center top /100% 5500% no-repeat;filter:blur(9px);transform:scale(1.05);transform-origin:top}
 .backdrop{height:var(--h);top:auto;background:var(--scene) center bottom/100% 100% no-repeat}
-.tint{background:linear-gradient(180deg,#fafdffe0 0%,#e0f3ff88 13%,#d1ebff00 38%,transparent 72%,rgba(1,28,58,.32) 82%,rgba(2,26,54,.78) 100%)}
+.tint{background:linear-gradient(180deg,#fafdffe0 0%,#e0f3ff88 13%,#d1ebff00 38%,transparent 78%,rgba(2,26,54,.26) 100%)}
 .type{position:absolute;left:50%;transform:translateX(-50%);top:clamp(97px,calc(85svh - 44vw),33%);width:100%;text-align:center;pointer-events:none}
 .type h1{font:800 min(11.6vw,19svh)/1.07 var(--mark);letter-spacing:-.089em;padding-right:.09em}
 .type p{font-size:clamp(19px,1.65vw,34px);line-height:1.2;font-weight:480;letter-spacing:-.048em;margin-top:1.2vw}
-.paths{position:absolute;bottom:max(4.9svh,32px);left:var(--g);right:var(--g);display:grid;grid-template-columns:1fr 1fr;gap:9vw;color:white}
-.paths a{position:relative;display:flex;gap:18px;align-items:center;justify-content:space-between;text-align:left;padding-block:16px 3px}
-.paths a:focus-visible{outline-color:white}
-.paths a:after,.paths a:before{content:"";position:absolute;left:0;top:0;height:1px;width:100%;background:#fffa}
-.paths a:after{transform:scaleX(0);height:2px;background:#fff;transform-origin:left;transition:transform .42s var(--spring)}
-.paths h2{font-weight:535;font-size:clamp(36px,3.95vw,78px);letter-spacing:-.058em;line-height:1.09}
-.paths p{font-size:clamp(16px,1.24vw,25px);letter-spacing:-.018em;font-weight:420;line-height:1.3;margin-top:.32em}
-.open{display:grid;place-items:center;flex:none;width:clamp(50px,4.35vw,84px);aspect-ratio:1;border:1px solid currentColor;border-radius:100%;font-size:clamp(24px,2.2vw,40px);transition:color .25s,background .25s}
+/* A single, high-contrast landing on the water. */
+.paths{
+ position:absolute;bottom:max(3.55svh,22px,env(safe-area-inset-bottom));
+ left:var(--g);right:var(--g);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ color:#fff;background:rgba(6,31,53,.84);
+ border:1px solid rgba(198,230,255,.36);border-radius:clamp(17px,1.58vw,28px);
+ overflow:hidden;box-shadow:0 10px 28px rgba(0,20,45,.13);
+ -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)
+}
+.paths a{
+ position:relative;display:flex;align-items:center;justify-content:space-between;
+ min-width:0;gap:14px;padding:clamp(19px,2.4svh,34px) clamp(24px,2.5vw,58px);
+ text-align:left;transition:background .28s var(--spring)
+}
+.paths a+a:before{
+ content:"";position:absolute;inset:19% auto 19% 0;width:1px;background:rgba(201,226,249,.4)
+}
+.paths a:focus-visible{outline:3px solid white;outline-offset:-5px;border-radius:inherit}
+.paths a:active{background:rgba(157,212,255,.2)}
+.paths h2{font-weight:550;font-size:clamp(34px,3.55vw,75px);letter-spacing:-.055em;line-height:1.08}
+.paths p{font-size:clamp(16px,1.26vw,25px);letter-spacing:-.012em;font-weight:450;line-height:1.3;margin-top:.34em;color:#e3f2ff}
+.open{display:grid;place-items:center;flex:none;width:clamp(48px,4vw,82px);aspect-ratio:1;border:1px solid #d5ecffb8;border-radius:100%;font-size:clamp(24px,2.2vw,40px);transition:color .25s,background .25s}
 .open .icon{stroke-width:1.45}
 @media(min-aspect-ratio: 178/100) and (min-width:880px){
  .hero{--h:90svh}
@@ -60,8 +74,7 @@ body.home .logo img{box-shadow:0 0 0 1px #fff5;border-radius:22%}
  .type{top:17.5%}
  .type h1{font-size:14vw}
  .type p{font-size:2.5vw}
- .paths{gap:7vw}
- .paths h2{font-size:4.7vw}
+ .paths h2{font-size:4.1vw}
 }
 @media(max-width:980px){
  :root{--g:5vw}
@@ -73,9 +86,10 @@ body.home .logo img{box-shadow:0 0 0 1px #fff5;border-radius:22%}
  .type{top:18%}
  .type h1{font-size:min(19.2vw,11.1svh)}
  .type p{font-size:clamp(17px,4.4vw,2.8svh);margin-top:2.6vw;letter-spacing:-.037em}
- .tint{background:linear-gradient(180deg,#e7f6ffdf 0%,#e2f5ff66 20%,#d6ecff00 41%,transparent 66%,#012f5d50 74%,#03274a99 100%)}
- .paths{grid-template-columns:1fr;gap:0;bottom:max(4.5svh,env(safe-area-inset-bottom))}
- .paths a{padding:1.75svh 0}
+ .tint{background:linear-gradient(180deg,#e7f6ffdf 0%,#e2f5ff66 20%,#d6ecff00 41%,transparent 74%,#03274a36 100%)}
+ .paths{grid-template-columns:1fr;bottom:max(2.85svh,env(safe-area-inset-bottom));--pad:clamp(16px,4.7vw,32px)}
+ .paths a{padding:clamp(13px,1.92svh,24px) var(--pad);gap:10px}
+ .paths a+a:before{inset:0 var(--pad) auto;width:auto;height:1px}
  .paths h2{font-size:clamp(27px,min(7.85vw,4svh),44px)}
  .paths p{font-size:clamp(14px,3.68vw,20px);margin-top:4px}
  .open{width:clamp(41px,5.4svh,62px)}
@@ -99,20 +113,23 @@ body.home .logo img{box-shadow:0 0 0 1px #fff5;border-radius:22%}
  .top-tools{gap:1px}
  header .key{font-size:13px}
  .logo{font-size:22px}
- .paths a{padding:10px 0}
+ .paths{--pad:14px}
+ .paths a{padding:12px var(--pad);gap:7px}
+ .paths h2{font-size:clamp(23px,7vw,26px)}
+ .open{width:37px;font-size:21px}
  .paths p{font-size:14px}
 }
 @media(max-height:569px) and (min-aspect-ratio:4/5){
- .hero{min-height:425px;--h:88%}
+ .hero{min-height:320px;--h:88%}
  :root{--hh:60px}
  header{--sz:36px}
- .type{top:18%}
+ .type{top:max(62px,18%)}
  .type h1{font-size:10vw}
  .type p{font-size:16px}
- .paths{gap:6vw;bottom:3.2%}
+ .paths{bottom:max(3.2%,env(safe-area-inset-bottom));border-radius:15px}
  .paths h2{font-size:4vw}
  .paths p{font-size:14px}
- .paths a{padding-top:8px}
+ .paths a{padding:12px clamp(13px,2.25vw,25px);gap:9px}
  .open{width:40px}
 }
 @media(hover:hover){
@@ -120,7 +137,8 @@ body.home .logo img{box-shadow:0 0 0 1px #fff5;border-radius:22%}
  .key:hover .icon,.paths a:hover .icon{transform:translate(1.5px,-1.5px)}
  .paths a:hover .open{background:white;color:var(--ink);border-color:white}
  .bare:hover,.bordered:hover{background:#dceeff}
- header nav>*:hover:after,.paths a:hover:after{transform:scaleX(1)}
+ header nav>*:hover:after{transform:scaleX(1)}
+ .paths a:hover{background:rgba(147,204,245,.13)}
 }
 /* Справочник */
 .type h1{letter-spacing:-.077em}
@@ -313,13 +331,6 @@ dialog[open]{animation:arrive .32s var(--spring)}
 .ctas>*{flex:1 1 auto;padding-inline:1.17em;font-size:16px}
 .ctas button:disabled{opacity:.42;cursor:default}
 .inside .external{font-size:14px;margin-top:15px}
-.menu{width:min(480px,95vw)}
-.menu .inside{padding-top:10px}
-.menu nav a,.menu nav button,.menu .live a{display:flex;align-items:center;justify-content:space-between;gap:14px;font-weight:500;min-height:60px;font-size:27px;width:100%;letter-spacing:-.044em;border-bottom:1px solid var(--line)}
-.menu nav a:hover,.menu nav button:hover,.menu .live a:hover{color:var(--sea)}
-.menu .live{margin:30px 0}
-.menu .live p{color:var(--steel);margin-bottom:12px}
-.menu .live a{min-height:44px;font-size:18px;letter-spacing:-.02em}
 .draft .inside{padding-top:12px}
 .draft label{display:block;font-size:20px;letter-spacing:-.04em;font-weight:550;margin:22px 0 10px}
 .draft textarea{display:block;resize:vertical;min-height:118px;width:100%;padding:14px;font:420 17px/1.39 var(--font);letter-spacing:-.02em;border-radius:10px;border:1px solid #98afc4;margin-bottom:16px}
@@ -358,9 +369,8 @@ dialog[open]{animation:arrive .32s var(--spring)}
 #skip .icon{font-size:21px}
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media(max-height:505px) and (min-aspect-ratio:4/5){
- .hero{min-height:365px}
  .paths p{font-size:13px}
- .paths h2{font-size:min(3.75vw,29px)}
+ .paths h2{font-size:clamp(20px,3.75vw,29px)}
  .type h1{font-size:min(10vw,18vh)}
  .type p{margin-top:4px}
 }
@@ -481,4 +491,3 @@ dialog[open]{animation:arrive .32s var(--spring)}
  :lang(en) .paths p{font-size:12.5px}
 }
 @media(min-width:851px){:lang(en) .guide[data-area="games"] h1{font-size:clamp(36px,3.8vw,72px);text-wrap:balance}}
-@media(max-width:650px){.menu nav a,.menu nav button{min-height:50px;font-size:23px}.menu .live{margin:20px 0}.menu .live a{font-size:17px}}

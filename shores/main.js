@@ -214,6 +214,9 @@ function summary(){
  return [lines.join('\n'),memo.trim()].filter(Boolean).join('\n\n')
 }
 function project(){
+ const fromMenu=dialog.open && dialog.classList.contains('menu')
+   ? $('details[open]',dialog)?.dataset.group
+   : dialog.open && dialog.classList.contains('draft') && $('[data-back-group]',dialog)?.dataset.backGroup
  const list=selection()
  const known=list.filter(x=>x.rub)
  const pending=list.length-known.length
@@ -228,6 +231,17 @@ function project(){
  <div class="ctas"><button class="key" id="review">${t('К заявке','Review enquiry')} ${ico()}</button><button class="bordered" id="copy">${t('Скопировать','Copy brief')}</button></div>
  <output aria-live="polite" id="status"></output>
  <div class="alternatives">${link('brief'+suf+'#architect',t('Помочь с выбором','Help me choose'),'more')}<a href="https://discord.gg/U5yGSvmCv" class="more" target="_blank" rel="noopener">Discord ${ico()}</a></div>`)
+ if(fromMenu){
+  const back=document.createElement('button')
+  back.type='button'
+  back.className='bare return-menu'
+  back.dataset.backGroup=fromMenu
+  back.setAttribute('aria-label',t('Назад в меню','Back to menu'))
+  back.innerHTML=ico('chev')
+  back.onclick=()=>menu(fromMenu)
+  $('.topDlg',dialog).prepend(back)
+  back.focus({preventScroll:true})
+ }
  const out=$('#status'),copy=$('#copy'),review=$('#review')
  function buttons(){
   review.disabled=!summary()||pendingReview
@@ -264,20 +278,14 @@ function project(){
 }
 
 
-function menu(){
- popup('menu',t('Меню','Menu'),`<nav>${routeLink('home',t('Главная','Home'))}${routeLink('catalog',catalogTitle)}${routeLink('shop',shopTitle)}
- <button class="request">${t('Мой проект','My project')}${selected.size?' · '+selected.size:''} ${ico()}</button></nav>
- <div class="live">
- ${routeLink('packs',packsTitle)}
- ${link('brief'+suf+'#architect',t('Подобрать услуги','Find services'))}
- ${link('config'+suf,t('Рассчитать стоимость','Plan your budget'))}
- ${link('tools'+suf,t('Инструменты','Tools'))}
- ${link('plugin-tools'+suf,t('Настройка плагинов','Plugin editors'))}
- ${link(desk+'#account',t('Личный кабинет','Workspace'))}
- ${link(desk+'#purchases',t('Покупки и лицензии','Purchases & licenses'))}
- ${link('studio'+suf,t('О студии','About RivetMint'))}
- ${link($('header #language').getAttribute('href'),t('English','Русский'))}</div>
- <button class="more" id="replay">${t('Повторить заставку','Replay intro')} ${ico('chev')}</button>`)
+function menu(expand=''){
+ popup('menu',t('Меню','Menu'),window.shoreMenu({count:selected.size}))
+ $('#alt17',dialog).href=$('header #language').href
+ if(expand){
+  const group=$(`[data-group="${expand}"]`,dialog)
+  group.open=true
+  $('.request',group).focus()
+ }
 }
 function update(){
  if(key==='catalog'){frontId=0;mount.innerHTML=categories()}
