@@ -42,6 +42,8 @@
     contact.insertAdjacentHTML('beforeend',arrow)
     side.insertBefore(contact,$('.rm-menu',side))
   }
+  const profile=$('.v8-user',side)
+  if(profile)side.insertBefore(profile,$('.rm-menu',side))
   const dock=$('.v8-dock')
   if(dock){
     const original=$('button[data-panel="explore"]',dock)

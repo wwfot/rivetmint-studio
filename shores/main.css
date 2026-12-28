@@ -508,3 +508,24 @@ dialog.draft label.saveMemo{display:flex;align-items:center;gap:10px;font-size:1
 .docLinks a{display:inline-flex;align-items:center;min-height:44px}
 .docLinks a:hover{text-decoration:underline}
 @media(max-width:800px){.docLinks span{width:100%;margin-bottom:6px}.docLinks{column-gap:18px}}
+
+header .sn-profile,header .account-detail{background:#e2f1ff;color:#185789}
+header .sn-profile .sn-user{width:23px;height:23px}
+header .account-detail{display:flex;align-items:center;min-height:44px;padding-inline:16px;border-radius:25px;font-weight:550}
+header .lang-detail{font-size:15px}
+@media(hover:hover){
+ header .sn-profile:hover,header .account-detail:hover{color:#fff;background:var(--sea)}
+}
+@media(max-width:440px){
+ header .top-tools{gap:clamp(1px,calc(10vw - 33px),6px)}
+ .home header .key{padding-inline:10px;font-size:13px}
+ .home header .key .icon{display:none}
+ .home .top-tools:has(.bag:not([hidden])){gap:3px}
+}
+@media(max-width:370px){
+ body:not(.home) header:has(.bag:not([hidden])) .logo b{display:none}
+ header .account-detail{font-size:14px;padding-inline:10px}
+}
+@media(max-width:340px){
+ .home header .key{font-size:12px;padding-inline:8px}
+}

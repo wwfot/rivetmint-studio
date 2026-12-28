@@ -7,7 +7,9 @@
   const desk = page('desk')
   const account = (location.origin === 'https://wwfot.github.io'
     ? 'https://rivetmint-production.up.railway.app/' : '') + desk
+  const accountTitle = t('Личный кабинет','My account')
   const paths = {
+    user:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M4 21a8 7 0 0 1 16 0',
     services:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
     shop:'M4 8h16l1.5 13h-19L4 8Z M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10',
     project:'M2.5 7V5.5A1.5 1.5 0 0 1 4 4h5l2.5 3H20A1.5 1.5 0 0 1 21.5 8.5v10A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5Z M3 11h18',
@@ -19,6 +21,17 @@
     down:'m6 9 6 6 6-6'
   }
   const glyph = id => `<svg class="sn-${id}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[id]}"/></svg>`
+  // GitHub Pages shares the same authenticated workspace as the live site.
+  const profile = account+'#account'
+  const tools = document.querySelector('header .top-tools')
+  if (tools) tools.querySelector('.burger').insertAdjacentHTML('beforebegin',
+    `<a class="bare sn-profile" aria-label="${accountTitle}" title="${accountTitle}" referrerpolicy="no-referrer" href="${profile}">${glyph('user')}</a>`)
+  for (const entry of document.querySelectorAll('.rm-side .v8-user')) {
+    entry.href = profile
+    entry.referrerPolicy = 'no-referrer'
+    entry.title = accountTitle
+    entry.setAttribute('aria-label',accountTitle)
+  }
   const link = (href,label,route='') => `<a href="${href}"${route?` data-go="${route}"`:''}>${label}${glyph('arrow')}</a>`
   const button = (attrs,label) => `<button type="button" ${attrs}>${label}${glyph('arrow')}</button>`
   const panel = (id,label) => button(`data-panel="${id}"`,label)
@@ -34,6 +47,7 @@
     const language = t('en','ru')
     const switchTheme = t('Сменить тему','Switch theme')
     return `<nav class="shore-nav" aria-label="${t('Разделы сайта','Site sections')}">
+      <a class="sn-account" href="${profile}" referrerpolicy="no-referrer">${glyph('user')}<span>${accountTitle}</span>${glyph('arrow')}</a>
       ${group('services',t('Услуги','Services'),[
         link(page('catalog'),t('Каталог услуг','Service catalog'),'catalog'),
         link(page('catalog')+'?build=1',t('Собрать проект','Plan a project')),
@@ -53,8 +67,7 @@
         legacy ? panel('project',t('Смета проекта','Project estimate')) : link(desk+'#estimate',t('Смета проекта','Project estimate')),
         link(page('tools'),t('Инструменты','Tools')),
         link(page('catalog')+'?saved=1&list=1',t('Избранное','Saved services')),
-        link(account+'#orders',t('Мои заявки','My requests')),
-        link(account+'#account',t('Личный кабинет','Workspace'))
+        link(account+'#orders',t('Мои заявки','My requests'))
       ])}
       ${group('studio',t('Студия','Studio'),[
         link(page('studio'),t('О студии','About RivetMint')),

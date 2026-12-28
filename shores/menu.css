@@ -108,3 +108,14 @@
 @media(prefers-reduced-motion:reduce){
  :is(#panel,#rm-panel) .shore-nav *{transition:none!important;animation:none!important}
 }
+
+/* Profile access is independent of the project and shop accordions. */
+:is(#panel,#rm-panel) .shore-nav a.sn-account{
+ margin:12px 0 5px;padding:12px 15px;min-height:54px;gap:12px;border-radius:14px;
+ font-size:19px;font-weight:550;letter-spacing:-.035em;background:var(--nav-soft);color:var(--nav-active)
+}
+.shore-nav a.sn-account span{flex:1}
+:is(#panel,#rm-panel) .shore-nav .sn-account .sn-arrow{color:inherit;width:18px;height:18px}
+@media (hover:hover){
+ :is(#panel,#rm-panel) .shore-nav a.sn-account:hover{background:var(--nav-active);color:var(--nav-paper)}
+}
