@@ -134,7 +134,7 @@ dialog.addEventListener('close',()=>{
  else if(origin?.dataset?.item)$(`[data-item="${origin.dataset.item}"]`)?.focus({preventScroll:true})
  origin=null
  const fragment=location.hash.slice(1)
- if(fragment==='project'||fragment.includes('/'))history.replaceState(null,'',pathFor(key).split('#')[0]+location.search+(key==='catalog'?'':'#'+key))
+ if(fragment==='project'||fragment==='about'||fragment.includes('/'))history.replaceState(null,'',pathFor(key).split('#')[0]+location.search+(key==='catalog'?'':'#'+key))
  syncLanguage()
 })
 dialog.addEventListener('click',e=>{
@@ -142,14 +142,82 @@ dialog.addEventListener('click',e=>{
  const b=dialog.getBoundingClientRect()
  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()
 })
+function about(){
+ popup('detail cDetail',t('О студии','About RivetMint'),`<div class="cSheet">
+ <p class="cLead">${t('RivetMint делает игры, сайты и приложения. В студии можно заказать отдельную механику для сервера или собрать проект целиком, от айдентики до запуска.','RivetMint builds games, websites and apps. Ask us for a single server mechanic or bring us a project that needs everything from branding to launch.')}</p>
+ <h3>${t('Как работаем','How we work')}</h3>
+ <p>${t('Сначала разбираем задачу и согласуем состав работ, цену и сроки. Показываем прототип, собираем замечания и дорабатываем его. Перед передачей проверяем основные сценарии вместе с вами.','We agree on the scope, price and schedule first. We show you a prototype and refine it with your feedback. Before handover, we walk through the main scenarios together.')}</p>
+ <div class="ctas">${routeLink('catalog',catalogTitle,'key')}<button class="request bordered">${t('Обсудить проект','Discuss a project')}</button></div>
+ ${link('team'+suf,t('Команда и условия','Team and terms'),'more detailMore')}</div>`)
+}
+
+// Review a shared list, a saved draft or an editable bundle before changing the project.
+function reviewSelection({ids=[],pack,notes='',name=''}){
+ const items=[...new Set(pack?pack.includes:ids)].map(find).filter(x=>x?.orderable)
+ const chosen=new Set(ids)
+ const title=pack?.name||name||t('Подборка услуг','Shared selection')
+ if(!items.length&&!notes){
+  popup('detail',title,`<p>${t('Эту подборку не удалось открыть. Проверьте ссылку или выберите услуги в каталоге.','This selection is unavailable. Check your link or choose services in the catalog.')}</p>${routeLink('catalog',catalogTitle,'more detailMore')}`)
+  return
+ }
+ popup('draft',title,`<form class="review-list">
+  ${items.map(x=>`<label><input type="checkbox" value="${esc(x.id)}" ${chosen.has(x.id)?'checked':''}><span>${esc(x.name)}</span><strong>${rate(x)}</strong></label>`).join('')}
+  ${notes?`<p class="explain">${esc(notes)}</p>`:''}
+  <output aria-live="polite"></output>
+  <button type="submit" class="key">${t('Перейти к проекту','Review project')} ${ico()}</button>
+ </form>`)
+ const form=$('.review-list',dialog)
+ const checked=()=>$$('input:checked',form).map(el=>find(el.value))
+ function updateTotal(){
+  const list=checked(),known=list.filter(x=>['fixed','from'].includes(x.priceType))
+  $('output',form).textContent=[known.length?(known.some(x=>x.priceType==='from')?t('от ','from '):'')+money(known.reduce((n,x)=>n+x[currency],0)):'',
+   known.length<list.length?t('Дополнительно по запросу','Additional quote required'):''].filter(Boolean).join(' · ')
+  $('button',form).disabled=!list.length&&!notes
+ }
+ form.onchange=updateTotal
+ updateTotal()
+ form.onsubmit=e=>{
+  e.preventDefault()
+  const list=checked()
+  if(pack&&items.length===list.length)projectData.toggle(pack.id,true)
+  else{
+   if(pack&&selected.has(pack.id))projectData.toggle(pack.id)
+   for(const x of list)projectData.toggle(x.id,true)
+  }
+  if(notes&&!memo.includes(notes))memo=[memo,notes].filter(Boolean).join('\n\n').slice(0,16000)
+  project()
+  if(remember)saveMemo()
+ }
+}
+function incomingSelection(){
+ const q=new URLSearchParams(location.search)
+ if(!['draft','bundle','selection'].some(k=>q.has(k)))return
+ let data={}
+ if(q.has('draft')){
+  try{
+   const draft=JSON.parse(localStorage.getItem('rm.architect.v1')||'[]').find(x=>x.id===q.get('draft'))
+   if(draft&&Array.isArray(draft.ids))data={ids:draft.ids,notes:String(draft.text||'').slice(0,16000),name:String(draft.name||'')}
+  }catch{}
+ }else if(q.has('bundle')){
+  const pack=find(q.get('bundle'))
+  if(pack?.pack&&pack.orderable){
+   const ids=new Set((q.get('items')||'').split(','))
+   const subset=pack.includes.filter(id=>ids.has(id.split(':')[1]))
+   data={pack,ids:subset.length?subset:pack.includes}
+  }
+ }else data.ids=(q.get('selection')||'').split(',').slice(0,160)
+ for(const k of ['draft','selection','bundle','items'])q.delete(k)
+ history.replaceState(null,'',location.pathname+(q.size?'?'+q:''))
+ syncLanguage()
+ reviewSelection(data)
+}
+
 function pick(id){
  const x=find(id)
  if(!x)return
- const [group,code]=id.split(':')
- const info=!x.legacy?'':x.pack?(group==='mc'?'minecraft':'business')+suf+'?kit='+code.slice(4)+'#bundles':
-   group==='mc'?code+suf:group==='biz'?'business'+suf+'#service-'+code:''
+ const code=id.split(':')[1]
  const rules=['auto:funpay','auto:playerok'].includes(id)?`<p class="explain">${t('Проверим допустимый доступ и','We check permitted access and')} <a href="${code==='funpay'?'https://funpay.com/trade/info':'https://playerok.com/terms-of-sale'}" target="_blank" rel="noopener noreferrer">${t('правила площадки','platform rules')} ↗</a>. ${t('Не отправляйте пароли или cookies.','Keep passwords and cookies private.')}</p>`:''
- const more=info?link(info,x.pack?t('Настроить пакет','Customize package'):t('Условия и варианты','Scope and options'),'more detailMore'):''
+ const more=x.pack&&x.includes.length?`<button type="button" class="more detailMore" data-customize="${esc(x.id)}">${t('Настроить пакет','Customize package')} ${ico()}</button>`:''
  popup('detail cDetail',x.name,catalog.detail(x,rules+more))
  history.replaceState(null,'',location.pathname+location.search+'#'+key+'/'+id)
  syncLanguage()
@@ -203,7 +271,7 @@ function project(){
  <p class="explain">${t('Файл содержит текст и список услуг. На другом устройстве или домене откройте «Мой проект» и выберите этот файл. Цены обновятся по каталогу.','The file includes your text and services. Open My project on the other device or domain and select the file. Prices update from the catalog.')}</p>
  <div><button class="more" id="take">${t('Скачать JSON','Save JSON')}</button><button class="more" id="load">${t('Загрузить файл','Load file')}</button></div><input hidden type="file" id="restore" accept=".json,application/json">
  </details>
- <div class="alternatives">${link('brief'+suf+'#architect',t('Помочь с выбором','Help me choose'),'more')}<a href="https://discord.gg/U5yGSvmCv" class="more" target="_blank" rel="noopener">Discord ${ico()}</a></div>`)
+ <div class="alternatives"><a href="https://discord.gg/U5yGSvmCv" class="more" target="_blank" rel="noopener">Discord ${ico()}</a></div>`)
  if(fromMenu){
   const back=document.createElement('button')
   back.type='button'
@@ -331,7 +399,7 @@ function update(){
 function syncLanguage(){
  const alt=$('#language'),fragment=location.hash.slice(1)
  const href=pathFor(key,!ru)
- const dialogLink=fragment==='project'||fragment.includes('/')
+ const dialogLink=fragment==='project'||fragment==='about'||fragment.includes('/')
  alt.href=href.split('#')[0]+location.search+(dialogLink?location.hash:href.slice(href.split('#')[0].length))
 }
 function parseRoute(){
@@ -340,24 +408,20 @@ function parseRoute(){
  const page=file==='shop'+suf?'shop':file==='catalog'+suf?'catalog':'home'
  if(page==='home'&&frag==='packs')return {key:'mc'}
  if(page==='shop'&&frag==='product')return {key:'shop',product:id}
+ if(frag==='about')return {key:'home',about:true}
  if(frag==='project')return {key:'catalog',project:true}
  return {key:legalRoute(frag)?frag:page,item:id}
 }
 function checkOldLinks(){
- const file=location.pathname.split('/').pop()
- const hash=location.hash.slice(1)
- const q=new URLSearchParams(location.search)
- let target=''
- if(file==='shop'+suf){
-   if(['welcome','coords','links','editor','install','plugin-catalog','mint-form','shop-q','mc-version','open-pack','pack'].includes(hash)||q.has('plugin')||q.has('selection'))target='plugin-tools'
- }else if(!file||file==='index.html'||file==='en.html'){
-   if(hash==='bundles')target=['brand','shop','sales','review'].includes(q.get('kit'))?'business':'minecraft'
-   else if(['expertise','approach','process'].includes(hash))target='studio'
-   else if(q.has('selection')||['architect','contact','directions','quick10','note10','brief','services'].includes(hash)||hash.startsWith('plan-'))target='brief'
-   else if(['find-service','cards','video','design','plugins-custom','web','mods','packs','launchers','forums','audit','qa','performance','bots','plugins','request','goal','scope','share','message'].includes(hash))target='minecraft'
+ const target=window.shoreRoute(location.href)
+ if(!target)return false
+ const dest=new URL(target,location.href)
+ if(dest.pathname===location.pathname&&dest.search===location.search){
+  history.replaceState(null,'',dest)
+  return false
  }
- if(target){location.replace(target+suf+location.search+location.hash);return true}
- return false
+ location.replace(target)
+ return true
 }
 function present(route,{initial=false,searching=false}={}){
  const previous=key
@@ -383,6 +447,7 @@ function present(route,{initial=false,searching=false}={}){
  if(route.item&&find(route.item))pick(route.item)
  if(route.product)product(route.product)
  if(route.project)project()
+ if(route.about)about()
 }
 // Use a native fragment entry, then give it the public path. A pushState
 // entry followed by a hard reload can break subsequent navigation in WebKit.
@@ -456,6 +521,11 @@ document.addEventListener('click',e=>{
   else if(!hit.isConnected)$(`[data-unit="${currency}"]`)?.focus({preventScroll:true})
   return
  }
+ if(d.customize){
+   const pack=find(d.customize)
+   if(pack?.pack&&pack.orderable)reviewSelection({pack,ids:pack.includes})
+   return
+ }
  if(d.item)return pick(d.item)
  if(d.product)return product(d.product)
  if(d.choose){
@@ -493,8 +563,9 @@ function syncRoute(){
 if(checkOldLinks())return
 const initial=parseRoute()
 go(initial.key,{initial:true,route:initial})
+if(initial.key==='catalog')incomingSelection()
 window.addEventListener('popstate',syncRoute)
 window.addEventListener('hashchange',event=>{
- if(event.newURL===location.href&&location.hash!=='#mount'&&key!==parseRoute().key)syncRoute()
+ if(event.newURL===location.href&&location.hash!=='#mount'&&(key!==parseRoute().key||location.hash==='#about'&&!dialog.open))syncRoute()
 })
 })()

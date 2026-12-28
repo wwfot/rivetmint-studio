@@ -34,7 +34,6 @@
   }
   const link = (href,label,route='') => `<a href="${href}"${route?` data-go="${route}"`:''}>${label}${glyph('arrow')}</a>`
   const button = (attrs,label) => `<button type="button" ${attrs}>${label}${glyph('arrow')}</button>`
-  const panel = (id,label) => button(`data-panel="${id}"`,label)
   const group = (id,title,contents) => `<details name="shore-nav" data-group="${id}">
     <summary>${glyph(id)}<span>${title}</span>${glyph('down')}</summary>
     <div class="sn-items">${contents.join('')}</div>
@@ -43,19 +42,15 @@
   window.shoreMenu = ({legacy=false, theme=false, count=0}={}) => {
     const draft = t('Черновик проекта','Project draft') + (count ? ' · '+Number(count) : '')
     const contact = t('Обсудить проект','Discuss a project')
-    const find = t('Подобрать услуги','Find services')
     const language = t('en','ru')
     const switchTheme = t('Сменить тему','Switch theme')
     return `<nav class="shore-nav" aria-label="${t('Разделы сайта','Site sections')}">
       <a class="sn-account" href="${profile}" referrerpolicy="no-referrer">${glyph('user')}<span>${accountTitle}</span>${glyph('arrow')}</a>
       ${group('services',t('Услуги','Services'),[
         link(page('catalog'),t('Каталог услуг','Service catalog'),'catalog'),
-        link(page('catalog')+'?build=1',t('Собрать проект','Plan a project')),
-        link(page('catalog')+'#packs',t('Пакеты услуг','Service packages'),'packs'),
-        link(page('packages'),t('Сравнить пакеты','Compare packages')),
-        legacy ? panel('guide',find) : link(page('brief')+'#architect',find),
-        link(page('config'),t('Рассчитать стоимость','Plan your budget')),
-        legacy ? panel('search',t('Поиск по сайту','Search the site')) : ''
+        link(page('catalog')+'?build=1',t('Собрать и оценить проект','Plan a project and see prices')),
+        link(page('catalog')+'#packs',t('Пакеты и сравнение','Packages and comparison'),'packs'),
+        link(page('catalog')+'?list=1',t('Поиск и фильтры','Search and filters'))
       ])}
       ${group('shop',t('Магазин','Shop'),[
         link(page('shop'),t('Готовые плагины','Browse plugins'),'shop'),
@@ -64,16 +59,15 @@
       ])}
       ${group('project',t('Мой проект','My project'),[
         legacy ? link(page('catalog')+'#project',draft) : button('class="request"',draft),
-        legacy ? panel('project',t('Смета проекта','Project estimate')) : link(desk+'#estimate',t('Смета проекта','Project estimate')),
         link(page('tools'),t('Инструменты','Tools')),
         link(page('catalog')+'?saved=1&list=1',t('Избранное','Saved services')),
         link(account+'#orders',t('Мои заявки','My requests'))
       ])}
       ${group('studio',t('Студия','Studio'),[
-        link(page('studio'),t('О студии','About RivetMint')),
+        link(t('index.html','en.html')+'#about',t('О студии','About RivetMint')),
         link(page('legal'),t('Реквизиты и документы','Business details and documents')),
         link(page('team'),t('Команда и условия','Team & terms')),
-        legacy ? panel('contact',contact) : button('class="request"',contact),
+        legacy ? link(page('catalog')+'#project',contact) : button('class="request"',contact),
         legacy ? '' : button('id="replay"',t('Повторить заставку','Replay intro'))
       ])}
       <div class="sn-foot">

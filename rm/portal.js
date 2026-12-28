@@ -27,7 +27,7 @@ for(const [group,list] of [['mc',window.minecraftRates],['biz',window.businessSe
  for(const raw of list){
   const key=group+':'+raw.id,d=raw[lang]
   const title=d?.name||raw.name,scope=d?.base||raw.scope
-  const href=paths[group]+'#'+(group==='biz'?'service-':'')+raw.id
+  const href='catalog'+suffix+'#'+group+'/'+key
   items.push({...raw,key,group,title,scope,href,terms:normalize([title,names[group],raw.id,scope,aliases[key],d?.intro,...d?.jobs||[]].join(' '))})
  }
 }
@@ -36,7 +36,7 @@ for(const x of window.offerings||[]){
  if(x.pack||!x.rub||!x.eur||items.some(s=>s.key===x.id))continue
  if(!Object.hasOwn(names,group))names[group]=x.cat.toUpperCase()
  items.push({key:x.id,group,id,title:x.name,scope:x.unit||x.text,rub:x.rub,eur:x.eur,
-  href:'catalog'+suffix+'#'+x.cat+'/'+x.id,
+  href:'catalog'+suffix+'#'+(x.category||x.cat)+'/'+x.id,
   terms:normalize([x.name,names[group],x.part,x.text,x.keys].join(' '))})
 }
 const byKey=new Map(items.map(item=>[item.key,item]))
@@ -298,7 +298,7 @@ window.addEventListener('hashchange',syncLang)
 $('.rm-lang').addEventListener('click',syncLang)
 document.addEventListener('keydown',e=>{
  if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!$('dialog[open]')&&!e.target.matches('input,textarea,select')&&!$('#finder')){
- e.preventDefault();open('search')
+ e.preventDefault();location.assign('catalog'+suffix+'?list=1')
  }
 })
 document.addEventListener('click',e=>{

@@ -215,12 +215,13 @@ function results(){
  const count=criteria.filter(k=>state[k]).length
  $('[data-count]').textContent=count?' · '+count:''
  $('[data-apply]').textContent=t('Показать','Show results')+' · '+list.length
+ const comparison=!pair.length&&((route==='packs')||state.compare)
  const invalid=state.max&&Number(state.max)<Number(state.min)
  $('#options').innerHTML=`<div class="cMeta cCount"><span aria-live="polite">${label.results} · ${list.length}</span>
  ${select('sort','',[['',t('По релевантности','Relevance')],['low',t('Сначала дешевле','Lowest price')],['high',t('Сначала дороже','Highest price')]],'')}</div>
  <div class="cPair" ${pair.length?'':'hidden'}><button data-showpair>${label.compare} · ${pair.length}</button>
  <button data-clearcomparison>${t('Очистить','Clear')}</button></div>
- <div role="status" class="cHint"></div>
+ <div role="status" class="cHint">${comparison?t('Нажмите «Сравнить» у двух позиций одной категории.','Select Compare on two items in the same category.'):''}</div>
  ${list.length?list.slice(0,max).map(a=>row(a.x)).join(''):`<div class="cEmpty"><h2>${invalid?t('Проверьте диапазон цен','Check the price range'):state.saved&&!favoriteCount()?t('Здесь будут избранные услуги','No saved services yet'):t('Совпадений нет','No results')}</h2><p>${state.saved&&!favoriteCount()?t('Нажмите на сердце рядом с названием услуги.','Use the heart next to a service to save it.'):t('Попробуйте другой запрос или снимите фильтры.','Try another search or clear the filters.')}</p><button class="bordered" data-reset>${label.reset}</button></div>`}
  ${max<list.length?`<button data-next class="bordered">${t('Показать ещё','Load more')} · ${list.length-max}</button>`:''}`
  $('[data-filter=sort]').setAttribute('aria-label',t('Сортировка','Sort by'))
@@ -240,7 +241,7 @@ function save(push=false){
 function restore(id){
  const p=new URLSearchParams(location.search)
  state={}
- for(const k of [...criteria,'list','page','q','sort','saved'])state[k]=(p.get(k)||'').slice(0,120)
+ for(const k of [...criteria,'list','page','q','sort','saved','compare'])state[k]=(p.get(k)||'').slice(0,120)
  if(cat(id))state.category=id
  if(!cat(state.category))state.category=''
  if(!divisions.includes(state.division))state.division=''

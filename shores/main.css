@@ -529,3 +529,18 @@ header .lang-detail{font-size:15px}
 @media(max-width:340px){
  .home header .key{font-size:12px;padding-inline:8px}
 }
+
+/* Package editor and shared selections use the current draft dialog. */
+.draft .review-list label{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:12px;align-items:center;margin:0;padding:16px 0;min-height:54px;border-bottom:1px solid var(--line);font-size:17px;line-height:1.28;letter-spacing:-.02em;cursor:pointer}
+.review-list input{width:21px;height:21px;accent-color:var(--sea);cursor:pointer}
+.review-list label strong{font-size:15px;white-space:nowrap;font-weight:510;color:var(--steel)}
+.review-list output{display:block;font-size:23px;margin:18px 0;letter-spacing:-.04em;font-weight:560}
+.review-list p{white-space:pre-wrap;overflow-wrap:anywhere}
+.review-list button:disabled{opacity:.5;cursor:default}
+@media(max-width:520px){
+ .draft .review-list label{grid-template-columns:24px minmax(0,1fr);gap:4px 10px;padding-block:12px}
+ .review-list label strong{grid-column:2}
+ .review-list input{grid-row:span 2}
+ .review-list button{width:100%}
+}
+dialog .cSheet .ctas a.key{color:white;justify-content:center;text-decoration:none}

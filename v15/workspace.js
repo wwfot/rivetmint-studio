@@ -30,7 +30,13 @@
    nav.innerHTML=Object.entries(sections).map(([id,labels])=>`<a href="#${id}"><svg width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 24 24"><path d="${labels[2]}"/></svg>${labels[ru?0:1]}</a>`).join('')
   }
   for(const a of nav.children){
-   const el=document.getElementById(a.hash.slice(1))
+   const tab=a.dataset.tab||a.hash.slice(1)
+   a.dataset.tab=tab
+   const catalog=document.documentElement.lang==='ru'?'catalog.html':'catalog-en.html'
+   if(tab==='saved')a.href=catalog+'?saved=1&list=1'
+   if(tab==='compare')a.href=catalog+'?list=1&compare=1'
+   if(tab==='estimate')a.href=['mc','biz'].some(g=>window.RM8?.configured(g))?'#estimate':catalog+'#project'
+   const el=document.getElementById(tab)
    if(!el)continue
    el.hidden=el.id!==active
    if(el.hidden)a.removeAttribute('aria-current')

@@ -83,101 +83,46 @@
     }
   }
 
-  const portal=$('#rm-panel')
-  if(!portal)return
-  const row=(items)=>{
-    const el=document.createElement('div')
-    el.className='sh-choices'
-    for(const [href,label] of items)el.append(anchor(href,label,true))
-    return el
+  // Shared workspace pages should enter the same catalog as the main header.
+  const project=catalog+'#project'
+  const cart=dock?.querySelector('a:has([data-ncart])')
+  if(cart)cart.href=project
+  const wizard=catalog+'?build=1'
+  const linksTo={search:catalog+'?list=1',explore:catalog,guide:wizard,project,contact:project}
+  const action=button=>{
+    const route=button.dataset.panel
+    if(!Object.hasOwn(linksTo,route))return ''
+    return linksTo[route]
   }
-  const pair=()=>row([[catalog,title],[shop,store]])
-  const projectUrl=catalog+'#project'
-  const projectLabel=t('Черновик проекта','Project draft')
-  function projectState(){
-    const body=$('[data-view="project"][open] .rm-body',document)
-    if(!body||$('.sh-project',body))return
-    const choices=row([[projectUrl,projectLabel],[catalog,title]])
-    choices.classList.add('sh-project')
-    body.append(choices)
+  function destination(a){
+    if(a.hasAttribute('download')||!a.hasAttribute('href'))return ''
+    const u=new URL(a.href,location.href)
+    if(u.origin!==location.origin)return ''
+    return window.shoreRoute(u)
   }
-  projectState()
-  addEventListener('pageshow',projectState)
-  // Suggest direct catalog routes only for unconstrained searches. Never
-  // inject links without prices into filtered or budget-limited results.
-  const routes=[
-    [catalog,title,/каталог|catalog|услуги|services/],
-    [catalog+'#roblox','Roblox',/робл|roblox|плейс|luau|clothing|одежд|аксессуар|avatar|аватар|layered/],
-    [catalog+'#games',t('Разработка игр','Game development'),/игр[уыа]?($|\s)|game[s ]?|прототип|prototype|плейтест/],
-    [catalog+'#auto',t('Автоматизация','Automation'),/автоматизац|парсер|парсинг|чекер|скрап|интеграц|ссылок|остатк|automati|pars(er|ing)|checker|monitor|scrap|mini app/],
-    [catalog+'#auto/auto:funpay',t('Помощник для FunPay','FunPay seller assistant'),/fun\s*pay|фан\s*п[еэ]й/],
-    [url('brief'),t('Подбор услуг','Project brief'),/бриф|brief/],
-    [desk+'#purchases',t('Покупки и лицензии','Purchases and licenses'),/лиценз|покупк|licen[cs]|purchase/]
-  ]
-  let resultsWatch
-  function enhanceGuide(body){
-    const guide=$('#rm-guide',body)
-    if(!guide)return
-    const more=()=>{
-      const options=$('.rm-options',guide)
-      if(!options||$('[data-prev]',guide)||$('a',options))return
-      options.append(anchor(catalog+'#roblox','Roblox',true),
-        anchor(catalog+'#games',t('Разработка игр','Game development'),true),
-        anchor(catalog+'#auto',t('Автоматизация','Automation'),true))
-    }
-    resultsWatch=new MutationObserver(more)
-    resultsWatch.observe(guide,{childList:true})
-    more()
+  for(const a of document.querySelectorAll('a[href]')){
+    const next=destination(a)
+    if(next)a.href=next
   }
-  function enhanceSearch(body){
-    const query=$('#rm-q',body),results=$('#rm-results',body)
-    if(!query||!results)return
-    const suggest=()=>{
-      if($('#rm-budget',body)?.value||!$('[data-branch=""][aria-pressed="true"]',body))return
-      const value=query.value.trim().toLowerCase()
-      if(value.length<2)return
-      const found=routes.filter(([href,,pattern])=>pattern.test(value)&&!$('a[href="'+href+'"]',results))
-      if(!found.length)return
-      resultsWatch.disconnect()
-      $(':scope > p:only-child',results)?.remove()
-      const extra=found.map(([href,label])=>{
-        const el=document.createElement('div')
-        el.className='rm-row'
-        const link=anchor(href,'',true)
-        const content=document.createElement('span')
-        const note=document.createElement('small')
-        const target=document.createElement('b')
-        note.textContent=href.startsWith(catalog)?title:'RivetMint'
-        target.textContent=label
-        content.append(note,target);link.prepend(content);el.append(link)
-        return el
-      })
-      results.prepend(...extra)
-      const count=$('#rm-count',body)
-      if(count)count.textContent=t('Найдено ','Results ')+results.querySelectorAll('.rm-row').length
-      resultsWatch.observe(results,{childList:true})
-    }
-    resultsWatch=new MutationObserver(suggest)
-    resultsWatch.observe(results,{childList:true})
-    suggest()
-  }
-  const enhance=()=>{
-    resultsWatch?.disconnect()
-    const body=$('.rm-body',portal)
-    if(!portal.open||!body||body.hasAttribute('data-shores'))return
-    body.setAttribute('data-shores','')
-    switch(portal.dataset.view){
-      case 'explore':body.prepend(pair());break
-      case 'search':enhanceSearch(body);break
-      case 'guide':enhanceGuide(body);break
-      case 'contact':{
-        const actions=$('.rm-actions',body)
-        if(actions)actions.prepend(anchor(projectUrl,t('Составить бриф','Write a brief'),true))
-        break
-      }
-      case 'project':projectState();break
+  for(const b of document.querySelectorAll('button[data-panel]')){
+    if(action(b)){
+      b.removeAttribute('aria-haspopup')
+      b.removeAttribute('aria-expanded')
     }
   }
-  new MutationObserver(enhance).observe(portal,{childList:true,attributes:true,attributeFilter:['open']})
-  enhance()
+  document.addEventListener('click',e=>{
+    if(e.defaultPrevented)return
+    const a=e.target.closest('a[href]')
+    if(a){
+      const next=destination(a)
+      if(next)a.href=next
+      return
+    }
+    const b=e.target.closest('button[data-panel]')
+    const next=b&&action(b)
+    if(!next)return
+    e.preventDefault()
+    e.stopPropagation()
+    location.assign(next)
+  },true)
 })()
