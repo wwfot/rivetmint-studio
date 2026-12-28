@@ -298,7 +298,7 @@ function menu(expand=''){
 function update(){
  if(isCatalog(key)){
   $('.lookup').setAttribute('aria-label',t('Поиск по каталогу услуг','Search services'))
-  catalog.mount(mount,key,{pick,go,popup,search,ico,curr,currency:()=>currency,setCurrency:value=>{currency=value},syncLanguage,
+  catalog.mount(mount,key,{pick,go,visit,popup,search,ico,curr,currency:()=>currency,setCurrency:value=>{currency=value},syncLanguage,
     routeChanged:()=>{key='catalog';document.title=labels.catalog+' — RivetMint'}})
   return
  }
@@ -387,8 +387,7 @@ function present(route,{initial=false,searching=false}={}){
 // Use a native fragment entry, then give it the public path. A pushState
 // entry followed by a hard reload can break subsequent navigation in WebKit.
 let changingURL=false
-function visit(k){
- const href=pathFor(k)
+function visit(k,href=pathFor(k)){
  if(new URL(href,location.href).href===location.href)return
  changingURL=true
  try{

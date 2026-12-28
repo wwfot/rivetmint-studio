@@ -167,3 +167,31 @@
  .cSide .cMeta{border-top:0}
  .cSide{border-top:1px solid #b1cce3}
 }
+
+/* Intermediate division view, before the service results. */
+.cPicker .cRail{grid-row:1/3;gap:14px}
+.cPicker .cRail h1{font-size:clamp(36px,4.9vw,100px)}
+.cBranches h2{color:var(--steel);font-size:clamp(16px,1.35vw,25px);font-weight:500;letter-spacing:-.025em;margin:clamp(24px,5vh,68px) 0 12px}
+.cBranches a{display:flex;align-items:center;gap:clamp(12px,1.6vw,32px);border-top:1px solid var(--line);min-height:clamp(125px,17svh,210px);padding:18px 0}
+.cBranches a>span{display:grid;gap:7px;min-width:0}
+.cBranches strong{font-size:clamp(29px,3.1vw,68px);font-weight:540;line-height:1.04;letter-spacing:-.055em;text-wrap:balance}
+.cBranches small{font-size:clamp(16px,1.23vw,25px);line-height:1.32;color:var(--steel);letter-spacing:-.02em}
+.cBranches .icon{margin-left:auto;flex:none;color:var(--sea);font-size:clamp(24px,2.1vw,41px);transition:transform .22s}
+.cBranches .art{display:none}
+.cBranches .cBrowse{justify-content:flex-start;gap:10px;font-size:clamp(16px,1.35vw,26px);font-weight:530;min-height:64px}
+.cBranches .cBrowse .icon{font-size:1em;margin:0}
+.cBranches a:focus-visible{outline:2px solid #185b92;outline-offset:3px}
+@media(hover:hover){.cBranches a:hover .icon{transform:translate(3px,-3px)}}
+@media(max-width:900px){
+ .cPicker .cRail{gap:4px;padding-block:10px 22px}
+ .cPicker .cRail h1{font-size:clamp(33px,8.5vw,55px);max-width:70%}
+ .cPicker .cRail .art{width:min(28vw,112px)}
+ .cBranches h2{margin:22px 0 10px}
+ .cBranches a{min-height:102px;padding:15px 0;gap:12px}
+ .cBranches .art{display:block;width:clamp(60px,19vw,108px);flex:none;border-radius:16px;background-color:#d9eeff;mask-image:none;-webkit-mask-image:none}
+ .cBranches strong{font-size:clamp(23px,6.1vw,36px)}
+ .cBranches small{font-size:clamp(14px,3.8vw,18px)}
+ .cBranches a>span{gap:4px}
+ .cBranches .icon{font-size:20px}
+}
+@media(max-width:365px){.cBranches a{gap:8px}.cBranches strong{font-size:21px}}

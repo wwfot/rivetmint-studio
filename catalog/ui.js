@@ -89,31 +89,75 @@ function landing(){
    <div>${list.map(c=>`<a class="category" href="catalog${tail}#${c.id}" data-sprite="${c.sprite}" data-go="${c.id}">${c.title}</a>`).join('')}</div></div>`
  }).join('')}</div>`
 }
+// A division URL without a list or filters opens its own choice screen.
+function divisionURL(division,filters={}){
+ return 'catalog'+tail+'?'+new URLSearchParams({division,...filters})
+}
+function branches(division){
+ const group=categories.filter(c=>c.division===division)
+ const pool=rows.filter(x=>!x.pack&&x.facets.some(f=>cat(f.category).division===division))
+ const hints={
+  mc:t('Java, Bedrock, плагины и серверы','Java, Bedrock, plugins and servers'),
+  roblox:t('Плейсы, Luau, одежда и UGC','Experiences, Luau, clothing and UGC'),
+  games:t('Unity, Unreal Engine и Godot','Unity, Unreal Engine and Godot'),
+  web:t('От лендинга до интернет-магазина','Landing pages, online stores and SaaS'),
+  mobile:t('iOS, Android и Mini Apps','iOS, Android and Mini Apps'),
+  software:t('CRM, учёт и внутренние инструменты','CRM, inventory and internal tools'),
+  design:t('Айдентика, интерфейсы и графика','Brand identity, interfaces and graphics'),
+  media:t('Модели, анимация и монтаж','Models, animation and editing'),
+  ai:t('Ассистенты, агенты и базы знаний','Assistants, agents and knowledge bases'),
+  auto:t('Боты, парсеры и интеграции','Bots, parsers and integrations')
+ }
+ const links=group.length===1?[...new Map(pool.flatMap(x=>x.facets.filter(f=>f.category===group[0].id)
+  .map(f=>[f.code,{category:f.category,sub:f.code,name:f.sub}]))).values()]:
+  group.map(c=>({category:c.id,name:c.id==='games'?t('Другие игры','Other games'):c.title}))
+ const sections={Infrastructure:t('Серверы и инфраструктура','Servers & infrastructure'),Security:t('Защита','Security')}
+ const prompt=division==='Games'?t('Выберите платформу','Choose a platform'):t('Выберите раздел','Choose a category')
+ return `<nav class="cBranches" aria-label="${prompt}">
+  <h2>${prompt}</h2>
+  ${links.map(({category,sub,name})=>{
+   const items=pool.filter(x=>x.facets.some(f=>f.category===category&&(!sub||sub===f.code)))
+   const filters={category,list:'1'}
+   if(sub)filters.sub=sub
+   const c=cat(category)
+   const hint=hints[category]||items.slice(0,2).map(x=>x.name).join(' · ')
+   return `<a data-branch href="${esc(divisionURL(division,filters))}" data-sprite="${c.sprite}">
+    ${division==='Games'?img(c.sprite):''}
+    <span><strong>${esc(sections[name]||name)}</strong><small>${esc(hint)}</small></span>
+    ${api.ico()}</a>`
+  }).join('')}
+  <a data-branch class="cBrowse" href="${esc(divisionURL(division,{list:'1'}))}">${t('Все услуги','All services')} · ${pool.length} ${api.ico()}</a>
+ </nav>`
+}
 function draw(){
  const packs=route==='packs'
- const title=state.saved?label.fav:packs?t('Пакеты услуг','Service packages'):route==='biz'?t('Для бизнеса','Business'):cat(state.category)?.title||state.division||label.catalog
+ const division=!state.saved&&!packs&&route!=='biz'&&(state.division||cat(state.category)?.division)
+ const picker=division&&Object.entries(state).every(([k,v])=>k==='division'||!v)
  const home=route==='catalog'&&!Object.values(state).some(Boolean)
+ const title=state.saved?label.fav:packs?t('Пакеты услуг','Service packages'):route==='biz'?t('Для бизнеса','Business'):cat(state.category)?.title||division||label.catalog
  const n=cat(state.category)?.sprite??(packs?5:categories.find(c=>c.division===state.division)?.sprite??0)
- host.innerHTML=`<section class="c25 ${home?'cHome':''}">
- <div class="cRail">${home?'':`<a data-go="catalog" href="catalog${tail}">← ${label.catalog}</a>`}
- <h1>${esc(title)}</h1>
- <button class="key" type="button" data-wizard>${label.wizard} ${api.ico()}</button>
- ${home?img(n):''}</div>
- <div class="cBody">${api.search(state.q||'',t('Услуга или технология','Service or technology'))}
- <div class="cTools"><button data-all aria-pressed="${!home&&!packs&&!state.saved}">${label.service}</button>
+ const back=division&&!picker?`<a data-branch href="${esc(divisionURL(division))}">← ${esc(division)}</a>`:
+  `<a data-go="catalog" href="catalog${tail}">← ${label.catalog}</a>`
+ host.innerHTML=`<section class="c25 ${home?'cHome':picker?'cPicker':''}">
+ <div class="cRail">${home?'':back}
+ <h1 tabindex="-1">${esc(title)}</h1>
+ ${picker?'':`<button class="key" type="button" data-wizard data-area="${esc(state.category)}">${label.wizard} ${api.ico()}</button>`}
+ ${home||picker?img(picker&&division==='Games'?2:n):''}</div>
+ <div class="cBody">${api.search(state.q||'',picker?t('Поиск в ','Search ')+division:t('Услуга или технология','Service or technology'))}
+ ${picker?branches(division):`<div class="cTools"><button data-all aria-pressed="${!home&&!packs&&!state.saved}">${label.service}</button>
  <a href="catalog${tail}#packs" data-go="packs" ${packs?'aria-current="page"':''}>${label.kit}</a>
  <button data-saved aria-pressed="${!!state.saved}">${label.fav}<span>${favoriteCount()}</span></button>
  ${home?`<button data-openfilters>${label.filters}</button>`:''}</div>
- <div id="options">${home?landing():''}</div></div>
- ${home?'':`<div class="cSide"><div class="cMeta">${api.curr()}<button data-reset>${label.reset} ↺</button></div>${filters()}</div>`}
+ <div id="options">${home?landing():''}</div>`}</div>
+ ${home||picker?'':`<div class="cSide"><div class="cMeta">${api.curr()}<button data-reset>${label.reset} ↺</button></div>${filters()}</div>`}
  </section>`
- if(!home)results()
+ if(!home&&!picker)results()
  const input=$('#sq')
  input.oninput=()=>{
   state.q=input.value.slice(0,120)
   state.list='1';state.page=''
-  save()
-  if(home){draw();$('#sq').focus({preventScroll:true})}
+  save(!!picker)
+  if(home||picker){draw();$('#sq').focus({preventScroll:true})}
   else {results();$('.clear').hidden=!input.value}
  }
  input.onkeydown=e=>{
@@ -184,12 +228,13 @@ function results(){
  if(badge)badge.textContent=favoriteCount()
 }
 
-function save(){
+function save(push=false){
  const params=new URLSearchParams()
  for(const [k,v] of Object.entries(state))if(v)params.set(k,v)
  if(state.max||state.min)params.set('money',getMoney())
- const href=location.pathname+(params.size?'?'+params:'')+location.hash
- history.replaceState(null,'',href)
+ const href=location.pathname+(params.size?'?'+params:'')+(push?'':location.hash)
+ if(push)api.visit('catalog',href)
+ else history.replaceState(null,'',href)
  api.syncLanguage()
 }
 function restore(id){
@@ -301,6 +346,17 @@ document.addEventListener('change',e=>{
  if(e.target.matches('.c25 select[data-filter]'))filter(e.target)
 })
 document.addEventListener('click',e=>{
+ const link=e.target.closest('a[data-branch]')
+ if(link&&host?.contains(link)&&e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){
+  e.preventDefault()
+  api.visit('catalog',link.href)
+  api.routeChanged()
+  mount(host,'catalog',api)
+  api.syncLanguage()
+  window.scrollTo(0,0)
+  $('.cRail h1').focus({preventScroll:true})
+  return
+ }
  const hit=e.target.closest('button')
  if(!hit||!host)return
  const d=hit.dataset
@@ -330,16 +386,16 @@ document.addEventListener('click',e=>{
   if(route!=='catalog'){
    route='catalog';history.replaceState(null,'',location.pathname);api.routeChanged()
   }
-  state={list:'1',division:d.div||'',saved:saved?'1':''}
+  state=d.div?{division:d.div}:{list:'1',saved:saved?'1':''}
   expanded=d.openfilters!=null||matchMedia('(min-width:901px)').matches
-  save();draw();window.scrollTo(0,0)
-  $(d.openfilters!=null?'.cFilters summary':'.cCount select')?.focus({preventScroll:true})
+  save(!!d.div);draw();window.scrollTo(0,0)
+  $(d.div?'.cRail h1':d.openfilters!=null?'.cFilters summary':'.cCount select')?.focus({preventScroll:true})
  }
 })
 function preview(e){
- const art=host?.querySelector('.cHome .art')
+ const art=host?.querySelector('.cHome .art,.cPicker .cRail .art')
  const line=e.target.closest?.('[data-sprite]')
- if(!art||!line||line.dataset.sprite===art.dataset.n)return
+ if(!art||!line||(!matchMedia('(min-width:901px)').matches&&line.hasAttribute('data-branch'))||line.dataset.sprite===art.dataset.n)return
  const n=Number(line.dataset.sprite)
  art.dataset.n=n
  art.style.setProperty('--sprite',(n%3*50)+'% '+Math.floor(n/3)*100+'%')

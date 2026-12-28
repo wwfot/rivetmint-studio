@@ -322,7 +322,7 @@
   }
   const suggested=id&&entries().find(x=>x.id===id)
   priorityId=suggested?.id
-  category=suggested?.category||chosen()[0]?.category||''
+  category=suggested?.category||areas().find(c=>c.id===trigger?.dataset?.area)?.id||chosen()[0]?.category||''
   render(suggested?1:0)
  }
  document.addEventListener('click',e=>{
