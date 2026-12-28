@@ -11,7 +11,7 @@
  if(location.hostname==='wwfot.github.io'){
   const link=document.createElement('a')
   link.className='rm-primary'
-  link.href='https://rivetmint-production.up.railway.app/'+(ru?'desk':'desk-en')+'.html#account'
+  link.href='https://rivetmint.ru/'+(ru?'desk':'desk-en')+'.html#account'
   link.textContent=t('Войти или зарегистрироваться →','Sign in or register →')
   link.referrerPolicy='no-referrer'
   const info=document.createElement('p')

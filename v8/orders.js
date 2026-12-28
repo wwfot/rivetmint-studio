@@ -144,8 +144,8 @@ function offline(){
     ${actions([btn('review',t('Перейти к заявке →','Review enquiry →'),'o-solid'),btn('copy',t('Копировать','Copy')),btn('download','↓ TXT')])}</div>
     <aside><h3>${t('Уже есть заявка?','Existing enquiry?')}</h3>
     <p>${t('По ключу можно проверить статус, написать команде и приложить файлы.','Use your key to check progress, message the team and attach files.')}</p>
-    <a class="o-cta o-solid" href="https://rivetmint-production.up.railway.app/${ru?'desk':'desk-en'}.html#account">${t('Войти в кабинет','Sign in')} ↗</a>
-    <a class="o-cta" href="https://rivetmint-production.up.railway.app/${ru?'desk':'desk-en'}.html#orders">${t('Открыть по ключу','Open with key')} ↗</a>
+    <a class="o-cta o-solid" href="https://rivetmint.ru/${ru?'desk':'desk-en'}.html#account">${t('Войти в кабинет','Sign in')} ↗</a>
+    <a class="o-cta" href="https://rivetmint.ru/${ru?'desk':'desk-en'}.html#orders">${t('Открыть по ключу','Open with key')} ↗</a>
     <p>${t('Можно также отправить текст вручную в Discord.','You can also send the text manually on Discord.')}</p>${discord}</aside></div>`)
   }else paint(`<div class="o-invite"><div><h3>${t('Отправить через Discord','Send via Discord')}</h3>
    <p>${t('Проверьте текст, скопируйте его и отправьте команде в Discord. Автоматическая отправка сейчас недоступна.','Review the draft, copy it and send it to the team on Discord. Automatic submission is currently unavailable.')}</p>

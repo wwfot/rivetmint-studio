@@ -13,7 +13,7 @@
  <a href="${ru?'shop':'shop-en'}.html">${t('Магазин','Shop')} ↗</a></header>
  <div class="p19-list"></div><output role="status"></output>`
  const list=root.querySelector('.p19-list'),status=root.querySelector('output')
- const login=hosted?'https://rivetmint-production.up.railway.app/'+link+'#purchases':'#account'
+ const login=hosted?'https://rivetmint.ru/'+link+'#purchases':'#account'
  function guest(){
   list.innerHTML=`<div class="p19-empty"><h3>${t('Где найти сборку Pro?','Looking for your Pro build?')}</h3>
    <p>${t('Войдите в аккаунт, с которого отправили заявку. Если отправили её как гость, после входа можно привязать заявку по ключу.','Sign in to the account used for your request. Guest requests can be linked with a request key after sign-in.')}</p>

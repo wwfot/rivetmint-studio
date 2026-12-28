@@ -6,7 +6,7 @@
   const page = name => name + t('.html','-en.html')
   const desk = page('desk')
   const account = (location.origin === 'https://wwfot.github.io'
-    ? 'https://rivetmint-production.up.railway.app/' : '') + desk
+    ? 'https://rivetmint.ru/' : '') + desk
   const accountTitle = t('Личный кабинет','My account')
   const paths = {
     user:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M4 21a8 7 0 0 1 16 0',

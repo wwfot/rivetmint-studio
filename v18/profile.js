@@ -4,7 +4,7 @@
  if(!panel||!online)return
  const ru=document.documentElement.lang==='ru', t=(a,b)=>ru?a:b
  const suffix=t('.html','-en.html')
- const host='https://rivetmint-production.up.railway.app/desk'+suffix+'#account'
+ const host='https://rivetmint.ru/desk'+suffix+'#account'
  const guest=location.hostname==='wwfot.github.io'
  const plugins=[
   ['supply','MintSupply','0.6.0-beta',t('Скупщик ресурсов','Resource trader')],

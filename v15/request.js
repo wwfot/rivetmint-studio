@@ -1,7 +1,7 @@
 (()=>{
  const ru=document.documentElement.lang==='ru',t=(a,b)=>ru?a:b
  const pages='https://wwfot.github.io'
- const live='https://rivetmint-production.up.railway.app'
+ const live='https://rivetmint.ru'
  const desk=(ru?'desk':'desk-en')+'.html'
  const target=location.origin===pages?live:location.origin
  const route=new URL(desk+'?compose=1#orders',target===live?live+'/':location.href)

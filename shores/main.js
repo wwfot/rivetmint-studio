@@ -9,7 +9,7 @@ const suf=t('.html','-en.html')
 const ico=(name='arrow')=>`<svg class="icon" aria-hidden="true"><use href="#${name}"/></svg>`
 const esc=s=>String(s??'').replace(/[<>"'&]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
 const mount=$('#mount'), hero=$('#cover')?.innerHTML||mount.innerHTML, dialog=$('#panel')
-const live='https://rivetmint-production.up.railway.app/'
+const live='https://rivetmint.ru/'
 const pages=location.hostname==='wwfot.github.io'
 const desk=(pages?live:'')+'desk'+suf
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
