@@ -13,14 +13,20 @@ const live='https://rivetmint-production.up.railway.app/'
 const pages=location.hostname==='wwfot.github.io'
 const desk=(pages?live:'')+'desk'+suf
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
-const all=t('Все','All')
-const cats=[
- ['mc','Minecraft',t('Свои плагины, моды, серверы и карты','Custom plugins, mods, servers and maps')],
- ['roblox','Roblox',t('Плейсы, скрипты, одежда и аксессуары','Experiences, scripts, clothing and accessories')],
- ['games',t('Разработка игр','Game development'),t('Прототипы, игры для ПК, браузеров и телефонов','Prototypes, PC, browser and mobile games')],
- ['biz',t('Для бизнеса','Business'),t('Сайты, приложения, фирменный стиль и аудит','Websites, apps, brand identity and audits')],
- ['auto',t('Автоматизация','Automation'),t('Боты для FunPay и Playerok, парсеры, чекеры и CRM','FunPay and Playerok bots, parsers, checkers and CRM')]
-].map(([key,title,line],sprite)=>({key,title,line,sprite}))
+const catalog=window.RMCatalog
+if(!catalog){
+ if(mount.querySelector('.cLoading')){
+  const error=document.createElement('p')
+  error.setAttribute('role','alert')
+  error.textContent=t('Каталог не загрузился. Проверьте соединение и обновите страницу.','Catalog unavailable. Check your connection and reload.')
+  const retry=document.createElement('a')
+  retry.href=location.href
+  retry.textContent=t('Повторить','Try again')
+  mount.querySelector('.cLoading').replaceWith(error,retry)
+ }
+ return
+}
+const cats=catalog.categories.map(c=>({...c,key:c.id})).concat({key:'biz',title:t('Для бизнеса','Business')})
 const byCat=k=>cats.find(c=>c.key===k),db=window.offerings,find=id=>db.find(x=>x.id===id)
 const packsTitle=t('Пакеты услуг','Service packages')
 const catalogTitle=t('Каталог услуг','Service catalog')
@@ -47,7 +53,7 @@ try {
  const unit=localStorage.getItem('rm.money')
  if(['eur','rub'].includes(unit))currency=unit
 } catch {}
-let query='',part=all,shopQuery='',shopV='',paid='',memo='',key='',origin=null,frontId=0,noteTimer=0
+let shopQuery='',shopV='',paid='',memo='',key='',origin=null,noteTimer=0
 let backup='',remember=false
 addEventListener('beforeunload',event=>{
  if(memo.trim()&&!remember&&memo!==backup){
@@ -70,80 +76,15 @@ function saveMemo(){
   $('#status').textContent=t('Браузер блокирует сохранение. Скопируйте текст.','Storage is blocked. Copy your brief.')
  }
 }
-let catalogSearch='',catalogY=0,lastCategory='',pendingReview=false
+let catalogY=0,lastCategory='',pendingReview=false
 const money=n=>new Intl.NumberFormat(t('ru-RU','en-IE'),{style:'currency',currency:currency.toUpperCase(),maximumFractionDigits:0,minimumFractionDigits:0}).format(n)
-const rate=o=>o.rub?t('от ','from ')+money(o[currency]):t('По запросу','On request')
+const rate=o=>catalog.price(o)
 const art=(index,cls='')=>`<i class="art ${cls}" aria-hidden="true" style="--sprite:${index%3*50}% ${Math.floor(index/3)*100}%"></i>`
 const curr=()=>`<div class="currency" role="group" aria-label="${t('Валюта','Currency')}">${['rub','eur'].map((k,i)=>`<button data-unit="${k}" aria-label="${i?t('Евро','Euros'):t('Рубли','Roubles')}" aria-pressed="${currency===k}">${i?'€':'₽'}</button>`).join('')}</div>`
 function search(value,placeholder) {
  return `<div class="search">${ico('search')}<input id="sq" type="search" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="${placeholder}" value="${esc(value)}" placeholder="${placeholder}"><button type="button" class="bare clear" ${value?'':'hidden'} aria-label="${t('Очистить','Clear search')}">${ico('x')}</button></div>`
 }
 const norm=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/g,' ').trim()
-const stopWords=new Set('для нужен нужны хочу или на нужна под по заказать сделать как сделайте for a to an i need want the build me'.split(' '))
-function matches(x,term) {
- const words=norm([x.name,x.part,x.keys,byCat(x.cat)?.title,x.text].join(' ')).split(' ')
- return norm(term).split(' ').filter(k=>k&&!stopWords.has(k)).every(k=>words.some(w=>w.startsWith(k)||(k.length>=5&&w.startsWith(k.slice(0,-1)))))
-}
-function categories() {
- return `<section class="atlas"><aside class="stageLeft"><h1>${catalogTitle}</h1><div class="panorama">${art(0)}</div>${routeLink('packs',packsTitle,'more')}</aside>
- <div class="choose"><h1 class="little">${catalogTitle}</h1>${search(query,t('Поиск по услугам','Search services'))}<div id="options"></div>
- ${routeLink('packs',packsTitle,'more mob')}</div></section>`
-}
-function setArtwork(n){
- const box=$('.panorama')
- if(!box||n===frontId)return
- frontId=n
- box.innerHTML=art(n)
- if(!reduce.matches)box.firstChild.animate([{opacity:.3,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:280,easing:'cubic-bezier(.15,.64,.27,1)'})
-}
-function listCats(){
- $('#options').innerHTML=cats.map(({key:id,title,line,sprite})=>`<a ${routeAttrs(id)} data-plate="${sprite}" class="category">${art(sprite,'small')}<span><b>${title}</b><small>${line}</small></span><i class="go">${ico()}</i></a>`).join('')
- $$('.category').forEach(el=>{
-  const swap=()=>setArtwork(+el.dataset.plate)
-  el.onpointerenter=swap;el.onfocus=swap
- })
-}
-const groupName=x=>key==='packs'?byCat(x.cat).title:x.part
-function serviceItem(x,global){
- const has=projectData.includes(x.id)
- return `<button type="button" data-item="${x.id}" aria-haspopup="dialog" class="service"><span><b>${esc(x.name)}</b>${global?`<small>${byCat(x.cat).title} · ${esc(x.part)}</small>`:''}</span><span class="price">${has?t('В проекте','Selected'):rate(x)}</span>${ico(has?'check':'chev')}</button>`
-}
-function section(){
- const cat=byCat(key),pack=key==='packs'
- const list=db.filter(x=>pack?x.pack:x.cat===key)
- const tabs=[all,...new Set(list.map(groupName))]
- if(!tabs.includes(part))part=all
- const related=key==='mc'?link('builder'+suf,t('Конструктор сервера','Server builder'),'more'):key==='biz'?link('business'+suf+'#estimate',t('Смета для бизнеса','Business estimate'),'more'):pack?link('packages'+suf,t('Сравнить пакеты','Compare packages'),'more'):''
- return `<section class="shelf"><aside class="guide" data-area="${key}"><a ${routeAttrs('catalog')} class="back">${ico('chev')}${catalogTitle}</a><h1>${cat?.title||packsTitle}</h1>
- <div class="parts" role="group" aria-label="${t('Раздел','Section')}">${tabs.map(name=>`<button data-part="${esc(name)}" aria-pressed="${name===part}">${esc(name)}<span>${list.filter(x=>name===all||name===groupName(x)).length}</span></button>`).join('')}</div>
- ${art(cat?.sprite??4,'guideArt')}</aside>
- <div class="picks"><div class="line">${search(query,pack?t('Поиск по пакетам','Find packages'):t('Поиск в разделе','Search section'))}${curr()}</div>
- <div class="mobilePart"><select id="partSelect" aria-label="${t('Раздел','Section')}">${tabs.map(name=>`<option ${part===name?'selected':''}>${esc(name)}</option>`).join('')}</select></div>
- <div id="options"></div>
- <div class="related">${related}<button class="request more">${t('Обсудить свою задачу','Describe your project')} ${ico()}</button></div>
- </div></section>`
-}
-function showItems(){
- const target=$('#options')
- if(!target)return
- if(key==='catalog'&&!query.trim()){listCats();return}
- const pack=key==='packs',global=key==='catalog'
- const hits=db.filter(x=>(global||(pack?x.pack:x.cat===key))&&(global||part===all||groupName(x)===part)&&matches(x,query))
- if(global)setArtwork(byCat(hits[0]?.cat)?.sprite??0)
- const groups=global||part!==all?['']:[...new Set(hits.map(groupName))]
- const rows=groups.map(name=>`${name?`<h2>${esc(name)}</h2>`:''}${hits.filter(x=>!name||name===groupName(x)).map(x=>serviceItem(x,global||pack)).join('')}`).join('')
- target.innerHTML=(global?`<div class="found"><span aria-live="polite">${t('Найдено','Results')} · ${hits.length}</span>${curr()}</div>`:'')+(hits.length?rows:`<div class="none"><h2>${t('Совпадений нет','No matches')}</h2><p>${t('Попробуйте другое слово или опишите задачу своими словами.','Try another search or tell us what you need.')}</p><button class="request key">${t('Обсудить проект','Start a project')} ${ico()}</button>${routeLink('shop',t('Посмотреть готовые плагины','Browse ready-made plugins'),'more')}</div>`)
-}
-function selectPart(k){
- part=k
- if(query){query='';$('#sq').value='';$('.clear').hidden=true}
- $('#partSelect').value=k
- $$('[data-part]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.part===k)))
- showItems()
- if(!matchMedia('(max-width:850px)').matches)window.scrollTo(0,0)
-}
-
-
 // Ready products use the published builds, release panel and configuration editors.
 const goods=[
  {id:'studio',title:'MintSupply Studio',tag:t('0.6 · Бета','0.6 · Beta'),kind:'Экономика economy',text:t('Скупщик ресурсов с фиксированными ценами. Настройте до 12 лавок, расставьте NPC и оформите меню в редакторе.','Sell resources at fixed prices. Configure up to 12 shops, place NPCs and design the menu in the editor.'),url:'supply'+suf,zip:'MintSupply-0.6.0-beta'},
@@ -193,7 +134,7 @@ dialog.addEventListener('close',()=>{
  else if(origin?.dataset?.item)$(`[data-item="${origin.dataset.item}"]`)?.focus({preventScroll:true})
  origin=null
  const fragment=location.hash.slice(1)
- if(fragment==='project'||fragment.includes('/'))history.replaceState(null,'',pathFor(key))
+ if(fragment==='project'||fragment.includes('/'))history.replaceState(null,'',pathFor(key).split('#')[0]+location.search+(key==='catalog'?'':'#'+key))
  syncLanguage()
 })
 dialog.addEventListener('click',e=>{
@@ -204,19 +145,14 @@ dialog.addEventListener('click',e=>{
 function pick(id){
  const x=find(id)
  if(!x)return
- const has=projectData.includes(id)
  const [group,code]=id.split(':')
- const info=x.pack?(group==='mc'?'minecraft':'business')+suf+'?kit='+code.slice(4)+'#bundles':
+ const info=!x.legacy?'':x.pack?(group==='mc'?'minecraft':'business')+suf+'?kit='+code.slice(4)+'#bundles':
    group==='mc'?code+suf:group==='biz'?'business'+suf+'#service-'+code:''
- popup('detail',x.name,`<div class="context"><span>${byCat(x.cat).title} · ${esc(x.part)}</span>${curr()}</div>
- <p class="scope">${esc(x.text)}</p>
- ${x.unit?`<div class="scopeUnit"><strong>${t('В базовой цене','Included')}</strong><span>${esc(x.unit)}</span></div>`:''}
- ${['auto:funpay','auto:playerok'].includes(id)?`<p class="explain">${t('До оценки проверим доступ к данным и','Before quoting, we check data access and')} <a href="${code==='funpay'?'https://funpay.com/trade/info':'https://playerok.com/terms-of-sale'}" target="_blank" rel="noopener noreferrer">${t('правила площадки','platform rules')} ↗</a>. ${t('Не отправляйте пароли или cookies.','Keep passwords and cookies private.')}</p>`:''}
- ${x.pack?`<ul class="packlist">${x.includes.map(i=>`<li>${esc(find(i).name)}</li>`).join('')}</ul>`:''}
- ${info?link(info,x.pack?t('Настроить пакет','Customize package'):t('Подробнее об услуге','Service details'),'more detailMore'):''}
- <div class="baseprice">${rate(x)}</div>
- <p class="explain">${x.rub?t('Стартовая оценка за описанный объём. Срок и точную сумму согласуем после обсуждения.','The starting price covers the work above. We’ll confirm cost and timing after discussing your brief.'):t('Стоимость и сроки зависят от объёма задачи. Опишите, что нужно сделать.','Tell us what you need so we can estimate the cost and timeline.')}</p>
- <div class="ctas"><button class="key" data-choose="${id}">${has?t('Убрать из проекта','Remove'):t('В проект','Add to project')}${ico(has?'x':'plus')}</button><button class="request bordered" data-discuss="${id}">${t('Обсудить','Discuss')}${ico()}</button></div>`)
+ const rules=['auto:funpay','auto:playerok'].includes(id)?`<p class="explain">${t('Проверим допустимый доступ и','We check permitted access and')} <a href="${code==='funpay'?'https://funpay.com/trade/info':'https://playerok.com/terms-of-sale'}" target="_blank" rel="noopener noreferrer">${t('правила площадки','platform rules')} ↗</a>. ${t('Не отправляйте пароли или cookies.','Keep passwords and cookies private.')}</p>`:''
+ const more=info?link(info,x.pack?t('Настроить пакет','Customize package'):t('Условия и варианты','Scope and options'),'more detailMore'):''
+ popup('detail cDetail',x.name,catalog.detail(x,rules+more))
+ history.replaceState(null,'',location.pathname+location.search+'#'+key+'/'+id)
+ syncLanguage()
  dialog.dataset.focus=id
 }
 function product(id){
@@ -235,13 +171,14 @@ function product(id){
 }
 function selection(){return [...selected].map(find).filter(Boolean)}
 function snapshot(){
- const items=selection().map(x=>({sourceId:x.id,name:x.name,direction:byCat(x.cat).title,
+ if(selection().length && window.rmWizard)return window.rmWizard.estimate()
+ const items=selection().map(x=>({sourceId:x.id,name:x.name,direction:byCat(x.category||x.cat).title,
    qty:1,rub:x.rub,eur:x.eur,term:t('Уточняется','To be confirmed')}))
  const sum=k=>items.reduce((a,x)=>a+x[k],0)
  return {lang:t('ru','en'),items,rub:sum('rub'),eur:sum('eur')}
 }
 function summary(){
- const lines=selection().map(x=>byCat(x.cat).title+' — '+x.name+' ('+rate(x)+')')
+ const lines=selection().map(x=>byCat(x.category||x.cat).title+' — '+x.name+' ('+rate(x)+')')
  return [lines.join('\n'),memo.trim()].filter(Boolean).join('\n\n')
 }
 function project(){
@@ -249,14 +186,14 @@ function project(){
    ? $('details[open]',dialog)?.dataset.group
    : dialog.open && dialog.classList.contains('draft') && $('[data-back-group]',dialog)?.dataset.backGroup
  const list=selection()
- const known=list.filter(x=>x.rub)
+ const known=list.filter(x=>x.rub&&['fixed','from'].includes(x.priceType))
  const pending=list.length-known.length
  const subtotal=known.reduce((sum,o)=>sum+o[currency],0)
- const amount=known.length>0&&list.length>1?`<div class="subcost"><span>${t('Предварительно','Estimate')}</span><strong>${t('от ','from ')}${money(subtotal)}</strong>${pending?`<span>${t('Дополнительно по запросу','Additional items to quote')} · ${pending}</span>`:''}</div>`:''
- popup('draft',t('Мой проект','My project'),`<div class="choices">${list.map(x=>`<div><div><small>${byCat(x.cat).title}</small><b>${esc(x.name)}</b></div><strong>${rate(x)}</strong><button class="bare" data-remove="${x.id}" aria-label="${t('Убрать ','Remove ')}${esc(x.name)}">${ico('x')}</button></div>`).join('')}</div>
+ const amount=known.length>0&&list.length>1?`<div class="subcost"><span>${t('Предварительно','Estimate')}</span><strong>${known.some(x=>x.priceType==='from')?t('от ','from '):''}${money(subtotal)}</strong>${pending?`<span>${t('Дополнительно по запросу','Additional items to quote')} · ${pending}</span>`:''}</div>`:''
+ popup('draft',t('Мой проект','My project'),`<div class="choices">${list.map(x=>`<div><div><small>${byCat(x.category||x.cat).title}</small><b>${esc(x.name)}</b></div><strong>${rate(x)}</strong><button class="bare" data-remove="${x.id}" aria-label="${t('Убрать ','Remove ')}${esc(x.name)}">${ico('x')}</button></div>`).join('')}</div>
  ${amount}
  <a class="more" ${routeAttrs('catalog')}>${ico('plus')} ${t('Добавить услугу','Add a service')}</a>
- <label for="notes">${t('Что хотите сделать?','What are you building?')}</label>
+ <button type="button" class="more" data-wizard>${t("Собрать проект по шагам","Plan step by step")} ${ico()}</button>\n <label for="notes">${t('Что хотите сделать?','What are you building?')}</label>
  <textarea rows="4" maxlength="16000" placeholder="${t('Например, нужен плейс для квеста на 12 игроков. Карта уже есть.','For example, a 12-player Roblox quest. The map is already built.')}" id="notes">${esc(memo)}</textarea>
  <label class="saveMemo"><input id="keepBrief" type="checkbox" ${remember?'checked':''}> ${t('Запомнить текст в этой вкладке','Keep the text in this tab')}</label>
  <p class="explain">${t('В новой вкладке проверьте текст и укажите контакт. Заявка уйдёт только после вашего подтверждения.','Review your brief in a new tab and add your contact details. Only you can submit the enquiry.')}</p>
@@ -303,7 +240,7 @@ function project(){
    if(!f)return
    if(f.size>150000)throw Error()
    const data=JSON.parse(await f.text())
-   if(data.format!=='rivet-project-1'||typeof data.memo!=='string'||!Array.isArray(data.services)||data.services.length>db.length||!data.services.every(id=>typeof id==='string'&&find(id)))throw Error()
+   if(data.format!=='rivet-project-1'||typeof data.memo!=='string'||!Array.isArray(data.services)||data.services.length>db.length||!data.services.every(id=>typeof id==='string'&&find(id)?.orderable))throw Error()
    const combined=[...new Set([memo,data.memo].filter(Boolean))].join('\n\n')
    if(combined.length>16000)throw Error()
    for(const id of data.services)projectData.toggle(id,true)
@@ -359,23 +296,24 @@ function menu(expand=''){
  }
 }
 function update(){
- if(key==='catalog'){frontId=0;mount.innerHTML=categories()}
- else if(isCatalog(key))mount.innerHTML=section()
- else if(key==='shop'){
+ if(isCatalog(key)){
+  $('.lookup').setAttribute('aria-label',t('Поиск по каталогу услуг','Search services'))
+  catalog.mount(mount,key,{pick,go,popup,search,ico,curr,currency:()=>currency,setCurrency:value=>{currency=value},syncLanguage,
+    routeChanged:()=>{key='catalog';document.title=labels.catalog+' — RivetMint'}})
+  return
+ }
+ if(key==='shop'){
   mount.innerHTML=shop();$('#version').value=shopV;$('#payment').value=paid;products()
   $('#version').onchange=e=>{shopV=e.target.value;products()}
   $('#payment').onchange=e=>{paid=e.target.value;products()}
  } else if(!$('.hero',mount))mount.innerHTML=hero
  $('.lookup').setAttribute('aria-label',key==='shop'?t('Поиск по товарам','Search products'):t('Поиск по каталогу услуг','Search services'))
- if(isCatalog(key)){
-  showItems()
-  if($('#partSelect'))$('#partSelect').onchange=e=>selectPart(e.target.value)
- }
+
  const input=$('#sq')
  if(!input)return
  input.oninput=()=>{
-  if(key==='shop'){shopQuery=input.value;products()}
-  else{query=input.value;showItems()}
+  shopQuery=input.value;products()
+
   $('.clear').hidden=!input.value
  }
  input.onkeydown=e=>{
@@ -386,7 +324,7 @@ function update(){
   }
   if(e.key==='Enter'&&input.value.trim()){
    e.preventDefault()
-   $(key==='shop'?'#products [data-product]':'#options [data-item]')?.click()
+   $('#products [data-product]')?.click()
   }
  }
 }
@@ -394,7 +332,7 @@ function syncLanguage(){
  const alt=$('#language'),fragment=location.hash.slice(1)
  const href=pathFor(key,!ru)
  const dialogLink=fragment==='project'||fragment.includes('/')
- alt.href=dialogLink?href.split('#')[0]+location.hash:href
+ alt.href=href.split('#')[0]+location.search+(dialogLink?location.hash:href.slice(href.split('#')[0].length))
 }
 function parseRoute(){
  const file=location.pathname.split('/').pop()
@@ -427,8 +365,6 @@ function present(route,{initial=false,searching=false}={}){
  $('#notice').hidden=true
  if(dialog.open)dialog.close()
  const back=key==='catalog'&&isCatalog(previous)&&previous!=='catalog'&&!searching
- query=back?catalogSearch:''
- part=all
  document.body.classList.remove('home','catalog','shop')
  document.body.classList.add(key==='home'?'home':key==='shop'?'shop':'catalog')
  for(const a of $$('header nav a')){
@@ -463,8 +399,8 @@ function visit(k){
 function go(k,opts={}){
  if(!legalRoute(k))return
  const previous=key
- if(previous==='catalog'){catalogSearch=query;catalogY=scrollY;lastCategory=k}
- if(k==='catalog'&&!isCatalog(previous)){catalogSearch='';catalogY=0;lastCategory=''}
+ if(previous==='catalog'){catalogY=scrollY;lastCategory=k}
+ if(k==='catalog'&&!isCatalog(previous)){catalogY=0;lastCategory=''}
  if(dialog.open)dialog.close()
  if(!opts.back&&!opts.initial)visit(k)
  const paint=()=>present(opts.route||{key:k},opts)
@@ -483,12 +419,13 @@ function go(k,opts={}){
 }
 function lookup(){
  if(key==='shop'){$('#shopLookup').hidden=false;$('#sq').focus()}
- else if(key==='catalog')$('#sq').focus()
+ else if(isCatalog(key))$('#sq').focus()
  else go('catalog',{searching:true})
 }
+window.addEventListener('rm:wizardclose',()=>{if(dialog.open&&dialog.classList.contains('draft'))project()})
 window.addEventListener('rm:catalog',()=>{
  badge()
- if(isCatalog(key)&&(key!=='catalog'||query))showItems()
+ if(isCatalog(key))catalog.refresh()
 })
 document.addEventListener('click',e=>{
  const hit=e.target.closest('button,a')
@@ -509,13 +446,13 @@ document.addEventListener('click',e=>{
  if(hit.matches('.burger'))return menu()
  if(hit.hasAttribute('data-close'))return dialog.close()
  if(hit.matches('.clear')){$('#sq').value='';$('#sq').oninput();$('#sq').focus();return}
- if(d.part)return selectPart(d.part)
+
  if(d.unit){
   currency=d.unit
   try{localStorage.setItem('rm.money',currency)}catch{}
   const detail=dialog.open&&dialog.classList.contains('detail')
   $$('[data-unit]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.unit===currency)))
-  showItems()
+  if(isCatalog(key))catalog.refresh(true)
   if(detail){pick(dialog.dataset.focus);$(`[data-unit="${currency}"]`,dialog)?.focus()}
   else if(!hit.isConnected)$(`[data-unit="${currency}"]`)?.focus({preventScroll:true})
   return
@@ -523,7 +460,9 @@ document.addEventListener('click',e=>{
  if(d.item)return pick(d.item)
  if(d.product)return product(d.product)
  if(d.choose){
-   projectData.toggle(d.choose);dialog.close()
+   projectData.toggle(d.choose)
+   if(dialog.open)dialog.close()
+   else mount.querySelector('[data-choose="'+d.choose+'"]')?.focus({preventScroll:true})
    const label=projectData.includes(d.choose)?t('Добавлено в проект','Added to project'):t('Убрано из проекта','Removed from project')
    const note=$('#notice')
    note.hidden=false;note.innerHTML=label+' '+ico('chev')

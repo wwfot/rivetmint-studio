@@ -7,21 +7,21 @@
  const route=new URL(desk+'?compose=1#orders',target===live?live+'/':location.href)
  if(location.origin===pages)route.searchParams.set('pages','1')
  // Transfer only to the tab we opened. No brief in the URL or persistent storage.
- window.rmReview=(text,report,snapshot)=>{
-  if(text.length>24000)return report(t('Сократите текст до 24 000 символов.','Shorten the brief to 24,000 characters.'))
-  const fallback=()=>report(t('Не удалось открыть форму. Скопируйте текст и откройте «Заявки и поддержка» вручную.','Could not open the form. Copy your brief and open Requests & support manually.'))
+ window.rmReview=(text,report,snapshot,contact)=>{
+  if(text.length>24000)return report(t('Сократите текст до 24 000 символов.','Shorten the brief to 24,000 characters.'),'error')
+  const fallback=()=>report(t('Не удалось открыть форму. Скопируйте текст и откройте «Заявки и поддержка» вручную.','Could not open the form. Copy your brief and open Requests & support manually.'),'error')
   const tab=window.open(route.href,'_blank')
   if(!tab)return fallback()
   const finish=()=>{clearTimeout(timer);removeEventListener('message',send)}
   function send(e){
    if(e.source!==tab||e.origin!==target||e.data!=='rm15-ready')return
    finish()
-   tab.postMessage({kind:'rm15-review',text,snapshot},target)
-   report(t('Проверьте текст в новой вкладке. Заявка ещё не отправлена.','Review the new tab. Your enquiry has not been submitted yet.'))
+   tab.postMessage({kind:'rm15-review',text,snapshot,contact},target)
+   report(t('Проверьте текст в новой вкладке. Заявка ещё не отправлена.','Review the new tab. Your enquiry has not been submitted yet.'),'ready')
   }
   const timer=setTimeout(()=>{finish();fallback()},25000)
   addEventListener('message',send)
-  report(t('Открываем форму…','Opening the form…'))
+  report(t('Открываем форму…','Opening the form…'),'opening')
  }
  // A blocked popup can fall back to a one-use, same-origin tab transfer.
  const transferKey='rm.review.once'
@@ -57,8 +57,13 @@
    history.replaceState(null,'',location.pathname+'#orders')
    window.opener=null
    const snap=e.data.snapshot
-   const valid=Array.isArray(snap?.items)&&snap.items.length<=160&&snap.items.every(i=>i&&typeof i.name==='string'&&Number.isSafeInteger(i.rub)&&Number.isSafeInteger(i.eur))
-   callback(value,valid?snap:null)
+   const catalog=snap?.kind==='catalog-v2'
+   const valid=Array.isArray(snap?.items)&&snap.items.length<=160&&snap.items.every(i=>
+    i&&typeof i.name==='string'&&((Number.isSafeInteger(i.rub)&&Number.isSafeInteger(i.eur))||
+    (catalog&&i.rub===null&&i.eur===null&&i.priceType==='individual')))
+   const contact=catalog&&typeof e.data.contact==='string'?e.data.contact.slice(0,160):''
+   if(catalog&&(!valid||!snap.items.length||!Array.isArray(snap.project?.references)))return
+   callback(value,valid?snap:null,contact)
   }
   addEventListener('message',receive)
   source.postMessage('rm15-ready',origin)

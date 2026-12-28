@@ -36,6 +36,7 @@
     return `<nav class="shore-nav" aria-label="${t('Разделы сайта','Site sections')}">
       ${group('services',t('Услуги','Services'),[
         link(page('catalog'),t('Каталог услуг','Service catalog'),'catalog'),
+        link(page('catalog')+'?build=1',t('Собрать проект','Plan a project')),
         link(page('catalog')+'#packs',t('Пакеты услуг','Service packages'),'packs'),
         link(page('packages'),t('Сравнить пакеты','Compare packages')),
         legacy ? panel('guide',find) : link(page('brief')+'#architect',find),
@@ -51,7 +52,7 @@
         legacy ? link(page('catalog')+'#project',draft) : button('class="request"',draft),
         legacy ? panel('project',t('Смета проекта','Project estimate')) : link(desk+'#estimate',t('Смета проекта','Project estimate')),
         link(page('tools'),t('Инструменты','Tools')),
-        link(desk+'#saved',t('Избранное','Saved services')),
+        link(page('catalog')+'?saved=1&list=1',t('Избранное','Saved services')),
         link(account+'#orders',t('Мои заявки','My requests')),
         link(account+'#account',t('Личный кабинет','Workspace'))
       ])}

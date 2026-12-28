@@ -73,6 +73,7 @@ const problem={
   409:t('Условия отправки изменились. Скопируйте текст и обновите страницу.','Submission details changed. Copy your text, then reload.'),
   413:t('Превышен лимит данных заявки или файла.','File or order limit exceeded.'),
   415:t('Проверьте формат и содержимое файла.','Check the file type and contents.'),
+  422:t('Состав или цены каталога изменились. Сохраните текст и заново откройте конфигуратор.','Catalog options or prices changed. Save your text and reopen the planner.'),
   429:t('Слишком много запросов. Повторите позже.','Too many requests. Try again later.')
 }
 async function request(path,data=null,secret=key,file=false){
@@ -199,22 +200,31 @@ async function probe(){
     portal=!op&&status.accounts===true?new URL('account.html?lang='+t('ru','en'),new URL(api,location.href).origin).href:''
     channels=status.channels
     home()
-    if(!op)rmReceive((value,snapshot)=>{
+    if(!op)rmReceive((value,snapshot,contact)=>{
       manual=value
-      create(true,snapshot)
-      window.scrollTo({top:0,behavior:'instant'})
+      create(true,snapshot,!!contact)
+      if(snapshot?.kind==='catalog-v2'&&$('#o-create')){
+        $('#o-create').elements.contact.value=contact||''
+        const heading=$('h2')
+        heading.focus({preventScroll:true})
+        const header=document.querySelector('header')
+        heading.style.scrollMarginTop=((header?.offsetHeight||74)+14)+'px'
+        heading.scrollIntoView({block:'start',behavior:'instant'})
+      }else window.scrollTo({top:0,behavior:'instant'})
     })
   }catch{offline()}
 }
-function create(imported=false,snapshot=null){
+function create(imported=false,snapshot=null,fromPlanner=false){
   try{estimate=imported?(snapshot||{items:[]}):window.RM8.orderSnapshot()}
   catch{show(t('Проверьте состав и цены сметы.','Check the estimate items and prices.'));return}
   pending=createKey()
   const privacy=channels.length?t('В уведомлениях команда получит только номер заявки через ','The team will receive only your enquiry number via ')+esc(channels.join(', '))+'.':
     t('Команда увидит заявку в кабинете. Уведомления в мессенджеры отключены.','The team can access this in the studio inbox. Messenger notifications are off.')
+  const wizard=estimate.kind==='catalog-v2'
   paint(`<form id="o-create">
+    ${wizard&&fromPlanner?`<h3>10 / 10 · ${t('Подтверждение заявки','Confirm enquiry')}</h3>`:''}
     <p>${t('До проверки локализации данных для РФ не вводите персональные данные в онлайн-формы.','Until Russian data localization is verified, keep personal information out of online forms.')}</p>
-    <label>${t('Как с вами связаться?','How can we reach you?')}<input name="contact" maxlength="160" placeholder="Email / Discord / Telegram" required></label>
+    <label>${t('Как с вами связаться?','How can we reach you?')}<input name="contact" ${wizard?'autocomplete="off" minlength="2"':''} maxlength="160" placeholder="Email / Discord / Telegram" required></label>
     <label>${t('Бриф','Brief')}<textarea name="brief" rows="9" maxlength="24000" required></textarea></label>
     ${estimate.items.length?estimateView(estimate,true):''}
     <p>${privacy} ${t('Заявка, сообщения и файлы хранятся на сервере студии 180 дней после последнего изменения. Не указывайте пароли.','The studio stores your enquiry, messages and files for 180 days after the last update. Never include passwords.')}</p>
@@ -251,7 +261,27 @@ const codePanel=()=>`<div class="o-secret">
  <p>${t('Любой, у кого есть этот ключ, может открыть переписку и файлы. Ключ не сохраняется в браузере.','Anyone with this key can access your messages and files. The browser does not save it.')}</p>
  <code>${esc(key)}</code> ${btn('secret',t('Копировать ключ','Copy key'))}</div>`
 function estimateView(snapshot,review=false){
+  if(snapshot.kind==='catalog-v2'){
+    const {budget,currency,deadline,references}=snapshot.project
+    const unknown=t('Согласуем','To be agreed')
+    const rate=row=>{
+      if(row.rub==null)return t('Индивидуальный расчёт','Custom quote')
+      const suffix=({unit:t(' за единицу',' per unit'),hourly:t(' в час',' per hour'),monthly:t(' в месяц',' per month')})[row.priceType]||''
+      const prefix=(row.priceType==='from'||(!row.priceType&&snapshot.items.some(i=>i.priceType==='from')))?t('от ','from '):''
+      return prefix+esc(row.rub)+' ₽ / '+esc(row.eur)+' €'+suffix
+    }
+    const separate=snapshot.items.some(i=>!['from','fixed'].includes(i.priceType))
+    return `<details ${review?'open':''}><summary>${t('Предварительная смета','Preliminary estimate')} · ${snapshot.rub==null?unknown:rate(snapshot)}</summary>
+      ${snapshot.items.map(i=>`<p>${esc(i.direction)} · ${esc(i.name)} · ${rate(i)}</p>`).join('')}
+      ${separate?`<p>${t('Тарифы и индивидуальный расчёт в сумму не входят.','Rates and custom quotes are excluded from this total.')}</p>`:''}
+      <p>${t('Бюджет','Budget')} · ${budget==null?unknown:esc(budget)+' '+(currency==='eur'?'€':'₽')}<br>
+      ${t('Желаемый срок','Target date')} · ${deadline?esc(deadline):unknown}</p>
+      ${references.length?`<p style="overflow-wrap:anywhere">${t('Материалы','References')}<br>${references.map(esc).join('<br>')}</p>`:''}
+      ${review?`<p>${t('Смета и параметры приложены отдельно. Чтобы изменить их, вернитесь к проекту в исходной вкладке.','Estimate and options are attached separately. To revise them, return to your project in the original tab.')}</p>`:''}
+    </details>`
+  }
   return `<details><summary>${t('Предварительная смета','Preliminary estimate')} · ${esc(snapshot.rub)} ₽ / ${esc(snapshot.eur)} €</summary>
+    ${op?`<p><strong>${t('Старая форма · требуется проверка','Legacy form · review required')}</strong><br>${t('Сверьте состав и суммы вручную. Смета не подтверждает оплату.','Verify the scope and amounts manually. The estimate does not confirm payment.')}</p>`:''}
     ${review?`<p>${t('Смета отправляется вместе с брифом. Правки брифа её не меняют.','The estimate is attached separately. Editing the brief leaves it unchanged.')}</p>`:''}
     ${snapshot.items.map(i=>`<p>${esc(i.direction)} · ${esc(i.name)} × ${esc(i.qty)} · ${esc(i.rub)} ₽ / ${esc(i.eur)} € · ${esc(i.term)}</p>`).join('')}</details>`
 }

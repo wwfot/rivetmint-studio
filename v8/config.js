@@ -36,12 +36,12 @@
  t('Начните с визуального стиля и страницы с формой. Если сайт уже есть, полезнее проверить путь до заявки и подключить CRM.','Start with an identity and a landing page. For an existing site, consider reviewing the inquiry flow and adding a CRM.')
  ]
  const extras={
-  proxy:t('Прокси для сети','Network proxy'),db:t('База данных','Database'),infra:t('Резервные копии','Backups'),video:t('Анимация и трейлер','Animation & trailer')
+  proxy:t('Прокси · отдельно','Proxy · separate quote'),db:t('База данных · отдельно','Database · separate quote'),infra:t('Резервные копии','Backups'),video:t('Анимация и трейлер','Animation & trailer')
  }
  const label=id=>extras[id]||byId.get(id)?.name||''
  const groups=[
  [t('Контент','Content'),'models builds textures video terrain design'],
- [t('Инфраструктура','Infrastructure'),'proxy db infra performance qa audit'],
+ [t('Сеть, копии и проверки','Network, backups and checks'),'proxy db infra performance qa audit'],
  [t('Вокруг игры','Beyond the game'),'web forums launchers bots marketing support']
  ]
  const recommended=i=>sectors[i][1].split(' ')
@@ -83,7 +83,7 @@
    if(state.players>=3)add('qa')
    add(bed?'bedrock':state.core>=2?'mods':'plugins-custom',state.mechanics.length)
   }
-  for(const id of state.extra)if(!units.has(id)||id==='proxy'||id==='db'||id==='infra')add(['proxy','db'].includes(id)?'infra':id)
+  for(const id of state.extra)if(!units.has(id)&&!['proxy','db'].includes(id))add(id)
   const list=[...units].map(([id,min])=>{
    const svc=byId.get(id),n=Math.max(min,state.qty[id]||0)
    return {...svc,min,n,rub:Math.ceil(svc.rub*n*factor()),eur:Math.ceil(svc.eur*n*factor()),days:svc.days*n}
@@ -94,6 +94,8 @@
  }
  function hints(){
   const h=[]
+  const separate=state.extra.filter(id=>['proxy','db'].includes(id))
+  if(mc&&separate.length)h.push(t('По отдельной смете, сверх итога — ','Quoted separately, outside this total — ')+separate.map(label).join(', ')+'.')
   if(!mc){
    if(state.extra.includes('shop'))h.push(t('Онлайн-оплата не входит в базовый магазин. Укажите платёжный сервис в комментарии.','The base store excludes online payments. Name your payment provider in the notes.'))
    if(state.extra.includes('portal'))h.push(t('Для кабинета понадобится существующая авторизация и доступ к API.','The portal requires an existing sign-in system and an available API.'))
@@ -170,7 +172,7 @@
   return options(t('Сложность работ','Complexity'),'level',modifiers.map((v,i)=>v+' ×'+[1,1.3,1.75][i]))+
    `<p class="cx-note">${t('Коэффициент применяется ко всем работам. Оставьте ×1 для базового объёма, ×1.3 для расширенных сценариев или ×1.75 для нестандартных связей между системами.','The multiplier applies to all items. Use ×1 for the base scope, ×1.3 for extended flows and ×1.75 for bespoke system integrations.')}</p>
    <div class="cx-items">${q.list.map(s=>`<div class="cx-item"><div><b>${s.name}</b><span>${prices(s)}</span></div><div class="cx-count"><button data-cx="minus:${s.id}" aria-label="${t('Меньше','Less')} · ${s.name}" ${s.n<=s.min?'disabled':''}>−</button>${s.n}<button data-cx="plus:${s.id}" aria-label="${t('Больше','More')} · ${s.name}" ${s.n>=20?'disabled':''}>+</button></div><p>${t('Базовая единица','Base unit')} · ${s.scope} · ${prices(byId.get(s.id))}</p></div>`).join('')||t('Вернитесь к выбору услуг.','Go back and select a service.')}</div>
-   <p class="cx-note">${t('Суммируем объёмы по ставкам каталога. Сроки считаем для последовательной работы с резервом до 35%. Точную смету и график подтвердим после обсуждения.','We add up units at catalog rates. The timeline assumes sequential work with a buffer of up to 35%. Final price and schedule require confirmation.')}${mc?t(' Сборка на Paper служит ориентиром и для других Java-ядер. Прокси, база данных и копии считаются отдельными задачами инфраструктуры.',' Paper setup serves as a reference for other Java servers. Proxy, database and backup count as separate infrastructure tasks.'):''}</p>
+   <p class="cx-note">${t('Суммируем объёмы по ставкам каталога. Сроки считаем для последовательной работы с резервом до 35%. Точную смету и график подтвердим после обсуждения.','We add up units at catalog rates. The timeline assumes sequential work with a buffer of up to 35%. Final price and schedule require confirmation.')}${mc?t(' Сборка на Paper служит ориентиром и для других Java-ядер. Прокси и базу данных рассчитаем отдельно по схеме сети.',' Paper setup serves as a reference for other Java servers. Proxy and database setup require a separate network quote.'):''}</p>
    ${hints()}<label class="cx-notes">${t('Что ещё важно?','Anything else?')}<textarea maxlength="640" rows="3" placeholder="${mc?t('Версия игры, свои правила, готовые карты…','Game version, custom rules, existing maps…'):t('Цели, текущий сайт, интеграции…','Goals, existing website, integrations…')}">${esc(notes)}</textarea></label>
    <p class="cx-note">${t('Кнопка «В мой проект» заменит выбор в этом направлении. Вариант вместе с заметками сохранится в истории этого браузера. Отправки в студию пока не будет.','Adding to your project replaces selections in this category. Your version and notes are stored in this browser’s history of projects. Nothing is sent to the studio.')}</p>`
  }

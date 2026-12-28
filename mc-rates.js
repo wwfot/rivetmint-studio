@@ -26,27 +26,27 @@
     "bots":t("Одна форма заявки в Discord с решением модератора","One Discord application form with moderator review")
   };
   window.minecraftRates = [
-    ["support",t("Сопровождение", "Maintenance"),2990, 49, 1, 11],
+    ["support",t("Обновление ядра сервера","Server software update"),2490, 39, 1, 11],
     ["marketing",t("Продвижение", "Marketing"),1490, 25, 2, 0],
     ["gamedesign",t("Геймдизайн", "Game Design"),1990, 30, 2, 2],
     ["terrain",t("Ландшафт и миры", "Terraforming"),3990, 65, 4, 5],
     ["builds",t("Карты и постройки", "Maps & Builds"),2990, 49, 3, 5],
     ["models",t("3D-модели", "3D Models"),1990, 30, 2, 4],
     ["textures",t("Ресурспаки", "Resource Packs"),1490, 25, 2, 1],
-    ["infra",t("Инфраструктура", "Infrastructure"),3490, 55, 3, 10],
+    ["infra",t("Резервная копия мира","World backup & restore"),1490, 24, 3, 10],
     ["minigames",t("Мини-игры", "Minigames"),5990, 95, 5, 2],
     ["bedrock",t("Аддоны для Bedrock", "Bedrock Add-Ons"),2490, 39, 3, 4],
     ['packs',t('Сборка сервера','Server setup'),5490,85,5,5],
     ['plugins-custom',t('Java-плагины','Java Plugin Development'),1990,30,2,2],
     ['mods',t('Моды для Minecraft','Minecraft Mods'),3490,55,3,4],
-    ['launchers',t('Лаунчер','Launcher'),7900,120,6,6],
+    ['launchers',t("Настройка лаунчера","Launcher setup"),1990,32,6,6],
     ['design',t('Дизайн','Design'),990,15,1,1],
     ['video',t('Видео и анимация','Video & animation'),2490,39,2,0],
     ['web',t('Сайт','Website'),5900,90,5,3],
     ['forums',t('Форум','Forum'),3900,60,4,7],
     ['bots',t('Discord и Telegram','Discord and Telegram'),2990,45,3,11],
     ['performance',t('Оптимизация','Performance'),2490,39,2,10],
-    ['audit',t('Аудит защиты','Security review'),2490,39,2,8],
+    ['audit',t("Проверка прав игроков","Player permissions review"),1490,24,2,8],
     ['qa',t('Тестирование','Testing & QA'),1490,25,2,9]
   ].map(([id,name,rub,eur,days,art])=>({id,name,rub,eur,days,art,scope:scope[id]}));
   const order=["plugins-custom", "mods", "bedrock", "minigames", "packs", "infra", "design", "textures", "models", "builds", "terrain", "video", "web", "forums", "launchers", "bots", "audit", "qa", "performance", "gamedesign", "marketing", "support"];

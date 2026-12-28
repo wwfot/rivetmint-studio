@@ -1,7 +1,7 @@
 /* Public service IDs only. The project text stays in memory until the user reviews it. */
 (() => {
   'use strict'
-  const items = new Map(window.offerings.map(x => [x.id,x]))
+  const items = new Map((window.offerings||[]).filter(x=>x.orderable!==false).map(x => [x.id,x]))
   const legacy = window.rmStore
   const extraKey = 'rm.catalog.v21'
   const standard = id => items.has(id) && !items.get(id).pack

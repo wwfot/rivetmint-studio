@@ -8,7 +8,7 @@ const put=(key,data)=>{try{localStorage.setItem('rm8.'+key,JSON.stringify(data))
 const esc=s=>String(s??'').replace(/[<>"'&]/g,c=>'&#'+c.charCodeAt(0)+';')
 const svg=d=>'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'
 const heart=svg('M12 21 3 12C-2 5 7 -1 12 6 17 -1 26 5 21 12Z')
-const labels={mc:'Minecraft',biz:t('Бизнес','Business'),roblox:'Roblox',games:t('Игры','Games'),auto:t('Автоматизация','Automation')},groups=Object.keys(labels)
+const labels={...P.names,mc:'Minecraft',biz:t('Бизнес','Business'),roblox:'Roblox',games:t('Игры','Games'),auto:t('Автоматизация','Automation')},groups=Object.keys(labels)
 let saved=get('history',[]),fav=get('saved',[]),configs=get('configs',{}),pair=get('pair',['mc:plugins-custom','mc:mods'])
 const params=new URLSearchParams(location.search)
 const match=c=>c?.ids?.length&&c.ids.every(id=>S.group(c.group).includes(id))
@@ -145,6 +145,7 @@ function render(){
  dash.innerHTML=`
  <div class="v8-head"><small>RivetMint / ${t('Личный кабинет','Workspace')}</small><h1>${t('Мои проекты','My projects')}</h1>
  <nav>${[['estimate',t('Смета','Estimate')],['history',t('История','History')],['saved',t('Избранное','Saved')],['compare',t('Сравнение','Compare')],['orders',t('Заявки и поддержка','Orders & support')]].map(([k,v])=>`<a href="#${k}">${v} ↓</a>`).join('')}</nav></div>
+ ${S.all().some(k=>!P.byKey.has(k))?`<a href="${url('catalog')}#project" class="rm-outline">${t('Полный состав и расчёт новых услуг — в каталоге','See full scope and pricing for new services in the catalog')} →</a>`:''}
  <div id="estimate" class="v8-est">
  <div><h2>${has?t('Состав проекта','Project scope'):t('Что будем делать?','What are we building?')}</h2>
  ${!has?`<p>${t('Выберите задачу в конфигураторе или добавьте услуги вручную. Здесь появится общая смета.','Choose a task in the planner or add services manually to build your estimate.')}</p>`:''}
@@ -158,7 +159,7 @@ function render(){
  </aside></div>
  <div id="history" class="v8-block"><h2>${t('История','History')}</h2><p>${t('До 40 вариантов на этом устройстве. Восстановление заменит текущий состав, предыдущий вариант останется в истории.','Up to 40 versions on this device. Restoring replaces the selection and saves the previous one.')}</p>
  ${saved.map((r,i)=>`<div class="v8-history"><span><b>${esc(r.title)}</b><small>${new Date(r.at).toLocaleString(ru?'ru-RU':'en-GB')} · ${P.codes(r.keys).map(s=>s.title).join(', ')}</small></span><button data-load="${i}">${t('Открыть','Restore')} →</button><button data-delete="${i}" aria-label="${t('Удалить','Delete')} · ${esc(r.title)}">×</button></div>`).join('')}</div>
- <div id="saved" class="v8-block"><h2>${t('Избранное','Saved services')}</h2>${fav.length?P.codes(fav).map(item).join(''):`<p>${t('Отмечайте сердцем услуги, которые хотите изучить позже.','Use the heart to save services for later.')}</p><button class="rm-outline" data-panel="search">${t('Открыть поиск','Browse services')} →</button>`}</div>
+ <div id="saved" class="v8-block"><h2>${t('Избранное','Saved services')}</h2>${fav.length?P.codes(fav).map(item).join('')+(P.codes(fav).length<fav.length?`<a class="rm-outline" href="${url('catalog')}?saved=1&list=1">${t('Все избранные услуги и пакеты','All saved services and packages')} →</a>`:''):`<p>${t('Отмечайте сердцем услуги, которые хотите изучить позже.','Use the heart to save services for later.')}</p><button class="rm-outline" data-panel="search">${t('Открыть поиск','Browse services')} →</button>`}</div>
  <div id="compare" class="v8-block"><h2>${t('Сравнить услуги','Compare services')}</h2>${compare()}</div>`
  $('#v8-save')?.addEventListener('submit',e=>{e.preventDefault()
   if(snapshot($('#v8-title').value.trim()||t('Вариант ','Version ')+(saved.length+1))){$('#v8-title').value='';render();say(t('Сохранено в истории','Saved to history'))}

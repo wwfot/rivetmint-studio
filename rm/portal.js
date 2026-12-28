@@ -33,8 +33,9 @@ for(const [group,list] of [['mc',window.minecraftRates],['biz',window.businessSe
 }
 for(const x of window.offerings||[]){
  const [group,id]=x.id.split(':')
- if(x.pack||!['auto','games','roblox'].includes(group))continue
- items.push({key:x.id,group,id,title:x.name,scope:x.text,rub:x.rub,eur:x.eur,
+ if(x.pack||!x.rub||!x.eur||items.some(s=>s.key===x.id))continue
+ if(!Object.hasOwn(names,group))names[group]=x.cat.toUpperCase()
+ items.push({key:x.id,group,id,title:x.name,scope:x.unit||x.text,rub:x.rub,eur:x.eur,
   href:'catalog'+suffix+'#'+x.cat+'/'+x.id,
   terms:normalize([x.name,names[group],x.part,x.text,x.keys].join(' '))})
 }
@@ -216,7 +217,7 @@ function summary(){
  const groups=Object.keys(names).map(g=>{
   const part=list.filter(s=>s.group===g)
   if(!part.length)return ''
-  if(!paths[g])return `<h3>${names[g]}</h3>${part.map(s=>row(s,true)).join('')}${nav('catalog'+suffix+'#'+g,names[g])}`
+  if(!paths[g]||part.some(s=>s.href.startsWith('catalog')))return `<h3>${names[g]}</h3>${part.map(s=>row(s,true)).join('')}${nav('catalog'+suffix+'#'+g,names[g])}`
   const configured=window.RM8?.configured(g)
   const url=configured?'config'+suffix+'?area='+g+'&edit=1':(g==='mc'?builder:paths.biz)+'?service='+part.map(s=>s.id).join(',')+(g==='mc'?'':'#estimate')
   return `<h3>${names[g]}</h3>${part.map(s=>row(s,true)).join('')}${nav(url,(configured?t('Параметры','Options'):t('Подробный бриф','Detailed brief'))+' · '+names[g])}`
@@ -368,7 +369,7 @@ if(detail&&$('#make-brief')){
 }
 for(const btn of all('[data-panel]'))btn.setAttribute('aria-haspopup','dialog')
 addEventListener('rmchange',refresh)
-window.RMPortal={items,byKey,codes,chosen,both,price,open,refresh,summary,panel,get money(){return money},get view(){return page}}
+window.RMPortal={names,items,byKey,codes,chosen,both,price,open,refresh,summary,panel,get money(){return money},get view(){return page}}
 popular();packageView()
 if(incoming.length)imported()
 if(location.hash==='#services'&&section)open('search')

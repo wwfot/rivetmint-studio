@@ -1,0 +1,169 @@
+/* Catalog and shareable service sheets. Reuse shore tokens, navigation and sprite. */
+.c25{display:grid;grid-template-columns:37% minmax(0,1fr);grid-template-rows:auto 1fr;min-height:calc(100svh - var(--hh));background:linear-gradient(to right,#d9eeff 37%,#fff 37%);overflow-wrap:anywhere;letter-spacing:-.02em}
+.cRail,.cSide,.cBody,.cPage article{padding:clamp(24px,3vw,60px) var(--g);min-width:0}
+.cRail,.cSide{grid-column:1}
+.cRail{display:flex;flex-direction:column;align-items:start;gap:clamp(14px,1.6vw,32px);padding-bottom:18px}
+.cRail a:not(.key),.cSide button,.cTools>*{font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+.cRail h1{font-size:clamp(32px,3.8vw,82px);font-weight:540;line-height:1.04;letter-spacing:-.066em;hyphens:auto;text-wrap:pretty}
+.cHome .cRail h1{font-size:clamp(48px,5.75vw,121px)}
+.cHome .cRail,.cPage .cRail{grid-row:1/3;min-height:100%}
+.cRail .art{align-self:center;max-width:min(42vh,490px);margin:auto}
+.cRail>.key{font-size:clamp(16px,1.22vw,21px);min-height:clamp(48px,4vw,70px)}
+.cRail strong{font-size:1.35em;font-weight:550}
+.cBody,.cPage article{grid-column:2;grid-row:1/3}
+.cSide{grid-row:2;align-self:start;width:100%;padding-top:0}
+.cTools,.cActions,.cPair,.cMeta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cTools{gap:0 clamp(16px,2vw,40px);margin:14px 0 12px;color:var(--steel)}
+.cTools>*{font-size:clamp(16px,1.2vw,22px);position:relative}
+.cTools :is([aria-pressed=true],[aria-current=page]){color:var(--ink);box-shadow:inset 0 -2px var(--ink)}
+.cTools span:not(:empty){font-size:.84em;color:var(--sea);padding-left:6px}
+.cTools [data-openfilters]{margin-left:auto}
+.cLine{display:grid;grid-template-columns:minmax(0,41%) minmax(0,1fr);gap:10px;align-items:center;min-height:clamp(88px,10.6svh,148px);border-top:1px solid var(--line);padding:10px 0}
+.cLine:last-child{border-bottom:1px solid var(--line)}
+.cLine>button{text-align:left;min-height:52px;font-weight:510;letter-spacing:-.06em;font-size:clamp(26px,2.52vw,50px);transition:color .2s}
+.cLine>button .icon{font-size:.61em;color:var(--sea);margin-left:.16em}
+.cLine>div{display:flex;align-items:center;flex-wrap:wrap;gap:0 18px}
+.cLine a.category{min-height:36px;border:0;padding:4px 0;letter-spacing:-.026em;line-height:1.18;font-size:clamp(16px,1.18vw,22px);color:#345166}
+.cMeta,.cPair{justify-content:space-between}
+.cSide .cMeta{border-top:1px solid #b1cce3;padding-top:14px}
+.cFilters summary,.cSheet summary{cursor:pointer;min-height:50px;align-content:center;font-weight:550;letter-spacing:-.032em}
+.cFilters summary{display:flex;justify-content:space-between;align-items:center;list-style:none;font-size:1.18em}
+.cFilters summary::-webkit-details-marker{display:none}
+.cFilters[open] summary span{transform:rotate(45deg)}
+.cFilters summary span{font-size:1.5em}
+.cField{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px;padding-block:12px}
+.cField label{display:grid;gap:5px;align-content:end;color:#2d485e;font-size:14px}
+.cField label:has([data-filter=category],[data-filter=sub]){grid-column:1/-1}
+.cField select,.cField input,.cCount select{min-width:0;width:100%;border-radius:9px;min-height:46px;font-size:16px;background-color:white;color:var(--ink);border:1px solid #b3c9dc;box-shadow:none;padding-left:10px;text-overflow:ellipsis}
+.cField .bordered{align-self:end}
+.cCount{margin:0 0 16px;color:var(--steel)}
+.cCount select{border:0;font-size:16px}
+.cCount label{min-width:0}
+.cRow{border-top:1px solid var(--line);padding:16px 0 30px}
+.cRow .cMeta,.cDetail .cMeta{color:var(--steel);font-size:clamp(14px,1vw,19px);flex-wrap:nowrap}
+.cDetail .cMeta>span{margin-right:auto;overflow-wrap:anywhere}
+.cRow h2,.cEmpty h2{font-size:clamp(27px,2.6vw,56px);font-weight:540;letter-spacing:-.053em;line-height:1.1;margin:.12em 0 .45em}
+.cRow h2 button{text-align:left;min-height:44px}
+.cRow p,.cEmpty p,.cSheet p{font-size:clamp(17px,1.26vw,23px);line-height:1.46;letter-spacing:-.018em;max-width:67ch}
+.cRow small{display:block;color:var(--steel);font-size:clamp(15px,1.07vw,19px);margin-top:8px;line-height:1.4}
+.cMoney{margin:18px 0 12px;color:var(--steel)}
+.cMoney strong{font-size:clamp(20px,1.6vw,28px);color:var(--ink);font-weight:560;letter-spacing:-.04em}
+.cActions{gap:4px clamp(12px,1.45vw,26px)}
+.cActions button,.cPair button,.cTable button{min-height:44px;font-weight:520}
+.cActions [data-choose]{margin-left:auto}
+.cDetail .cActions{margin-block:14px 24px;justify-content:start}
+.cDetail .cActions [data-choose]{margin:0}
+.cHeart{width:44px;height:44px;display:grid;place-items:center;flex:none;color:var(--steel)}
+.cHeart svg{fill:none;stroke:currentColor;stroke-width:1.7}
+.cHeart[aria-pressed=true] svg{color:var(--sea);fill:currentColor}
+.cActions [aria-pressed=true]:not([data-choose]){color:var(--sea);text-decoration:underline;text-underline-offset:4px}
+.cPair{background:var(--ink);color:white;position:sticky;top:8px;padding:4px 18px;border-radius:10px;z-index:2}
+.cHint:not(:empty){color:var(--sea);padding:12px 0}
+.cEmpty{padding:30px 0}.cEmpty p{margin-bottom:20px}
+.cSheet .cLead{font-size:clamp(20px,1.67vw,34px);line-height:1.34;letter-spacing:-.035em;margin:12px 0}
+.cSheet>h2,.cSheet h3{margin:22px 0 6px;font-size:1.18em;font-weight:560;letter-spacing:-.035em}
+.cSheet details{border-top:1px solid var(--line);padding:5px 0}
+.cSheet p+details,.cSheet h2+details{margin-top:22px}
+.cSheet details p{padding:0 0 12px}
+.cSheet a,.cSheet [data-item]{min-height:46px;display:flex;align-items:center;gap:8px;justify-content:space-between;text-align:left;color:var(--sea);font-weight:500;width:100%;padding-block:7px}
+.cSheet [data-item] span{flex:none}
+.cSheet .explain a{display:inline}
+.cCompare{width:min(94%,820px)}
+.cTable{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:12px 22px;overflow-wrap:anywhere}
+.cTable h3{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px;font-size:16px;color:var(--steel)}
+.cTable button{color:var(--sea);text-align:left}
+.cLoading{padding-top:20px}
+@media(hover:hover){
+ .cLine:hover>button,.c25 :is(a,button):not(.key):hover,.cSheet [data-item]:hover{color:var(--sea)}
+ .cLine:hover .icon{transform:translate(2px,-2px)}
+ .cLine a.category:hover,.cSheet a:hover{text-decoration:underline;text-underline-offset:4px}
+ .cPair button:hover{color:white!important;text-decoration:underline}
+}
+@media(min-width:901px){
+ .cHome .cRail,.cPage .cRail{position:sticky;top:0;min-height:min(810px,calc(100svh - var(--hh)));align-self:start}
+}
+@media(max-width:1150px){
+ .cTools{gap:0 14px}
+ .cField select{padding-right:26px;background-position:right 7px center}
+ .cRail h1{font-size:3.45vw}
+}
+@media(max-width:900px){
+ .c25{display:flex;flex-direction:column;min-height:auto;background:white}
+ .cRail,.cSide{background:#d9eeff;position:relative;padding-inline:var(--g)}
+ .cRail{padding-block:12px 18px;gap:10px}
+ .cRail h1,.cHome .cRail h1{font-size:clamp(28px,6.8vw,46px)}
+ .cHome .cRail{padding:24px var(--g);gap:16px}
+ .cHome .cRail h1{max-width:70%}
+ .cRail .art{position:absolute;width:min(32vw,145px);right:var(--g);top:50%;transform:translateY(-50%)}
+ .cPage .art{display:none}
+ .cRail .key{font-size:15px;min-height:44px}
+ .cSide{order:1;padding-bottom:0}
+ .cBody{order:2;padding-top:16px}
+ .cSide .cMeta{padding:0;float:right;gap:8px}
+ .cSide .cMeta [data-reset]{font-size:14px}
+ .cFilters summary{font-size:15px;justify-content:start;gap:5px;min-height:48px;overflow-wrap:normal}
+ .cField{clear:both}
+ .cTools{gap:0 16px;margin:6px 0 10px;justify-content:space-between}
+ .cLine{min-height:84px;gap:6px;grid-template-columns:39% 1fr}
+ .cLine>button{font-size:clamp(21px,5.5vw,29px)}
+ .cLine a.category{min-height:44px;font-size:16px}
+ .cLine>div{gap:0 14px}
+ .cActions{font-size:15px}
+ .cFilters .cField{padding-bottom:24px}
+}
+@media(max-width:550px){
+ .cLine{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:8px 0}
+ .cLine>button{min-height:44px;font-size:26px;display:flex;align-items:center;justify-content:space-between}
+ .cLine>button .icon{font-size:.8em}
+ .cLine>div{gap:0 15px}
+ .cLine a.category{font-size:15px}
+ .cTools{gap:0 12px}
+ .cTools>*{font-size:14px}
+ .cCount select{font-size:14px;padding-right:25px;background-position:right 5px center}
+ .cRow{padding-top:8px;padding-bottom:18px}
+ .cActions .key,.cActions .bordered{padding-inline:14px;font-size:15px}
+ .cDetail .cMeta{gap:1px}
+ .cMoney{margin-block:12px}
+ .cCount{font-size:14px;gap:4px;margin-bottom:5px}
+ .cFilters .bordered{padding-inline:8px}
+}
+@media(max-width:370px){
+ .cTools{gap:0 9px}
+ .cTools [data-openfilters]{margin:0}
+ .cTools>*{font-size:13px}
+ .cActions{font-size:14px;gap:5px 10px}
+ .cActions .key,.cActions .bordered{padding-inline:12px;font-size:14px}
+ .cHome .cRail h1{font-size:25px}
+ .cHome .cRail .art{width:28vw;right:2vw;pointer-events:none}
+ .cSide .cMeta{gap:4px}
+ .cSide .cMeta [data-reset]{font-size:13px}
+ .cFilters summary{font-size:14px}
+ .cRow h2{font-size:25px}
+ .cSheet [data-item] span{flex:1;text-align:right}
+}
+@media(prefers-reduced-motion:reduce){.c25 *,.cSheet *{transition:none!important;animation:none!important}}
+
+.cSide .currency button{justify-content:center}
+.cFilters [data-count]{font-weight:500;margin-right:auto;margin-left:4px}
+.cField [data-apply]{display:none}
+@media(max-width:900px){
+ .cField [data-apply]{display:flex;grid-column:1/-1}
+ .cFilters [data-count]{margin:0}
+}
+.cField label:has([data-filter=division]){grid-column:1/-1}
+.cRow .cActions [data-choose]{min-width:min(100%,136px)}
+.cDetail .cMeta .currency{flex:none}
+.cSide .cMeta{min-height:48px}
+.cRail .art{pointer-events:none}
+.cPair button{min-width:44px}
+@media(min-width:901px){
+ .cSide .cField label:has([data-filter=division]),.cSide .cField label:has([data-filter=category]){grid-column:auto}
+ .cField label:has([data-filter=type]){grid-column:1/-1}
+}
+@media(max-width:900px){
+ .cField label:has([data-filter=type]){grid-column:1/-1}
+ .cRow .cActions [data-choose]{min-width:0}
+ .cSide .cField{padding-bottom:18px}
+ .cSide .cMeta{border-top:0}
+ .cSide{border-top:1px solid #b1cce3}
+}

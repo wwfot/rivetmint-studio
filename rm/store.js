@@ -23,7 +23,7 @@
  }catch{}
  const group=prefix=>selected.filter(k=>k.startsWith(prefix+':')).map(k=>k.split(':')[1])
  function save(next,source='portal'){
-  selected=[...new Set(next.filter(k=>/^(mc|biz|auto|games|roblox):[a-z0-9-]+$/.test(k)))]
+  selected=[...new Set(next.filter(k=>/^(mc|biz|auto|games|roblox|web|design|media|mobile|ai|growth|software|infra|kit):[a-z0-9-]+$/.test(k)))]
   try{localStorage.setItem(store,JSON.stringify(selected))}catch{}
   window.dispatchEvent(new CustomEvent('rmchange',{detail:source}))
  }
